@@ -53,6 +53,8 @@ A user asked for "YuE2" (no model of that name found; YuE by HKUST / M-A-P exist
 - **No layout or colour changes until version 1.1** (owner, 13.12.2026, told Skorpionus in #264): until everything runs stably in 1.0.x, no changes to layout or colours; his Display Colors proposal and the favourite styles idea wait for 1.1.
 - YuE as an optional engine: see above (issue #172).
 
+- **Cloud rendering as an optional paid way (owner, 13.12.2026, from topcheese #365):** maybe later: rendering on a service for PCs that are too small, and connections to online music services (ACE, Treblo) or OpenAI-compatible endpoints with API key. Not planned yet; the app stays local first (music and lyrics stay on the PC). ACE Music v1 Flash (1.0.118) has no tester yet (needs NVIDIA): ask in a forum if someone with an NVIDIA card wants to try it.
+
 ### Done in 1.0.2 (28.11.2026)
 
 - VST3 bridge package removed (it was never built or shipped; the working VST host is `packages/plugin-host`).
