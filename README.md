@@ -35,9 +35,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.122: More genre buttons everywhere
+### New in 1.0.123: Fast vocal separation installs again
 
-- **Create:** the genre buttons start with house, tech house, trance, ambient and downbeat in Simple, Studio and Loops.
+- **Fast vocal separation:** the install no longer fails with "separator failed" (the missing package `audioread` is installed with it). Press **Install selected** again if you saw the error.
+- Since 1.0.122: **Create:** the genre buttons start with house, tech house, trance, ambient and downbeat in Simple, Studio and Loops.
 - Since 1.0.121: **ACE Music v1 Flash** is greyed out in the Model list on PCs without an NVIDIA graphics card.
 - Since 1.0.120: **Create → Loops:** the genre buttons start with house, tech house, trance, ambient and downbeat.
 - Since 1.0.119: the style field in Loops mode shows a loop example, and the wiki explains loops from a prompt (idea by Bernd).

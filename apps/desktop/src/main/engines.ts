@@ -807,6 +807,11 @@ async function installSep(py: PythonCmd | null, torchVariant: string, log: (l: s
       return { ok: false, error: 'Installing audio-separator failed (see log).' }
     }
   }
+  // audio-separator 0.49.1 imports audioread without declaring it, and the librosa that comes with it no longer
+  // brings it along: the start check then fails with "No module named 'audioread'" (#379, upstream issue #325).
+  if (await run(sepPython(), ['-m', 'pip', 'install', 'audioread'], log) !== 0) {
+    return { ok: false, error: 'Installing audioread for fast vocal separation failed (see log).' }
+  }
   // torchvision arrives with audio-separator and often does not match this PyTorch — the first split would
   // then fail with "operator torchvision::nms does not exist". Install the one from the same index
   // (removing it is no option here: audio-separator's onnx2torch imports torchvision).

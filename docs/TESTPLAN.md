@@ -1846,3 +1846,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 ## 186. Version 1.0.122: Genre-Knöpfe in allen Modi
 
 1. Create → „Simple“, „Studio“ und „⟳ Loops“: unter dem Stilfeld stehen als erste Knöpfe house, tech house, trance, ambient, downbeat, danach techno, rock, pop … Ein Klick hängt das Genre an den Stil an.
+
+## 187. Version 1.0.123: Schnelle Gesangstrennung installiert wieder
+
+1. Einstellungen → KI-Engines → „Schnelle Gesangstrennung“ (neu) installieren; auf einem PC, der den Fehler hatte, erneut „Installieren“ drücken: das Ende lautet „Fast vocal separation is installed“, nicht „separator failed“.
+2. Ein Lied mit der schnellen Trennung in Gesang und Instrumental zerlegen: es entstehen beide Dateien.
