@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.123
+
+### Fixed
+
+- **Fast vocal separation install:** the install no longer ends with "separator failed" (`No module named 'audioread'`): the missing package `audioread` is now installed with it. If you got this error, press **Install selected** again under **Settings → AI Engines**. Reported by zvyagaaa (#379).
+
 ## 1.0.122
 
 ### New
