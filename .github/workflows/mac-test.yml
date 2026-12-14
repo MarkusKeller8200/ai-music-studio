@@ -1,0 +1,69 @@
+name: Mac test build (Apple Silicon)
+
+# Started by hand (Actions → "Mac test build" → Run workflow). It makes an UNSIGNED test build for Macs with an Apple
+# chip (M1 to M4) and attaches it to the run as a download ("AIMusicStudio-mac-arm64", kept for 14 days). Nothing is
+# released and the in-app update does not see it. Based on the test build of a fork (wiliam635, mac-build branch).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: macOS arm64
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      - run: pnpm install
+
+      # The VST3 plugin host (C++, JUCE). The app also works without it, so a failure here is only reported.
+      - name: Plugin host
+        continue-on-error: true
+        env:
+          MACOSX_DEPLOYMENT_TARGET: '14.0'
+        run: |
+          (
+            set -e
+            cmake -S packages/plugin-host -B phbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=14.0
+            cmake --build phbuild --config Release --target AMSPluginHost -j3
+          ) > ph.log 2>&1 || { grep -E "error|Error" ph.log | head -8 | while read -r l; do echo "::error::$l"; done; exit 1; }
+          f=$(find phbuild -type f -perm +111 -name 'ams-plugin-host' | head -1)
+          if [ -z "$f" ]; then echo "::error::plugin host binary not found"; exit 1; fi
+          mkdir -p packages/plugin-host/dist
+          cp "$f" packages/plugin-host/dist/ams-plugin-host
+          echo "::notice::plugin host built from $f"
+
+      - name: Build the app
+        working-directory: apps/desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          pnpm exec electron-vite build
+          pnpm exec electron-builder --mac dir --arm64 --publish never -c.mac.identity=null -c.mac.icon=resources/icon.png
+
+      # Without a developer account the app cannot be signed properly: an ad-hoc signature lets it start on Apple
+      # chips after "right-click → Open" (macOS asks once).
+      - name: Ad-hoc sign and zip
+        run: |
+          APP="dist/mac-arm64/AI Music Studio.app"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep "$APP"
+          ditto -c -k --keepParent "$APP" AIMusicStudio-mac-arm64.zip
+          ls -la AIMusicStudio-mac-arm64.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AIMusicStudio-mac-arm64
+          path: AIMusicStudio-mac-arm64.zip
+          retention-days: 14
