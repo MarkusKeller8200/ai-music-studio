@@ -1895,3 +1895,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 1. Mastering: Song A öffnen, „Louder“ hoch stellen (z. B. +10 dB). Dann Song B öffnen: „Louder“ steht wieder auf dem Standard, die Kette ist leer/Standard.
 2. Zurück zu Song A (Reiter): seine eigenen Einstellungen (Louder +10) sind wieder da.
 3. Song B, Stil „Soul / R&B“, „Analysieren & vorschlagen“, alle übernehmen: die Lautheitszeile sagt „Ziel … wird auf −14 LUFS gesetzt“ (nicht mehr „etwa −12“); nach dem Übernehmen zeigt die Anzeige etwa −14 LUFS, True Peak ≤ −1 dBFS.
+
+## 195. Version 1.0.131: Geräte-Hinweis der schnellen Modelle
+
+1. Erstellen → Modell „ACE-Step 1.5 Turbo, fast“ (oder XL Turbo fast), Song starten: im Take steht „Using the graphics card: <deine Karte> (Vulkan / CUDA, fast engine) …“, nicht mehr „Using the CPU only … PyTorch cannot use AMD cards“.
+2. Modell „ACE-Step 1.5 Turbo“ (ohne „fast“, PyTorch) auf einer AMD-Karte: der Hinweis „Using the CPU only … is not used“ erscheint weiterhin (das stimmt dort).

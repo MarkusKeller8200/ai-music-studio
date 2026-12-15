@@ -3,6 +3,11 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.131
+
+### Fixed
+- **Create:** the fast ACE-Step models ("Turbo, fast" and "XL Turbo, fast") showed "Using the CPU only … your graphics card is not used: PyTorch cannot use AMD cards" although they run on the graphics card through Vulkan. The line now names the graphics card that is used (reported by an RX 9070 XT user, issue 406).
+
 ## 1.0.130
 
 ### Fixed

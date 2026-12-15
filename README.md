@@ -35,9 +35,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.130: Mastering starts every new song fresh
+### New in 1.0.131: correct device message for the fast models
 
-- **Mastering:** a new song starts from the default settings instead of the ones of the previous song (this could make a track too loud). The assistant names the real loudness target.
+- **Create:** the fast ACE-Step models no longer say "Using the CPU only" while they run on your graphics card; the status line names the card.
+- Since 1.0.130: **Mastering** starts every new song from the default settings instead of the ones of the previous song (this could make a track too loud). The assistant names the real loudness target.
 - Since 1.0.129: **AI assistants fill the Create page:** the new tool `app_fill_create` fills Create with prompt, lyrics and settings, uses your favourite model (the star) and can start the song; `generate_music` can choose the model too.
 - Since 1.0.128: **ACE Music v1 Flash** says in its name that it needs the separate ACE Music app (NVIDIA only, untested); a wiki guide explains the setup.
 - Since 1.0.127: **Mac (test):** installers for Apple Silicon (`.pkg` with an install window, `.dmg`) come with every release, and the Mac app updates itself. Not signed by Apple yet: the warning can be ignored (right-click → Open). Testers wanted: see issue 384.
