@@ -1882,3 +1882,10 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 1. Erstellen → Modell-Liste: der Eintrag heißt „ACE Music v1 Flash (needs the ACE Music app, NVIDIA only, untested)“.
 2. Tooltip / Beschreibung: enthält den Link zur Wiki-Anleitung „ACE-Music-v1-Flash“. Ohne NVIDIA-Karte ist der Eintrag weiterhin grau.
 3. Bibliothek: bereits erzeugte Songs zeigen weiter den Modellnamen „ACE Music v1 Flash“.
+
+## 193. Version 1.0.129: Create per MCP ausfüllen
+
+1. KI-Assistent (z. B. Gemini im AI Chat oder Claude über MCP) bitten: „Erstelle einen Song im Stil X mit Turbo fast, 179 Sekunden, Lyrics frei erfinden.“ Die Seite Erstellen öffnet sich, Beschreibung, Songtext, Sprache, Länge sind ausgefüllt, das Modell ist das mit dem ★ (Favorit). Mit „start“ beginnt der Take sofort in der Takes-Liste.
+2. Ein anderes Modell nennen („ace-step-1.5“): das Modell in der Liste wechselt. Ein nicht nutzbares Modell: die Fehlermeldung nennt den Grund.
+3. Die Felder lassen sich danach von Hand ändern; Create merkt sie sich beim Seitenwechsel.
+4. `generate_music` ohne Modell (nur über MCP): nimmt das empfohlene Modell des PCs, auf AMD also Turbo fast statt ACE-Step v1 (Hinweis „Using the CPU only“ erscheint nicht mehr).
