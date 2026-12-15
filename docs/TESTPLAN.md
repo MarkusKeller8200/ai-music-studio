@@ -1858,3 +1858,10 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 2. Erstellen → Modell „ACE-Step 1.5“ wählen: dieser Hinweis steht nicht da.
 3. Erstellen → Loops: der Hinweis steht da (Loops nutzt MusicGen).
 4. Einstellungen → Über: ein kurzer Absatz zu den Rechten und der Verantwortung des Erstellers, mit Link.
+
+## 189. Version 1.0.125: Erstellen merkt sich das Formular
+
+1. Erstellen: Stil-Beschreibung und Lyrics eingeben, ein paar Einstellungen ändern (z. B. Modell, BPM).
+2. In die Bibliothek wechseln, dann zurück zu Erstellen: Beschreibung, Lyrics und Einstellungen sind noch da.
+3. Modus wechseln (z. B. Loops), zur Bibliothek und zurück: der Modus ist derselbe.
+4. App schließen und neu öffnen: das Formular ist wieder leer (gewollt).

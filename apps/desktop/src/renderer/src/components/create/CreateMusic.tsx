@@ -333,15 +333,21 @@ function SingerVoiceSelect({ value, onChange }: { value: string; onChange: (v: s
   )
 }
 
+type CreateModeName = 'simple' | 'studio' | 'loop' | 'remix'
+// the form survives a trip to another page (for example the Library to copy lyrics): the page is unmounted then,
+// so the last settings, prompt and lyrics are kept here until the app is closed
+let savedForm: { p: MusicParams; mode: CreateModeName } | null = null
+
 export function CreateMusic(): React.ReactElement {
   const [favEngine, setFavEngine] = useState<string>(readFavEngine)
-  const [p, setP] = useState<MusicParams>(() => { const fav = readFavEngine(); return fav ? { ...DEFAULT_PARAMS, engine: fav } : DEFAULT_PARAMS })
+  const [p, setP] = useState<MusicParams>(() => { if (savedForm) return savedForm.p; const fav = readFavEngine(); return fav ? { ...DEFAULT_PARAMS, engine: fav } : DEFAULT_PARAMS })
   const toggleFavEngine = (): void => {
     const next = favEngine === p.engine ? '' : p.engine
     try { if (next) localStorage.setItem(FAV_ENGINE_KEY, next); else localStorage.removeItem(FAV_ENGINE_KEY) } catch { /* private mode */ }
     setFavEngine(next)
   }
-  const [mode, setModeRaw] = useState<'simple' | 'studio' | 'loop' | 'remix'>('studio')
+  const [mode, setModeRaw] = useState<CreateModeName>(() => savedForm?.mode ?? 'studio')
+  useEffect(() => { savedForm = { p, mode } }, [p, mode])
   const [advancedOpen, setAdvancedOpen] = useState(false)
   const [engine, setEngine] = useState<EngineState | null>(null)
   const [engineError, setEngineError] = useState('')
