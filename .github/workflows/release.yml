@@ -297,3 +297,87 @@ jobs:
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # The Mac installers (.pkg with an install window, .dmg): UNSIGNED, Apple Silicon only. They are attached to the same
+  # release as the Windows and Linux files. A failure here never stops the Windows / Linux release (continue-on-error).
+  # There is no in-app update on the Mac while the app is unsigned: people download the new .pkg from the release page.
+  build-mac:
+    name: macOS installer (unsigned)
+    needs: [decide, build-windows]
+    if: needs.decide.outputs.go == 'true'
+    runs-on: macos-15
+    continue-on-error: true
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      - run: pnpm install
+
+      # The VST3 plugin host (C++, JUCE). The app also works without it, so a failure here is only reported.
+      - name: Plugin host
+        continue-on-error: true
+        env:
+          MACOSX_DEPLOYMENT_TARGET: '14.0'
+        run: |
+          (
+            set -e
+            cmake -S packages/plugin-host -B phbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=14.0
+            cmake --build phbuild --config Release --target AMSPluginHost -j3
+          ) > ph.log 2>&1 || { grep -E "error|Error" ph.log | head -8 | while read -r l; do echo "::error::$l"; done; exit 1; }
+          f=$(find phbuild -type f -perm +111 -name 'ams-plugin-host' | head -1)
+          if [ -z "$f" ]; then echo "::error::plugin host binary not found"; exit 1; fi
+          mkdir -p packages/plugin-host/dist
+          cp "$f" packages/plugin-host/dist/ams-plugin-host
+          echo "::notice::plugin host built from $f"
+
+      - name: Build the app
+        working-directory: apps/desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          pnpm exec electron-vite build
+          pnpm exec electron-builder --mac dir --arm64 --publish never -c.mac.identity=null -c.mac.icon=resources/icon.png
+
+      # Without a developer account the app cannot be signed properly: an ad-hoc signature lets it start on Apple
+      # chips after "right-click → Open" (macOS asks once).
+      - name: Ad-hoc sign
+        run: |
+          APP="dist/mac-arm64/AI Music Studio.app"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep "$APP"
+          ditto -c -k --keepParent "$APP" AIMusicStudio-mac-arm64.zip
+
+      # The installers: a .pkg (a window that walks through Welcome, Licence, Destination, Install and Done, like the
+      # Windows installer) and a .dmg (drag the app to Applications). Both are made from the signed app above.
+      - name: Installers (pkg and dmg)
+        working-directory: apps/desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          cp ../../LICENSE installer-mac/license.txt
+          pnpm exec electron-builder --prepackaged "../../dist/mac-arm64/AI Music Studio.app" --mac pkg dmg --arm64 --publish never \
+            -c.directories.buildResources=installer-mac -c.mac.identity=null -c.mac.icon=resources/icon.png \
+            -c.pkg.license=license.txt -c.pkg.welcome=welcome.html -c.pkg.conclusion=conclusion.html \
+            -c.pkg.installLocation=/Applications -c.pkg.isRelocatable=false -c.pkg.allowAnywhere=false \
+            -c.artifactName='AIMusicStudio-${version}-mac-arm64.${ext}'
+          ls -la ../../dist
+
+      - name: Add the Mac installers to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ format('v{0}', needs.decide.outputs.version) }}
+          files: |
+            dist/*.pkg
+            dist/*.dmg
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
