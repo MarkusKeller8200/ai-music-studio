@@ -110,6 +110,14 @@ jobs:
           ls /tmp/up/Old
           echo "::notice::the update swap works"
 
+      # The app's own Python on the Mac (no python.org installer, no password): picked, downloaded, unpacked, a venv and pip work.
+      - name: Own Python test
+        working-directory: apps/desktop
+        run: |
+          pnpm exec esbuild src/main/macPythonLogic.ts --bundle --platform=node --outfile=/tmp/mpl.cjs --log-level=error
+          node ../../.github/scripts/mac-python-check.cjs /tmp/mpl.cjs
+          echo "::notice::the app's own Python works on the Mac"
+
       - uses: actions/upload-artifact@v4
         with:
           name: AIMusicStudio-mac-arm64

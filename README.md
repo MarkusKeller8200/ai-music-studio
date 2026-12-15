@@ -15,7 +15,7 @@ Stem Maker Turorial https://www.youtube.com/watch?v=tDj2Nvpm5gw
 
 ## Easy Windows installation
 
-No programming, no command line: just the installer. **Windows 10/11 (64-bit) only for now:** a Mac version needs a Mac tester, and there is none yet. If you have a Mac and would like to help, open an [issue](https://github.com/pierrecinema/ai-music-studio/issues).
+No programming, no command line: just the installer. **Windows 10/11 (64-bit)** is the main version; a **Mac version (Apple Silicon, test)** is described below the Windows steps.
 
 1. **Download** `AIMusicStudio-Setup-<version>.exe` from the **[latest release](https://github.com/pierrecinema/ai-music-studio/releases/latest)**.
 2. **Run it.** The first time, Windows shows a blue window *"Windows protected your PC"* (Microsoft Defender SmartScreen), because the installer is not code-signed yet and Windows does not know the publisher. It is not a virus warning: click **More info**, then **Run anyway**. Some antivirus programs ask as well.
@@ -23,6 +23,18 @@ No programming, no command line: just the installer. **Windows 10/11 (64-bit) on
 4. **For the AI features** (songs, loops, stems, mastering): on the first start the **setup assistant** checks your computer and installs a package with one click (*Recommended*, *Everything* or *Studio only*). Nothing to install by hand: if there is no fitting Python on the PC, the app sets up its own. The models download once (several GB).
 
 **Updates come automatically:** the app checks for new versions and installs them with one click (Settings → Updates). The SmartScreen warning only comes with the installer downloaded in the browser.
+
+### Install on a Mac (Apple Silicon, test version)
+
+A Mac version (M1, M2, M3 or newer) is available as a **test**: it is built and started on a Mac by the automatic checks, but only a few people have tried it so far. Tell us how it goes in [issue 384](https://github.com/pierrecinema/ai-music-studio/issues/384). Intel Macs are not supported.
+
+1. **Download** `AIMusicStudio-<version>-mac-arm64.pkg` (install window) or `AIMusicStudio-<version>-mac-arm64.dmg` from the **[latest release](https://github.com/pierrecinema/ai-music-studio/releases/latest)**. If the newest release does not list the Mac files yet, take the one before it.
+2. **Install:** open the `.pkg` and follow the window (Welcome, Licence, Install, Done); the app goes into *Applications*. With the `.dmg`, drag **AI Music Studio** into *Applications*.
+3. **First start, the Apple warning:** the app is **not signed by Apple yet** (like the Windows installer is not signed yet), so macOS says it cannot be opened. It is not a virus warning. Do one of these once: **right-click** the app (or the `.pkg`) → **Open** → **Open**; or *System Settings → Privacy & Security* → scroll down → **Open Anyway**. If macOS says the app is "damaged", open the *Terminal* once and run `xattr -cr "/Applications/AI Music Studio.app"` (for the `.pkg`: `xattr -cr` on the downloaded file first).
+4. **Python for the AI features:** install **Python 3.10, 3.11 or 3.12** from [python.org](https://www.python.org/downloads/) first (the Studio, piano roll, mixer and library work without it). Then the **setup assistant** opens on the first start and installs the AI engines with one click.
+5. **Updates:** the Mac app checks the releases at start and once a day and asks "Update available"; it downloads the new version, replaces itself and starts again.
+
+Known limits: no Apple signature yet (the warning above), and the AI features (songs, stems, mastering) have not been checked on a real Mac yet: that is what the test is for. Songs can take longer than on a PC with a graphics card.
 
 **[📖 Wiki: every menu and function explained](https://github.com/pierrecinema/ai-music-studio/wiki)** · Manual (German, incl. first-time setup): [docs/MANUAL.md](docs/MANUAL.md) · Testing and reporting problems: [docs/TESTING.md](docs/TESTING.md) · Test plan: [docs/TESTPLAN.md](docs/TESTPLAN.md)
 
