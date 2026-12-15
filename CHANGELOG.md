@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.125
+
+### Fixed
+- **Create:** the form keeps your settings, style prompt and lyrics when you switch to another page (for example to the Library to copy lyrics) and come back. They stay until you close the app.
+- The licence of AudioLDM 2 is shown correctly now (CC-BY-NC-SA 4.0, non-commercial only).
+
 ## 1.0.124
 
 ### New

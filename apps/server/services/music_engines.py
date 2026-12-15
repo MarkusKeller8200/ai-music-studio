@@ -72,7 +72,7 @@ ENGINES: list[EngineInfo] = [
     EngineInfo("audioldm2-music", "AudioLDM 2 (music)", "built-in",
                "Music clips of about 10 s from a text description (latent diffusion). Takes LoRA training well, "
                "see the AudioLDM LoRA paper in the manual.",
-               "Research model, CC-BY-NC 4.0 (non-commercial only)", False, 10, 8, 4,
+               "Research model, CC-BY-NC-SA 4.0 (non-commercial only)", False, 10, 8, 4,
                "roughly 3 to 10 minutes for 10 s on a CPU", False, "cvssp/audioldm2-music"),
     EngineInfo("musicldm", "MusicLDM", "built-in",
                "Music clips of about 10 s, trained on music only (latent diffusion).",
