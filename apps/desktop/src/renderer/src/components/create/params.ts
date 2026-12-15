@@ -150,7 +150,9 @@ export const LANGUAGES = [
   'Korean', 'Russian', 'Dutch', 'Turkish', 'Arabic', 'Hindi',
 ]
 
-export const KEYS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
+const KEY_ROOTS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
+// a bare note is a major key (as before); "A minor" etc. is sent to the model as written
+export const KEYS = [...KEY_ROOTS, ...KEY_ROOTS.map((k) => `${k} minor`)]
   .flatMap((k) => [`${k} major`, `${k} minor`])
 
 export const TIME_SIGNATURES = ['4/4', '3/4', '6/8', '2/4', '5/4', '7/8', '12/8']

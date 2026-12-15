@@ -3,6 +3,11 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.126
+
+### New
+- **Create:** the Key list has minor keys now (C minor to B minor) next to the major keys. Before, only major keys could be chosen.
+
 ## 1.0.125
 
 ### Fixed

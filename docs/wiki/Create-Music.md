@@ -69,7 +69,7 @@ Make songs and loops with AI on your own PC. Three modes at the top right: **Sim
 | **Compute** | Where the AI runs: **Automatic** (what suits this PC), **graphics card** (faster, where the model can) or **Processor only** (always works, slowest). |
 | **Precision** | How exactly the numbers are calculated. bf16 needs less memory but only RTX 30 cards and newer handle it; older cards use fp32. Auto picks for you. |
 | **Length** | Seconds. Empty: the model decides (about 60 s). Minimum 5 s. |
-| **Tempo · Key** | BPM (30–300) and musical key. Empty: the model decides. A request to the model, usually followed but not guaranteed. |
+| **Tempo · Key** | BPM (30–300) and musical key (major keys, and minor keys such as "A minor"). Empty: the model decides. A request to the model, usually followed but not guaranteed. |
 | **Time** | Time signature, for example 4/4 or 3/4 (waltz). Empty: the model decides. |
 | **Language** | The language the lyrics are sung in. |
 | **Voice** | Any, male or female singer. |
