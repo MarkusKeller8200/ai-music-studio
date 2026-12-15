@@ -22,5 +22,6 @@
 
 **Reference**
 - [[Keyboard Shortcuts]]
+- [[Rights on Your Tracks]]
 - [[Feedback and Troubleshooting]]
 - [[MCP]]

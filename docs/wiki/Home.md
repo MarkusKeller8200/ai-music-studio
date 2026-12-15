@@ -43,7 +43,7 @@ Coming later: Karaoke Export, Video Composer and Cloud Rendering (Pro): see [[Co
 
 All changes: [release notes](https://github.com/pierrecinema/ai-music-studio/releases).
 
-Also: the [[Top Bar]] (File menu, transport, BPM, AUTO SYNC, metronome), [[Keyboard Shortcuts]] (Ableton Live or Cubase layout), [[Feedback and Troubleshooting]] and [[MCP]] (let AI agents use the app).
+Also: the [[Top Bar]] (File menu, transport, BPM, AUTO SYNC, metronome), [[Keyboard Shortcuts]] (Ableton Live or Cubase layout), [[Rights on Your Tracks]] (can I use my songs and loops commercially?), [[Feedback and Troubleshooting]] and [[MCP]] (let AI agents use the app).
 
 ---
 *This wiki is generated from the folder `docs/wiki` in the repository and updated with every release.*

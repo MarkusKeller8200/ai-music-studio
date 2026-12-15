@@ -1,5 +1,7 @@
 # Create Music ✨
 
+> **Can I use what I make commercially?** It depends on the model: see [[Rights on Your Tracks]]. MusicGen (and so the Loops mode) is non-commercial only.
+
 > 📍 **In the app:** left menu → ✨ Create Music &nbsp;·&nbsp; [[Home]] &nbsp;·&nbsp; **click an option below** for the detailed description
 
 ![Create Music](https://raw.githubusercontent.com/pierrecinema/ai-music-studio/main/docs/screenshots/create-studio-v1.png)
