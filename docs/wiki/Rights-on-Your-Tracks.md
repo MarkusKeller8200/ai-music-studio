@@ -47,6 +47,14 @@ Planned engines (Stable Audio Open, YuE) are not in the program yet.
 
 YouTube, Spotify, TikTok and distributors each have rules for AI music: many ask you to **mark it as AI-generated**, and some reject or demote mass-produced, repetitive uploads. Automatic copyright systems (Content ID) can wrongly flag AI tracks; keep your project files and the licence page of the model as proof. Check the current rules of the platform before you upload.
 
+## Need commercial rights for a non-commercial model?
+
+There is no ready-made "licence per track" for these models. We found no commercial licence programme for MusicGen (Meta), AudioLDM 2 or MusicLDM; their licences (CC BY-NC) only say that the owners can grant other permission if you ask them. The easy way is to use a model marked ✅ above. For ACE Music v1 Flash, only a music-generation *service* needs a separate written licence (contact in its [licence](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE)); normal use of the songs needs none.
+
+## Who is responsible?
+
+Like with a photo: whoever publishes a track is responsible for having the rights to it. The model makers and AI Music Studio provide tools; they are not liable for tracks made or published without the needed rights.
+
 ## 6. A short checklist
 
 1. Use a ✅ model (ACE-Step, ACE Music v1 Flash, DiffRhythm) if you want to earn money.
