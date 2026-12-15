@@ -35,9 +35,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.128: ACE Music v1 Flash is labelled clearly
+### New in 1.0.129: AI assistants fill the Create page
 
-- **Create → Model:** ACE Music v1 Flash now says in its name that it needs the separate ACE Music app (NVIDIA only, untested); a new wiki guide explains the setup.
+- **MCP / AI Chat:** the new tool `app_fill_create` fills Create with prompt, lyrics and settings, uses your favourite model (the star) and can start the song; you see and can edit everything. `generate_music` can now choose the model too.
+- Since 1.0.128: **ACE Music v1 Flash** says in its name that it needs the separate ACE Music app (NVIDIA only, untested); a wiki guide explains the setup.
 - Since 1.0.127: **Mac (test):** installers for Apple Silicon (`.pkg` with an install window, `.dmg`) come with every release, and the Mac app updates itself. Not signed by Apple yet: the warning can be ignored (right-click → Open). Testers wanted: see issue 384.
 - Since 1.0.126: **Create → Key:** minor keys next to the major keys.
 - Since 1.0.125: **Create** keeps your settings, prompt and lyrics when you visit another page and come back.

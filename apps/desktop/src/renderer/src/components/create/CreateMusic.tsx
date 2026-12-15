@@ -337,6 +337,16 @@ type CreateModeName = 'simple' | 'studio' | 'loop' | 'remix'
 // the form survives a trip to another page (for example the Library to copy lyrics): the page is unmounted then,
 // so the last settings, prompt and lyrics are kept here until the app is closed
 let savedForm: { p: MusicParams; mode: CreateModeName } | null = null
+// an outside caller (the MCP tool app_fill_create, so an AI assistant) fills the form and may press Create
+let pendingStart = false
+export function fillCreateForm(patch: Partial<MusicParams>, start: boolean): MusicParams {
+  const base = savedForm?.p ?? { ...DEFAULT_PARAMS, engine: readFavEngine() || DEFAULT_PARAMS.engine }
+  const next = { ...base, ...patch }
+  savedForm = { p: next, mode: savedForm?.mode ?? 'studio' }
+  pendingStart = start
+  window.dispatchEvent(new CustomEvent('ams-create-fill'))
+  return next
+}
 
 export function CreateMusic(): React.ReactElement {
   const [favEngine, setFavEngine] = useState<string>(readFavEngine)
@@ -553,6 +563,19 @@ export function CreateMusic(): React.ReactElement {
       setError(String((e as Error).message))
     }
   }
+
+  // filled from outside (see fillCreateForm): take over the values and, when asked, press Create
+  const [autoStart, setAutoStart] = useState<boolean>(() => { const v = pendingStart; pendingStart = false; return v })
+  useEffect(() => {
+    const onFill = (): void => { if (!savedForm) return; setP(savedForm.p); setModeRaw(savedForm.mode); if (pendingStart) { pendingStart = false; setAutoStart(true) } }
+    window.addEventListener('ams-create-fill', onFill)
+    return () => window.removeEventListener('ams-create-fill', onFill)
+  }, [])
+  useEffect(() => {
+    if (!autoStart) return
+    setAutoStart(false)
+    void create()
+  }, [autoStart]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const runAI = async (what: string, fn: () => Promise<void>) => {
     setAiBusy(what); setError(null)

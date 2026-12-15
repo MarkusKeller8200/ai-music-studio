@@ -112,12 +112,19 @@ MCP_TOOLS = [
         "description": ("Generate a song as AUDIO with the music AI (ACE-Step, optionally with LoRA styles; vocals from lyrics). Slow: "
                         "minutes with an NVIDIA GPU, often 10-30 minutes or more on a CPU, the first time also a model download. Returns a "
                         "jobId; poll get_music_job; the song lands in the Library. For a song made of editable MIDI tracks in the Studio "
-                        "(seconds) use app_generate_song instead. Use this only when the user asks for an AI-generated recording or vocals."),
+                        "(seconds) use app_generate_song instead. Use this only when the user asks for an AI-generated recording or vocals. "
+                        "When the app window is open, prefer app_fill_create (it fills the Create page, uses the favourite model and can start the song)."),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "prompt": {"type": "string"},
                 "lyrics": {"type": "string"},
+                "title": {"type": "string"},
+                "engine": {"type": "string", "description": "Model id, e.g. ace-step-cpp (ACE-Step 1.5 Turbo fast), ace-step-1.5, ace-step. Default: the model recommended for this PC. Prefer app_fill_create when the app window is open: it uses the user's favourite model and shows the form."},
+                "language": {"type": "string", "description": "Sung language, e.g. English, German"},
+                "voice": {"type": "string", "enum": ["any", "male", "female"]},
+                "bpm": {"type": "integer", "minimum": 30, "maximum": 300},
+                "key": {"type": "string", "description": "e.g. C, F#, A minor"},
                 "duration": {"type": "integer", "minimum": 5, "maximum": 600},
                 "instrumental": {"type": "boolean"},
                 "loras": {
@@ -244,6 +251,8 @@ APP_TOOLS = [
           {"path": _S, "paths": {"type": "array", "items": _S}, "track": _TRACK, "startBar": _N, "loopBpm": _N}),
     _tool("app_show", "Show a page of the app (studio, piano-roll, mixer, mastering, instruments, create, library, vocal-editor, stem-splitter, karaoke, video-composer, ai-chat, settings) and/or select a track and clip",
           {"page": _S, "track": _TRACK, "clip": _CLIP}),
+    _tool("app_fill_create", "Fill the Create music page of the app with a song (the user sees and can edit prompt, lyrics and settings) and optionally start it. Uses the user's FAVOURITE model (the star in Create) unless engine names another one (id or name, e.g. 'ace-step-cpp' / 'Turbo fast'). Set start: true to press Create. Always give prompt (style tags) and, for songs with vocals, lyrics with [Verse]/[Chorus] markers. Slow to render: the song lands in the Library",
+          {"prompt": _S, "lyrics": _S, "title": _S, "engine": _S, "language": _S, "voice": {"type": "string", "enum": ["any", "male", "female"]}, "bpm": _I, "key": _S, "timeSignature": _S, "duration": _I, "instrumental": _B, "start": _B}),
     # plugins, instruments, styles
     _tool("app_list_plugins", "Plugins found on this PC (Settings -> Plugins), built-in sounds, sound-pack instruments (General MIDI programs) and built-in effects. kind: instrument, midi, effect or all",
           {"kind": {"type": "string", "enum": ["instrument", "midi", "effect", "all"]}}),
@@ -401,7 +410,14 @@ async def call_tool(body: dict):
 
 async def _call_extra(name: str, args: dict):
     if name == "generate_music":
-        from api.routes.music_gen import generate_music, GenerateMusicRequest
+        from api.routes.music_gen import generate_music, GenerateMusicRequest, engines as _engines
+        args = dict(args)
+        if not args.get("engine"):
+            # no model named: the one recommended for this PC (the Fast Turbo model on cards without CUDA), not always ACE-Step v1
+            try:
+                args["engine"] = (await _engines())["recommended"]
+            except Exception:  # noqa: BLE001
+                pass
         return await generate_music(GenerateMusicRequest(**args))
     if name == "get_music_job":
         import time

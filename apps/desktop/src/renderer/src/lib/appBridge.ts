@@ -322,6 +322,38 @@ const HANDLERS: Record<string, (a: Args) => unknown | Promise<unknown>> = {
     return { page: useUIStore.getState().activeView, selectedTrack: useProjectStore.getState().selectedTrackId }
   },
 
+  // ── Create music: fill the form (and start) ──
+  fill_create: async (a) => {
+    const { api } = await import('./api')
+    const cm = await import('../components/create/CreateMusic')
+    const patch: Record<string, unknown> = {}
+    for (const k of ['title', 'prompt', 'lyrics', 'language', 'key', 'timeSignature'] as const) if (a[k] !== undefined) patch[k] = String(a[k])
+    for (const k of ['duration', 'bpm'] as const) if (a[k] !== undefined) patch[k] = String(Math.round(Number(a[k])))
+    if (a.voice !== undefined) patch.voice = ['male', 'female'].includes(String(a.voice)) ? String(a.voice) : 'any'
+    if (a.instrumental !== undefined) { patch.instrumental = !!a.instrumental; if (a.instrumental) patch.acapella = false }
+    // the model: the favourite one (star in Create) unless another is named by id or name
+    const want = String(a.engine ?? 'favourite').trim().toLowerCase()
+    const list = await api.music.engines().catch(() => null)
+    let fav = ''
+    try { fav = localStorage.getItem('ams-default-engine') || '' } catch { /* no storage */ }
+    let id = ''
+    if (!want || want === 'favourite' || want === 'favorite') id = fav
+    else if (list) {
+      const hit = list.engines.find((e) => e.id.toLowerCase() === want) ?? list.engines.find((e) => e.name.toLowerCase().includes(want))
+      if (!hit) throw new Error(`No model "${a.engine}". Models: ${list.engines.map((e) => `${e.id} (${e.name})`).join('; ')}`)
+      id = hit.id
+    } else id = want
+    if (id && list) {
+      const e = list.engines.find((x) => x.id === id)
+      if (e && !e.usable) throw new Error(`The model ${e.name} cannot be used on this PC: ${e.reason}`)
+    }
+    if (id) patch.engine = id
+    useUIStore.getState().setActiveView('create')
+    const filled = cm.fillCreateForm(patch as never, !!a.start)
+    const e = list?.engines.find((x) => x.id === filled.engine)
+    return { page: 'create', model: e ? e.name : filled.engine, started: !!a.start, filled: Object.keys(patch) }
+  },
+
   // ── plugins and instruments ──
   list_plugins: (a) => {
     const st = usePluginsStore.getState()

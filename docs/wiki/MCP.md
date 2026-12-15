@@ -20,6 +20,7 @@ Tools: generate music, LoRAs, stems, Audio → MIDI, mastering, system info and 
 |---|---|
 | Project and files | `app_get_project` (everything about the project), `app_set_project` (name, tempo, time signature, count-in, master volume), `app_new_project`, `app_open_project`, `app_save_project`, `app_undo`, `app_import_file` (audio or MIDI), `app_export_audio` (WAV / MP3, in the background) and `app_export_status`, `app_export_midi` |
 | Pages | `app_show` (a page of the app, select a track or clip) |
+| Create music | `app_fill_create` (fills the Create page with prompt, lyrics, title, language, voice, BPM, key and length, uses your **favourite model** (the star in Create) unless another model is named, and with `start: true` presses Create) |
 | Lists | `app_list_plugins`, `app_list_effect_types`, `app_list_styles` (genres, drum / bass / guitar styles), `app_sound_packs` (status, install) |
 | Tracks | `app_add_track`, `app_add_midi_track`, `app_duplicate_track`, `app_move_track`, `app_remove_track`, `app_set_track` (name, color, volume, pan, mute, solo, room), `app_group_tracks`, `app_ungroup` |
 | Instruments | `app_set_instrument` (VST instrument such as `Dexed`, or a sound-pack program), `app_add_midi_effect` (for example `BlueArp`) |
@@ -35,6 +36,6 @@ In Claude Code, `/permissions` → *Allow* → `mcp__ai-music-studio` lets Claud
 
 After an app update, start a new Claude session (or reconnect the MCP server) so it loads the new tool list.
 
-**A song as MIDI or as audio:** *write a song* in the Studio uses `app_generate_song` (MIDI tracks in seconds). `generate_music` records a song with the music AI (audio, with vocals); it takes minutes with an NVIDIA graphics card and often 10–30 minutes or more on a CPU. Its progress shows in the status bar at the bottom of the app and on *Create music*.
+**A song as MIDI or as audio:** *write a song* in the Studio uses `app_generate_song` (MIDI tracks in seconds). With the app window open, an AI assistant should use `app_fill_create`: you see the prompt and lyrics on the Create page, it uses your favourite model, and the song shows up in the Takes list. `generate_music` records a song with the music AI without the page (it has `engine`, `language`, `voice`, `bpm`, `key` and `title` since 1.0.129; without `engine` it takes the model recommended for this PC) (audio, with vocals); it takes minutes with an NVIDIA graphics card and often 10–30 minutes or more on a CPU. Its progress shows in the status bar at the bottom of the app and on *Create music*.
 
 Examples for Claude: *"Make a MIDI track with Dexed, put BlueArp in front of it and write an A minor chord over 4 bars."* *"Write a funk song in E minor at 104 BPM, put a compressor on the bass and a hall reverb on the melody, then export it to my desktop as MP3."* The server listens only on `127.0.0.1`; the tools read files you give them as paths, so use it only with agents you trust.

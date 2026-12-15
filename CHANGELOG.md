@@ -3,6 +3,13 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.129
+
+### New
+- **AI assistants (MCP, AI Chat) can now fill the Create page:** the new tool `app_fill_create` writes prompt, lyrics, title, language, voice, BPM, key and length into Create, uses your **favourite model** (the star in Create) unless another model is named, and can press Create. You see what the assistant wrote and can change it.
+### Fixed
+- `generate_music` (MCP) could not choose a model and always used ACE-Step v1, which runs on the processor on AMD cards. It now has `engine`, `language`, `voice`, `bpm`, `key` and `title`, and without `engine` it takes the model recommended for the PC.
+
 ## 1.0.128
 
 ### Changed
