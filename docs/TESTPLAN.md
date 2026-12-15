@@ -1871,3 +1871,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 1. Erstellen → Studio → Key öffnen: nach den Dur-Tönen (C bis B) folgen die Moll-Tonarten („A minor“ usw.).
 2. „A minor“ wählen und einen Song erzeugen: im Protokoll steht `keyscale: A minor`, der Song klingt nach Moll.
 3. Eine Dur-Tonart wählen (z. B. „G“): wie bisher.
+
+## 191. Version 1.0.127: Mac-Update
+
+(Nur mit einem Mac.) 1. Die Version 1.0.127 über das `.pkg` installieren (Rechtsklick → Öffnen, der Installer-Assistent führt durch Willkommen, Lizenz, Installation, Fertig). 2. Sobald eine neuere Version erscheint: Einstellungen → Updates → „Nach Updates suchen“ zeigt „Update verfügbar“; „Herunterladen“, dann „Neu starten und installieren“: die App schließt, ersetzt sich und startet neu in der neuen Version. 3. Windows: das Update funktioniert wie bisher.
+

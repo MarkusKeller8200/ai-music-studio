@@ -15,6 +15,7 @@ import { stemFile, pianoFocus, deleteBelongsToNotes } from '../src/renderer/src/
 import { DEFAULT_PARAMS, paramsFromSettings, settingsOf, toRequest } from '../src/renderer/src/components/create/params'
 import { settingLines } from '../src/renderer/src/lib/songSettings'
 import { autoStructure } from '../src/renderer/src/lib/lyrics'
+import { isNewer, pickMacUpdate, swapScript } from '../src/main/macUpdateLogic'
 import { installProgress, rapLyrics } from '../src/renderer/src/lib/singer'
 import { snapDrag } from '../src/renderer/src/edit/grid'
 import { armedTrack, inputChannel, pickInput } from '../src/renderer/src/audio/recInput'
@@ -1021,6 +1022,17 @@ check('hardware display: brand colours, dull when idle, warning colour near the 
   check('stretches: peak, true peak, rms, duration, correlation equal', Math.abs(seg.samplePeak - whole.samplePeak) < 1e-6 && Math.abs(seg.truePeak - whole.truePeak) < 0.05 && Math.abs(seg.rms - whole.rms) < 1e-4 && Math.abs(seg.duration - whole.duration) < 1e-9 && Math.abs(seg.correlation - whole.correlation) < 0.01,
     JSON.stringify([seg.samplePeak, whole.samplePeak, seg.truePeak, whole.truePeak, seg.rms, whole.rms, seg.correlation, whole.correlation]))
   check('stretches: coarse waveform has the peak', Math.abs(coarseMax - whole.samplePeak / 20 * 20 * 0 - coarseMax) < 1 && coarseMax > 0.5)
+  // the Mac updater
+  check('mac update: newer version detected', isNewer('1.0.127', '1.0.126') && isNewer('v1.1.0', '1.0.999') && isNewer('2.0.0', '1.9.9'))
+  check('mac update: same or older is not newer', !isNewer('1.0.126', '1.0.126') && !isNewer('1.0.9', '1.0.10'))
+  const macAsset = { name: 'AIMusicStudio-1.0.127-mac-arm64.zip', browser_download_url: 'https://x/z.zip', size: 5 }
+  check('mac update: offered when the release has a Mac zip and is newer',
+    pickMacUpdate({ tag_name: 'v1.0.127', assets: [{ name: 'latest.yml', browser_download_url: '', size: 1 }, macAsset] }, '1.0.126')?.version === '1.0.127')
+  check('mac update: not offered without a Mac zip, for a draft, or when not newer',
+    pickMacUpdate({ tag_name: 'v1.0.127', assets: [] }, '1.0.126') === null
+    && pickMacUpdate({ tag_name: 'v1.0.127', draft: true, assets: [macAsset] }, '1.0.126') === null
+    && pickMacUpdate({ tag_name: 'v1.0.126', assets: [macAsset] }, '1.0.126') === null && pickMacUpdate(null, '1.0.0') === null)
+  check('mac update: the swap script moves, copies, falls back and restarts', /mv "\$TARGET"/.test(swapScript()) && /ditto "\$NEW"/.test(swapScript()) && /osascript/.test(swapScript()) && /open "\$TARGET"/.test(swapScript()))
 }
 console.log(`${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)

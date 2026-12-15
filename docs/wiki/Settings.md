@@ -125,7 +125,7 @@ If the backend runs but the server did not answer, reinstall the backend in *AI 
 <details>
 <summary><b>Updates</b> &nbsp;<sub>check and install new versions</sub></summary>
 
-Shows the installed version. **Check for updates** looks for a new release (the app also checks at start and once a day). When one exists, **Restart and install** downloads it and installs it with one click; your projects stay as they are. The changelog of each version is on the GitHub release page.
+Shows the installed version. **Check for updates** looks for a new release (the app also checks at start and once a day). When one exists, **Restart and install** downloads it and installs it with one click; your projects stay as they are. The changelog of each version is on the GitHub release page. On the Mac the app has its own updater (it downloads the new version, replaces itself and starts again); the Mac app is not signed by Apple yet.
 
 </details>
 

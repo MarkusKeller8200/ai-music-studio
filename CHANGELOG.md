@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.127
+
+### New
+- **Mac:** the Mac app updates itself like the Windows one. It checks the GitHub releases at start and once a day, asks "Update available", downloads the new version, replaces itself and starts again. (The built-in updater does not work for apps that Apple has not signed, so the Mac has its own.)
+- **Mac:** every release now carries the Mac installers: a `.pkg` with an install window (Welcome, Licence, Install, Done) and a `.dmg`, both for Apple Silicon. They are not signed by Apple yet, so macOS shows a warning at the first start that can be ignored (right-click → Open).
+
 ## 1.0.126
 
 ### New

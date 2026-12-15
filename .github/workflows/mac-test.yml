@@ -96,6 +96,20 @@ jobs:
           if ! pgrep -f "AI Music Studio.app/Contents/MacOS" > /dev/null; then echo "::error::the app is not running after 50 s"; exit 1; fi
           echo "::notice::the app is running after the install"
 
+      # The Mac self-update swaps the app with a shell script: try it on two dummy apps (old one replaced by new one).
+      - name: Update swap test
+        working-directory: apps/desktop
+        run: |
+          pnpm exec esbuild src/main/macUpdateLogic.ts --bundle --platform=node --outfile=/tmp/ml.cjs --log-level=error
+          node -e "require('fs').writeFileSync('/tmp/swap.sh', require('/tmp/ml.cjs').swapScript())"
+          mkdir -p "/tmp/up/Old/AI Music Studio.app/Contents" "/tmp/up/new/AI Music Studio.app/Contents"
+          echo old > "/tmp/up/Old/AI Music Studio.app/Contents/v.txt"; echo new > "/tmp/up/new/AI Music Studio.app/Contents/v.txt"
+          bash /tmp/swap.sh 999999 "/tmp/up/new/AI Music Studio.app" "/tmp/up/Old/AI Music Studio.app" /tmp/up/swap.log || true
+          cat /tmp/up/swap.log
+          test "$(cat "/tmp/up/Old/AI Music Studio.app/Contents/v.txt")" = "new" || { echo "::error::the swap did not replace the app"; exit 1; }
+          ls /tmp/up/Old
+          echo "::notice::the update swap works"
+
       - uses: actions/upload-artifact@v4
         with:
           name: AIMusicStudio-mac-arm64

@@ -1,6 +1,7 @@
 import { autoUpdater } from 'electron-updater'
 import { app, BrowserWindow, ipcMain } from 'electron'
 import log from 'electron-log'
+import { setupMacUpdater } from './mac-updater'
 
 autoUpdater.logger = log
 autoUpdater.autoDownload = false   // ask user first
@@ -8,6 +9,8 @@ autoUpdater.allowPrerelease = true
 autoUpdater.autoInstallOnAppQuit = true
 
 export function setupUpdater(win: BrowserWindow, stopBackend: () => Promise<void>): void {
+  // the Mac app is not signed by Apple: it has its own updater (the built-in one refuses unsigned apps there)
+  if (process.platform === 'darwin') { setupMacUpdater(win, stopBackend); return }
   // Forward all update events to renderer
   const send = (event: string, data?: unknown) => {
     if (!win.isDestroyed()) win.webContents.send(event, data)
