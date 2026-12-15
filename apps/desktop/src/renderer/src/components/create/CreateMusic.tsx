@@ -783,6 +783,11 @@ export function CreateMusic(): React.ReactElement {
                 </div>
               </RackRow>
             )}
+            {cur && /non-commercial/i.test(cur.license || '') && (
+              <div style={{ fontSize: 11, color: 'var(--text-muted)', padding: '2px 8px 6px', lineHeight: 1.5 }}>
+                <b>{tr('Non-commercial use only')}</b> ({tr('model licence')}). <a href="https://github.com/pierrecinema/ai-music-studio/wiki/Rights-on-Your-Tracks" target="_blank" rel="noreferrer" style={{ color: 'var(--accent)' }}>{tr('Rights on your tracks')}</a>
+              </div>
+            )}
             {p.engine === 'ace-music-flash' && (
               <div style={{ fontSize: 11, color: 'var(--text-muted)', padding: '2px 8px 6px', lineHeight: 1.5 }}>
                 {tr('Made by the ACE Music app on this PC:')} <a href="https://acemusic.ai" target="_blank" rel="noreferrer" style={{ color: 'var(--accent)' }}>ACE Music</a>. {tr('Works only with an NVIDIA graphics card. Install and start the app first.')}

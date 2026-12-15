@@ -2561,5 +2561,9 @@
   "Made by the ACE Music app on this PC:": "Erzeugt von der ACE-Music-App auf diesem PC:",
   "Works only with an NVIDIA graphics card. Install and start the app first.": "Funktioniert nur mit einer NVIDIA-Grafikkarte. Installiere und starte zuerst die App.",
   "Optional song model:": "Optionales Song-Modell:",
+  "Non-commercial use only": "Nur nicht-kommerzielle Nutzung",
+  "model licence": "Lizenz des Modells",
+  "Rights on your tracks": "Rechte an deinen Tracks",
+  "Whether you may use your songs and loops commercially depends on the model that made them (some are non-commercial only). You are responsible for holding the rights you need; AI Music Studio is not liable for tracks made or published without them.": "Ob du deine Songs und Loops kommerziell nutzen darfst, hängt vom Modell ab, das sie erzeugt hat (manche sind nur nicht-kommerziell). Du bist dafür verantwortlich, die nötigen Rechte zu haben; AI Music Studio haftet nicht für Tracks, die ohne diese Rechte erstellt oder veröffentlicht werden.",
   "e.g. drum loop, tight kick and hi-hats, 120 bpm, no vocals": "z. B. Drum-Loop, straffe Kick und Hi-Hats, 120 bpm, kein Gesang"
 }

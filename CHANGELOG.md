@@ -3,6 +3,13 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.124
+
+### New
+- **Rights on your tracks:** a new wiki page lists the licence of every model and tool and says which ones you may use commercially (ACE-Step, ACE Music v1 Flash, DiffRhythm: yes; MusicGen, so also Loops, AudioLDM 2, MusicLDM: non-commercial only).
+- **Create:** models that are non-commercial only now show "Non-commercial use only" under the Model row, with a link to the wiki page.
+- **Settings → About:** a short notice that the creator is responsible for holding the rights to the tracks, with the same link (German text included).
+
 ## 1.0.123
 
 ### Fixed
