@@ -31,7 +31,7 @@ A Mac version (M1, M2, M3 or newer) is available as a **test**: it is built and 
 1. **Download** `AIMusicStudio-<version>-mac-arm64.pkg` (install window) or `AIMusicStudio-<version>-mac-arm64.dmg` from the **[latest release](https://github.com/pierrecinema/ai-music-studio/releases/latest)**. If the newest release does not list the Mac files yet, take the one before it.
 2. **Install:** open the `.pkg` and follow the window (Welcome, Licence, Install, Done); the app goes into *Applications*. With the `.dmg`, drag **AI Music Studio** into *Applications*.
 3. **First start, the Apple warning:** the app is **not signed by Apple yet** (like the Windows installer is not signed yet), so macOS says it cannot be opened. It is not a virus warning. Do one of these once: **right-click** the app (or the `.pkg`) → **Open** → **Open**; or *System Settings → Privacy & Security* → scroll down → **Open Anyway**. If macOS says the app is "damaged", open the *Terminal* once and run `xattr -cr "/Applications/AI Music Studio.app"` (for the `.pkg`: `xattr -cr` on the downloaded file first).
-4. **Python for the AI features:** install **Python 3.10, 3.11 or 3.12** from [python.org](https://www.python.org/downloads/) first (the Studio, piano roll, mixer and library work without it). Then the **setup assistant** opens on the first start and installs the AI engines with one click.
+4. **AI features:** the Studio, piano roll, mixer and library work right away. For the AI features the **setup assistant** installs the engines with one click; the app sets up its own Python 3.11 for that (a download of about 50 MB, once, no password). An existing Python 3.10 to 3.12 on the Mac is used as well.
 5. **Updates:** the Mac app checks the releases at start and once a day and asks "Update available"; it downloads the new version, replaces itself and starts again.
 
 Known limits: no Apple signature yet (the warning above), and the AI features (songs, stems, mastering) have not been checked on a real Mac yet: that is what the test is for. Songs can take longer than on a PC with a graphics card.
@@ -47,9 +47,11 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.131: correct device message for the fast models
+### New in 1.0.132: Python on the Mac by itself, faster model list
 
-- **Create:** the fast ACE-Step models no longer say "Using the CPU only" while they run on your graphics card; the status line names the card.
+- **Mac:** the app sets up its own Python 3.11 for the AI features (no installer, no password).
+- **Create:** the model list is quick again on Windows (it waited 12 to 15 seconds for the optional ACE Music app).
+- Since 1.0.131: the fast ACE-Step models name the graphics card they use instead of "Using the CPU only".
 - Since 1.0.130: **Mastering** starts every new song from the default settings instead of the ones of the previous song (this could make a track too loud). The assistant names the real loudness target.
 - Since 1.0.129: **AI assistants fill the Create page:** the new tool `app_fill_create` fills Create with prompt, lyrics and settings, uses your favourite model (the star) and can start the song; `generate_music` can choose the model too.
 - Since 1.0.128: **ACE Music v1 Flash** says in its name that it needs the separate ACE Music app (NVIDIA only, untested); a wiki guide explains the setup.

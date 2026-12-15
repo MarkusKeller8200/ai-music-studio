@@ -133,3 +133,17 @@ def test_cancel_stops_the_song(service, tmp_path):
 def test_wav_seconds():
     assert ace._wav_seconds(_wav(2.0)) == 2.0
     assert ace._wav_seconds(b"junk") == 0.0
+
+
+def test_ports_are_asked_at_the_same_time(monkeypatch):
+    """A closed port can take a second on Windows: 20 ports one after the other made the model list wait 15 s."""
+    import time
+    monkeypatch.delenv("ACEMUSIC_URL", raising=False)
+
+    def slow(url, timeout=3.0):
+        time.sleep(0.3)
+        raise OSError("closed")
+    monkeypatch.setattr(ace, "_get", slow)
+    t = time.time()
+    assert ace.find_service() is None
+    assert time.time() - t < 1.5

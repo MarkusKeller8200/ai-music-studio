@@ -27,7 +27,7 @@ A Mac version (M1, M2, M3 or newer) is available as a **test**. Intel Macs are n
 1. Download `AIMusicStudio-<version>-mac-arm64.pkg` (with an install window: Welcome, Licence, Install, Done) or `AIMusicStudio-<version>-mac-arm64.dmg` from the [latest release](https://github.com/pierrecinema/ai-music-studio/releases/latest). If the newest release does not list the Mac files yet, take the one before it.
 2. Open the `.pkg` and follow the window; the app goes into *Applications*. With the `.dmg`, drag **AI Music Studio** into *Applications*.
 3. **The Apple warning:** the app is **not signed by Apple yet**, so macOS says it cannot be opened. It is not a virus warning. Once: **right-click → Open → Open**, or *System Settings → Privacy & Security → Open Anyway*. If macOS calls the app "damaged", run `xattr -cr "/Applications/AI Music Studio.app"` once in the Terminal.
-4. For the AI features install **Python 3.10, 3.11 or 3.12** from [python.org](https://www.python.org/downloads/) first; the setup assistant (below) then installs the engines with one click. Studio, piano roll, mixer and library work without Python.
+4. Studio, piano roll, mixer and library work right away. For the AI features the setup assistant (below) installs the engines with one click; the app sets up its own Python 3.11 for that (about 50 MB, once, no password, nothing else on the Mac changes). A Python 3.10 to 3.12 that is already on the Mac is used as well.
 5. **Updates:** the Mac app checks the releases at start and once a day, asks "Update available", downloads it, replaces itself and starts again.
 
 </details>

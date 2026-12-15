@@ -1900,3 +1900,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 1. Erstellen → Modell „ACE-Step 1.5 Turbo, fast“ (oder XL Turbo fast), Song starten: im Take steht „Using the graphics card: <deine Karte> (Vulkan / CUDA, fast engine) …“, nicht mehr „Using the CPU only … PyTorch cannot use AMD cards“.
 2. Modell „ACE-Step 1.5 Turbo“ (ohne „fast“, PyTorch) auf einer AMD-Karte: der Hinweis „Using the CPU only … is not used“ erscheint weiterhin (das stimmt dort).
+
+## 196. Version 1.0.132: Python auf dem Mac, schnelle Modell-Liste
+
+1. (Nur mit einem Mac, Apple Silicon, ohne installiertes Python.) Einstellungen → KI-Engines → Einrichtungsassistent: der Assistent lädt ein eigenes Python 3.11 (ca. 50 MB), ohne Passwort-Abfrage, und installiert danach die Engines. Im Protokoll steht „Python 3.11.x is ready.“
+2. Windows: Erstellen öffnen, Modell-Liste: die Liste ist sofort da (früher 12–15 s, wenn die ACE-Music-App nicht läuft).
+3. Windows: ACE Music v1 Flash steht weiter grau/„slow here“ ohne die ACE-Music-App, mit laufender App „runs well“.
