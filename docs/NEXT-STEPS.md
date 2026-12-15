@@ -289,3 +289,20 @@ The big milestone video: the owner wants to remake the "best video" when 1.1 com
 - **Strategy.** (1) Milestone videos only when there is real news (Mac, Linux, 1.1 new look), same build as video 3: app screenshot, big "FREE", one sentence with the new thing, short (about 2 min), result with sound in the first 5 seconds. (2) Result instead of tutorial ("Make a full song with vocals, free, offline", "Free mastering before/after"); tutorials short as shorts or a playlist. (3) Search words from the analytics in title and description: "ai music studio", "free daw", "ai mastering", "free plugin", "local ai music generator". (4) Maybe a comparison "free local alternative" (honest, no brand bashing). (5) Answer the comments, pin a comment with the download link, Mac/Linux tester text. (6) Shorts with a finished song from the demo page.
 - **Before the video:** the Mac build must be confirmed on a real Mac (issue #384, tester topcheese, M2 MacBook Pro 16 GB; the unsigned test build is the workflow "Mac test build (Apple Silicon)"); Linux is in (AppImage, UncleAndy). Show 5 mock-ups for the new layout first (standing rule); the layout and colour changes come in 1.1, not before.
 - **Mac plan:** the owner has no Mac: GitHub builds it, testers run it. The owner's Mac/Linux "testers wanted" text was posted under about 25 YouTube comments (pointing to the issues page with the title "Mac tester").
+
+## ElevenLabs as an online option (owner, 15.12.2026): next options, own brainstorming first
+
+**Idea.** An optional online engine through ElevenLabs. The owner made radio jingles with it and found it very good: a large choice of voices (rapper, singer, presenter, hundreds of natural voices and languages). Interesting for vocals, voice-overs, jingles and maybe songs (Eleven Music).
+
+**Rules from the owner.**
+- **No money out of our pocket, no fixed costs.** The user who comes from us takes out his own ElevenLabs subscription and enters his own API key in Settings (same model as outsourcing cloud rendering and as the online variant of the cover picture). We never pay for or resell credits.
+- A separate brainstorming session is planned to check **all** options (also the cloud rendering idea) before anything is built. Not before 1.1.
+
+**What the research found (15.12.2026, check again before building).**
+- Affiliate programme: about 22 % commission for the first 12 months on referred payments (some sources: 11 % on Business, unverified), paid through PartnerStack, disclosure required ("affiliate link"), commission is deducted on refunds, the programme can be ended by ElevenLabs at any time. Terms: elevenlabs.io/affiliates-terms. So a clearly marked "Create an ElevenLabs account" link in the app would be possible; reselling under our own name would need an own contract (no reseller terms found): not wanted.
+- Eleven Music API: for paid plans, with monthly limits; commercial rights depend on the plan (film, TV and big games need Enterprise); putting output into a music library needs written permission. Terms: elevenlabs.io/eleven-music-model-specific-terms. Would go onto the wiki page "Rights on Your Tracks" if built.
+- Swiss German: no proof that ElevenLabs sings or speaks it (only Swiss-French accent found); the 59 singing languages claim of a marketing page is unverified.
+- No free Swiss German singing model exists (searched Hugging Face): only speech models (SwissDial-TTS, piper-swissdial CC BY-NC, Orpheus LoRA) and Swiss German speech recognition (Whisper variants). Own LoRA training for ACE-Step would be the clean way, later with an NVIDIA card (needs recordings with clear rights).
+- First step for Swiss German today: ACE-Step with language German, lyrics in dialect spelling, style `swiss german dialect, bernese accent`; the owner tests it (15.12.2026). Dialect entries in the language menu only after a good test.
+
+**Questions for the brainstorming.** Which ElevenLabs function is meant (music, text-to-speech voices, voice changer, sound effects)? Where in the app (Create, Vocal Editor, Library, jingles)? How does the key get stored safely? Rights note per plan in the app.
