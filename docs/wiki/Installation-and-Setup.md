@@ -9,7 +9,7 @@
 <sub>Click a line to open the detailed description.</sub>
 
 <details>
-<summary><b>Install the app</b> &nbsp;<sub>Download AIMusicStudio-Setup-<version>.exe from the latest release.</sub></summary>
+<summary><b>Install the app (Windows)</b> &nbsp;<sub>Download AIMusicStudio-Setup-<version>.exe from the latest release.</sub></summary>
 
 1. Download `AIMusicStudio-Setup-<version>.exe` from the [latest release](https://github.com/pierrecinema/ai-music-studio/releases/latest).
 2. Run it. Windows shows a blue window **"Windows protected your PC"** (SmartScreen) because the installer is not code-signed yet. It is not a virus warning: click **More info → Run anyway**.
@@ -29,6 +29,17 @@ A Mac version (M1, M2, M3 or newer) is available as a **test**. Intel Macs are n
 3. **The Apple warning:** the app is **not signed by Apple yet**, so macOS says it cannot be opened. It is not a virus warning. Once: **right-click → Open → Open**, or *System Settings → Privacy & Security → Open Anyway*. If macOS calls the app "damaged", run `xattr -cr "/Applications/AI Music Studio.app"` once in the Terminal.
 4. Studio, piano roll, mixer and library work right away. For the AI features the setup assistant (below) installs the engines with one click; the app sets up its own Python 3.11 for that (about 50 MB, once, no password, nothing else on the Mac changes). A Python 3.10 to 3.12 that is already on the Mac is used as well.
 5. **Updates:** the Mac app checks the releases at start and once a day, asks "Update available", downloads it, replaces itself and starts again.
+
+**If something does not work on the Mac:**
+
+| What you see | What to do |
+|---|---|
+| "cannot be opened because the developer cannot be verified" | Right-click the app → **Open** → **Open** (once). Or *System Settings → Privacy & Security → Open Anyway*. |
+| "The app is damaged and cannot be opened" | Open the *Terminal* once and run `xattr -cr "/Applications/AI Music Studio.app"`, then start it again. |
+| The `.pkg` does not open | Right-click the `.pkg` → **Open**, or run `xattr -cr` on the downloaded file first. |
+| The setup assistant cannot set up Python | Check the internet connection and press *Install* again. Or install Python 3.11 from [python.org](https://www.python.org/downloads/) by hand. |
+| An Intel Mac | Not supported yet: the test version is for Apple Silicon (M1 or newer). |
+| Anything else | Open an issue (Settings → Feedback fills in the version and the logs) or write in [issue 384](https://github.com/pierrecinema/ai-music-studio/issues/384). |
 
 </details>
 
