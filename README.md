@@ -35,9 +35,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.123: Fast vocal separation installs again
+### New in 1.0.124: Rights on your tracks
 
-- **Fast vocal separation:** the install no longer fails with "separator failed" (the missing package `audioread` is installed with it). Press **Install selected** again if you saw the error.
+- **Can I use my songs commercially?** The new wiki page *Rights on Your Tracks* lists the licence of every model. Create now shows "Non-commercial use only" for models that forbid it (MusicGen and so Loops), and Settings → About carries a short notice.
+- Since 1.0.123: **Fast vocal separation** installs again (the missing package `audioread` is installed with it).
 - Since 1.0.122: **Create:** the genre buttons start with house, tech house, trance, ambient and downbeat in Simple, Studio and Loops.
 - Since 1.0.121: **ACE Music v1 Flash** is greyed out in the Model list on PCs without an NVIDIA graphics card.
 - Since 1.0.120: **Create → Loops:** the genre buttons start with house, tech house, trance, ambient and downbeat.

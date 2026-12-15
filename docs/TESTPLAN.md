@@ -1851,3 +1851,10 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 1. Einstellungen → KI-Engines → „Schnelle Gesangstrennung“ (neu) installieren; auf einem PC, der den Fehler hatte, erneut „Installieren“ drücken: das Ende lautet „Fast vocal separation is installed“, nicht „separator failed“.
 2. Ein Lied mit der schnellen Trennung in Gesang und Instrumental zerlegen: es entstehen beide Dateien.
+
+## 188. Version 1.0.124: Rechte an deinen Tracks
+
+1. Erstellen → Modell „MusicGen small“ wählen: unter der Modellzeile steht „Nur nicht-kommerzielle Nutzung (Lizenz des Modells)“ mit dem Link „Rechte an deinen Tracks“ (öffnet die Wiki-Seite).
+2. Erstellen → Modell „ACE-Step 1.5“ wählen: dieser Hinweis steht nicht da.
+3. Erstellen → Loops: der Hinweis steht da (Loops nutzt MusicGen).
+4. Einstellungen → Über: ein kurzer Absatz zu den Rechten und der Verantwortung des Erstellers, mit Link.
