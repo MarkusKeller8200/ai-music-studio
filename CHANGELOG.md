@@ -3,6 +3,11 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.128
+
+### Changed
+- **ACE Music v1 Flash** is now named clearly in the Model list: "needs the ACE Music app, NVIDIA only, untested". It is made by the separate ACE Music app, so there is no model file to add. The description and tooltips link to the new wiki guide "ACE Music v1 Flash".
+
 ## 1.0.127
 
 ### New
