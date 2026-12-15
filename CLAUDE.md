@@ -56,5 +56,5 @@ function changes, update the matching page there in the same pull request.
 
 Every song the owner sends explicitly, or that is used in a video, goes onto the demo page (`docs/index.html`, hosted at
 https://pierrecinema.github.io/ai-music-studio/): 192 kbps MP3 in `docs/demos/` with ID3 tags, an entry in the `SONGS` list
-with the owner's prompt and a `genre` (one of the genre tiles: House, Reggaeton, Rock, Rock n Roll, Soul / Jazz, Metal, Pop, Latin, Rap / Hip Hop; a tile shows only when a song has it; the colours are in `COL` in the page script). **No lyrics on the page any more** (owner, 30.11.2026: it gets too cluttered); the lyrics of the first songs were removed too. Do not put real artist or label names
+with the owner's prompt and a `genre` (a string, or a list when it fits several, e.g. `["House","Pop"]`; one of the genre chips: House, Reggaeton, Rock, Rock n Roll, Soul / Jazz, Metal, Pop, Latin, Rap / Hip Hop; a chip shows only when a song has it; the colours are in `COL` in the page script). **No lyrics on the page any more** (owner, 30.11.2026: it gets too cluttered); the lyrics of the first songs were removed too. Do not put real artist or label names
 into a prompt that is shown on the page (write the style instead). Docs only: no version bump, PR and merge when green.
