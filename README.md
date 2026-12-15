@@ -35,9 +35,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.126: Minor keys in Create
+### New in 1.0.127: Mac installer and Mac updates
 
-- **Create → Key:** minor keys (C minor to B minor) next to the major keys.
+- **Mac (test):** installers for Apple Silicon (`.pkg` with an install window, `.dmg`) come with every release, and the Mac app updates itself. Not signed by Apple yet: the warning can be ignored (right-click → Open). Testers wanted: see issue 384.
+- Since 1.0.126: **Create → Key:** minor keys next to the major keys.
 - Since 1.0.125: **Create** keeps your settings, prompt and lyrics when you visit another page and come back.
 - Since 1.0.124: **Rights on your tracks:** a wiki page lists the licence of every model; Create shows "Non-commercial use only" where it applies.
 - Since 1.0.123: **Fast vocal separation** installs again (the missing package `audioread` is installed with it).
