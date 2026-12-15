@@ -49,13 +49,12 @@ blockquote small{display:block;font-size:11px;letter-spacing:.2em;color:var(--ac
 .cta-box .btns{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:800;text-decoration:none;border:1.5px solid #ffffff55;color:#fff}.btn.p{background:var(--acc);border-color:var(--acc)}
 footer{padding:30px 0 56px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1.5px solid var(--line);margin-top:30px}
 footer a{font-weight:700}
-.gtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:30px 0 6px}
-.gtile{border:0;border-radius:20px;padding:18px 20px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;color:#fff;cursor:pointer;font-family:inherit;transition:transform .15s,opacity .15s,box-shadow .15s}
-.gtile:hover{transform:translateY(-2px)}.gtile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.gtile b{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.1}.gtile span{font-weight:800;opacity:.85;font-size:15px}
-.gtiles.sel .gtile{opacity:.42}.gtiles.sel .gtile[aria-pressed=true]{opacity:1;box-shadow:0 10px 26px #16131f40}
-.gstatus{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0 0;font-weight:800;color:var(--muted)}
-.gstatus button{font:inherit;font-weight:800;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:7px 16px;cursor:pointer}
+.gtiles{display:flex;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:var(--bg);padding:16px 0;margin:22px 0 0;border-bottom:1.5px solid var(--line)}
+.gchip{display:inline-flex;gap:8px;align-items:center;border:1.5px solid var(--line);background:#ffffff90;color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;transition:background .15s}
+.gchip b{font-weight:800;color:var(--muted);font-size:13px}.gchip:hover{background:#fff}
+.gchip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.gchip[aria-pressed=true] b{color:#ffffffa0}
+.gchip:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.gb{display:inline-block;vertical-align:middle;color:#fff;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;padding:4px 10px;border-radius:999px;margin-left:10px;position:relative;top:-4px;white-space:nowrap}
 .song[hidden]{display:none}
 .song.nolyr{grid-template-columns:110px minmax(0,820px)}
 @media(max-width:900px){.song,.song.nolyr{grid-template-columns:1fr;gap:14px}.num{font-size:48px}.time{min-width:84px}}
@@ -70,7 +69,6 @@ footer a{font-weight:700}
 <p>The free and open source AI music studio and DAW for Windows. These demos were made 100% locally: a short prompt, some lyrics, a click on <b>Create</b>, then mastered on the Mastering page. Listen, and see what was typed in.</p>
 <div class="badges"><span>100% free</span><span>100% local</span><span>No account, no cloud</span><span>VST + ASIO</span></div></section>
 <nav class="gtiles" id="gtiles" aria-label="Genres"></nav>
-<div class="gstatus" id="gstatus" hidden></div>
 <main id="songs"></main>
 <section class="vids" id="videos"><h3>Videos</h3><div class="vgrid" id="vgrid"></div></section>
 <section class="cta-box"><div><h3>Make your own</h3><p>Download AI Music Studio and create songs, loops and whole albums on your own computer. Free, no account, open source (GPL-3.0).</p></div>
@@ -119,24 +117,21 @@ SONGS.forEach((s,i)=>{
   s._el.wave.addEventListener('pointerdown',e=>{seek(i,at(e))});
   s._el.wave.addEventListener('keydown',e=>{if(cur===i&&audio.duration){if(e.key==='ArrowRight'){audio.currentTime=Math.min(audio.duration,audio.currentTime+5);e.preventDefault()}if(e.key==='ArrowLeft'){audio.currentTime=Math.max(0,audio.currentTime-5);e.preventDefault()}}if(e.key===' '||e.key==='Enter'){toggle(i);e.preventDefault()}});
 });
-// genre tiles: a click shows only that genre, a second click (or "Show all") shows all songs again
+// genre chips: a click shows only that genre, a second click (or "All") shows every song again
 (function(){
   const COL={'House':'#2563eb','Reggaeton':'#db2777','Rock':'#b91c1c','Rock n Roll':'#a16207','Soul / Jazz':'#7c3aed','Metal':'#334155','Pop':'#0891b2','Latin':'#16a34a','Rap / Hip Hop':'#ea580c'};
   const order=Object.keys(COL);
   const count={};SONGS.forEach(s=>{if(s.genre)count[s.genre]=(count[s.genre]||0)+1});
-  const box=document.getElementById('gtiles'),status=document.getElementById('gstatus');
+  const box=document.getElementById('gtiles');
   let sel='';
   const list=order.filter(g=>count[g]).concat(Object.keys(count).filter(g=>!COL[g]));
-  box.innerHTML=list.map(g=>`<button class="gtile" type="button" aria-pressed="false" data-g="${esc(g)}" style="background:${COL[g]||'#475569'}"><b>${esc(g)}</b><span>${count[g]} ${count[g]===1?'song':'songs'}</span></button>`).join('');
+  box.innerHTML=`<button class="gchip" type="button" aria-pressed="true" data-g="">All <b>${SONGS.length}</b></button>`+list.map(g=>`<button class="gchip" type="button" aria-pressed="false" data-g="${esc(g)}">${esc(g)} <b>${count[g]}</b></button>`).join('');
+  SONGS.forEach(s=>{if(s.genre){const h=s._el.root.querySelector('h3');h.insertAdjacentHTML('beforeend',`<span class="gb" style="background:${COL[s.genre]||'#475569'}">${esc(s.genre)}</span>`)}});
   function apply(){
     SONGS.forEach(s=>{s._el.root.hidden=!!sel&&s.genre!==sel});
-    box.classList.toggle('sel',!!sel);
-    box.querySelectorAll('.gtile').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===sel)));
-    status.hidden=!sel;
-    status.innerHTML=sel?`<span>${esc(sel)}: ${count[sel]} ${count[sel]===1?'song':'songs'}</span><button type="button">Show all songs</button>`:'';
-    if(sel)status.querySelector('button').onclick=()=>{sel='';apply()};
+    box.querySelectorAll('.gchip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===sel)));
   }
-  box.addEventListener('click',e=>{const b=e.target.closest('.gtile');if(!b)return;sel=sel===b.dataset.g?'':b.dataset.g;apply();if(sel)status.scrollIntoView({behavior:'smooth',block:'start'})});
+  box.addEventListener('click',e=>{const b=e.target.closest('.gchip');if(!b)return;sel=b.dataset.g===sel?'':b.dataset.g;apply()});
 })();
 audio.addEventListener('play',()=>{if(cur>=0){SONGS[cur]._el.play.textContent='❚❚';SONGS[cur]._el.play.setAttribute('aria-label','Pause '+SONGS[cur].title)}});
 audio.addEventListener('pause',()=>{if(cur>=0){SONGS[cur]._el.play.textContent='▶';SONGS[cur]._el.play.setAttribute('aria-label','Play '+SONGS[cur].title)}});
