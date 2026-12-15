@@ -1876,3 +1876,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 (Nur mit einem Mac.) 1. Die Version 1.0.127 über das `.pkg` installieren (Rechtsklick → Öffnen, der Installer-Assistent führt durch Willkommen, Lizenz, Installation, Fertig). 2. Sobald eine neuere Version erscheint: Einstellungen → Updates → „Nach Updates suchen“ zeigt „Update verfügbar“; „Herunterladen“, dann „Neu starten und installieren“: die App schließt, ersetzt sich und startet neu in der neuen Version. 3. Windows: das Update funktioniert wie bisher.
 
+
+## 192. Version 1.0.128: ACE Music v1 Flash beschriftet
+
+1. Erstellen → Modell-Liste: der Eintrag heißt „ACE Music v1 Flash (needs the ACE Music app, NVIDIA only, untested)“.
+2. Tooltip / Beschreibung: enthält den Link zur Wiki-Anleitung „ACE-Music-v1-Flash“. Ohne NVIDIA-Karte ist der Eintrag weiterhin grau.
+3. Bibliothek: bereits erzeugte Songs zeigen weiter den Modellnamen „ACE Music v1 Flash“.
