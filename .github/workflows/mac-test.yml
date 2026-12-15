@@ -54,16 +54,33 @@ jobs:
 
       # Without a developer account the app cannot be signed properly: an ad-hoc signature lets it start on Apple
       # chips after "right-click → Open" (macOS asks once).
-      - name: Ad-hoc sign and zip
+      - name: Ad-hoc sign
         run: |
           APP="dist/mac-arm64/AI Music Studio.app"
           codesign --force --deep --sign - "$APP"
           codesign --verify --deep "$APP"
           ditto -c -k --keepParent "$APP" AIMusicStudio-mac-arm64.zip
-          ls -la AIMusicStudio-mac-arm64.zip
+
+      # The installers: a .pkg (a window that walks through Welcome, Licence, Destination, Install and Done, like the
+      # Windows installer) and a .dmg (drag the app to Applications). Both are made from the signed app above.
+      - name: Installers (pkg and dmg)
+        working-directory: apps/desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          cp ../../LICENSE installer-mac/license.txt
+          pnpm exec electron-builder --prepackaged "../../dist/mac-arm64/AI Music Studio.app" --mac pkg dmg --arm64 --publish never \
+            -c.directories.buildResources=installer-mac -c.mac.identity=null -c.mac.icon=resources/icon.png \
+            -c.pkg.license=license.txt -c.pkg.welcome=welcome.html -c.pkg.conclusion=conclusion.html \
+            -c.pkg.installLocation=/Applications -c.pkg.isRelocatable=false -c.pkg.allowAnywhere=false \
+            -c.artifactName='AIMusicStudio-${version}-mac-arm64.${ext}'
+          ls -la ../../dist
 
       - uses: actions/upload-artifact@v4
         with:
           name: AIMusicStudio-mac-arm64
-          path: AIMusicStudio-mac-arm64.zip
+          path: |
+            AIMusicStudio-mac-arm64.zip
+            dist/*.pkg
+            dist/*.dmg
           retention-days: 14
