@@ -305,4 +305,11 @@ The big milestone video: the owner wants to remake the "best video" when 1.1 com
 - No free Swiss German singing model exists (searched Hugging Face): only speech models (SwissDial-TTS, piper-swissdial CC BY-NC, Orpheus LoRA) and Swiss German speech recognition (Whisper variants). Own LoRA training for ACE-Step would be the clean way, later with an NVIDIA card (needs recordings with clear rights).
 - First step for Swiss German today: ACE-Step with language German, lyrics in dialect spelling, style `swiss german dialect, bernese accent`; the owner tests it (15.12.2026). Dialect entries in the language menu only after a good test.
 
+**Swiss German test, result (owner, 15.12.2026): works, "sounds very good Bernese".**
+- Engine: ACE-Step 1.5 **Turbo fast** (acestep.cpp, Vulkan). It ran on the owner's old AMD Radeon R9 (4 GB): 156 s song in 235 s per take. XL Turbo does not fit in 4 GB (Vulkan out of memory at 184 s; the graph buffer grows with the song length).
+- Settings: language German, 8 steps, 100 BPM, 4/4, a major key, 2:30 to 3:00, lyrics in Bernese dialect spelling.
+- Style prompt that worked: `swiss german dialect, bernese accent, mundart pop, warm male vocals, acoustic guitar, light drums, 100 bpm, feel-good, singalong chorus, catchy melody, polished modern production, bright hooks, tight drums, memorable chorus`.
+- Evening experiments planned: more dialects (Zurich, eastern Swiss) and a **rap** in dialect. Then decide on dialect entries in the language menu (they would map to German plus the style hint). Idea for the app: on a 4 GB card suggest Turbo fast and warn on XL Turbo.
+- Other ideas to keep: the owner's Swiss songs with rights as training data for an ACE-Step LoRA (NVIDIA card, January); the speech models listed above as experiments; VoiceRSS as an online option (dialects unverified); "speech first, then Vocal Editor / voice conversion sings it" (untested).
+
 **Questions for the brainstorming.** Which ElevenLabs function is meant (music, text-to-speech voices, voice changer, sound effects)? Where in the app (Create, Vocal Editor, Library, jingles)? How does the key get stored safely? Rights note per plan in the app.
