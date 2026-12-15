@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.130
+
+### Fixed
+- **Mastering:** a song opened for the first time now always starts from the default settings. Before, it took over the settings of the song you had open before (for example a high "Louder"), which could make a new track too loud or distorted. A song you mastered before still gets its own settings back.
+- **Mastering assistant:** the loudness proposal now names the target that is really set (for Soul / R&B it said "about −12 LUFS" but −14 LUFS is reached).
+
 ## 1.0.129
 
 ### New

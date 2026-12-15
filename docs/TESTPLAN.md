@@ -1889,3 +1889,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 2. Ein anderes Modell nennen („ace-step-1.5“): das Modell in der Liste wechselt. Ein nicht nutzbares Modell: die Fehlermeldung nennt den Grund.
 3. Die Felder lassen sich danach von Hand ändern; Create merkt sie sich beim Seitenwechsel.
 4. `generate_music` ohne Modell (nur über MCP): nimmt das empfohlene Modell des PCs, auf AMD also Turbo fast statt ACE-Step v1 (Hinweis „Using the CPU only“ erscheint nicht mehr).
+
+## 194. Version 1.0.130: Mastering startet jeden neuen Song frisch
+
+1. Mastering: Song A öffnen, „Louder“ hoch stellen (z. B. +10 dB). Dann Song B öffnen: „Louder“ steht wieder auf dem Standard, die Kette ist leer/Standard.
+2. Zurück zu Song A (Reiter): seine eigenen Einstellungen (Louder +10) sind wieder da.
+3. Song B, Stil „Soul / R&B“, „Analysieren & vorschlagen“, alle übernehmen: die Lautheitszeile sagt „Ziel … wird auf −14 LUFS gesetzt“ (nicht mehr „etwa −12“); nach dem Übernehmen zeigt die Anzeige etwa −14 LUFS, True Peak ≤ −1 dBFS.

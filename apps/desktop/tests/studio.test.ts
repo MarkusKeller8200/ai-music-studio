@@ -12,6 +12,8 @@ import { matchesQuery, tagCounts } from '../src/renderer/src/lib/librarySearch'
 import type { LibraryTrack } from '../src/renderer/src/lib/api'
 import { alignStarts, leadBeats, phaseAlign } from '../src/renderer/src/beatmatch/store'
 import { stemFile, pianoFocus, deleteBelongsToNotes } from '../src/renderer/src/components/timeline/studioOps'
+import { useMasteringStore } from '../src/renderer/src/stores/mastering.store'
+import { defaultChain } from '../src/renderer/src/audio/master/chain'
 import { DEFAULT_PARAMS, paramsFromSettings, settingsOf, toRequest } from '../src/renderer/src/components/create/params'
 import { settingLines } from '../src/renderer/src/lib/songSettings'
 import { autoStructure } from '../src/renderer/src/lib/lyrics'
@@ -1033,6 +1035,18 @@ check('hardware display: brand colours, dull when idle, warning colour near the 
     && pickMacUpdate({ tag_name: 'v1.0.127', draft: true, assets: [macAsset] }, '1.0.126') === null
     && pickMacUpdate({ tag_name: 'v1.0.126', assets: [macAsset] }, '1.0.126') === null && pickMacUpdate(null, '1.0.0') === null)
   check('mac update: the swap script moves, copies, falls back and restarts', /mv "\$TARGET"/.test(swapScript()) && /ditto "\$NEW"/.test(swapScript()) && /osascript/.test(swapScript()) && /open "\$TARGET"/.test(swapScript()))
+}
+{
+  // Mastering: a new song starts from the default chain, not from the settings of the song before; a known song gets its own back
+  const m = useMasteringStore.getState()
+  m.open({ path: '/a/one.wav', name: '' })
+  useMasteringStore.getState().setChain({ ...defaultChain(), louderDb: 11 })
+  useMasteringStore.getState().open({ path: '/a/two.wav', name: '' })
+  check('mastering: a new song starts from the default chain', useMasteringStore.getState().chain.louderDb === defaultChain().louderDb)
+  useMasteringStore.getState().select('/a/one.wav')
+  check('mastering: an opened song brings its own chain back', useMasteringStore.getState().chain.louderDb === 11)
+  useMasteringStore.getState().open({ path: '/a/three.wav', name: '' })
+  check('mastering: selecting a song without a chain gives the default one', useMasteringStore.getState().chain.louderDb === defaultChain().louderDb)
 }
 console.log(`${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)

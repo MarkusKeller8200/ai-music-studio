@@ -3,7 +3,7 @@
 // and offline. The tone balance is compared with a genre profile or with a reference song.
 import { crossover, type Analysis } from './dsp'
 import type { Chain, EqParams, Slot } from './chain'
-import { GEQ_FREQS, GEQ_RANGE, slotDefaults } from './chain'
+import { GEQ_FREQS, GEQ_RANGE, TARGETS, slotDefaults } from './chain'
 import { eqCurveDb } from './eqMath'
 import type { EditOp } from './edit'
 
@@ -227,8 +227,9 @@ export function suggest(a: Analysis, bal: Balance, width: number, profile: Profi
   }
 
   // loudness last
-  out.push({ id: 'loud', area: 'loudness', on: true, reach: true, text: T(`Loudness: ${pl} is usually around ${profile.lufs} LUFS; the target is set and "Louder" is adjusted to reach it (true peak stays below the ceiling).`,
-    `Lautheit: ${pl} liegt meist bei etwa ${profile.lufs} LUFS; das Ziel wird gesetzt und „Louder“ so eingestellt, dass es erreicht wird (der True Peak bleibt unter der Grenze).`) })
+  const tl = TARGETS.find((t) => t.id === profile.target)?.lufs ?? profile.lufs      // what is really reached: the target of the style, not its "usual" loudness
+  out.push({ id: 'loud', area: 'loudness', on: true, reach: true, text: T(`Loudness: the target for ${pl} is set to ${tl} LUFS and "Louder" is adjusted to reach it (true peak stays below the ceiling).`,
+    `Lautheit: das Ziel für ${pl} wird auf ${tl} LUFS gesetzt und „Louder“ so eingestellt, dass es erreicht wird (der True Peak bleibt unter der Grenze).`) })
   return out
 }
 
