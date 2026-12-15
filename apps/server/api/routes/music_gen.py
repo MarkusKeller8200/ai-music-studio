@@ -654,8 +654,20 @@ def _keep(path: str, req: "GenerateMusicRequest", seed: int, seconds: float, eng
         return {"audio_file": path, "library_id": None, "title": req.title or ""}
 
 
-def _device_text() -> str:
-    """Plain words: what the computer is using for this job, and why not the graphics card."""
+def _device_text(cpp: bool = False) -> str:
+    """Plain words: what the computer is using for this job, and why not the graphics card.
+    cpp: the fast engines (acestep.cpp) run on the graphics card through Vulkan or CUDA, not through PyTorch."""
+    if cpp:
+        try:
+            from services.capabilities import get_report
+            m = get_report()["machine"]
+            gpu = next((g for g in m["gpus"] if g["vendor"] in ("amd", "nvidia", "intel")), None)
+            if gpu:
+                return (f"Using the graphics card: {gpu['name']} (Vulkan / CUDA, fast engine). "
+                        "The planning step of a song may run on the processor.")
+        except Exception:  # noqa: BLE001
+            pass
+        return "Using the fast engine (acestep.cpp): graphics card through Vulkan or CUDA when one is found, else the processor."
     try:
         import torch
         from services.capabilities import get_report
@@ -1173,7 +1185,7 @@ def _run_ace15_job(job_id: str, req: GenerateMusicRequest) -> None:
     with _gen_lock:
         job["status"] = "running"
         job["started"] = time.time()
-        job["device"] = _device_text()
+        job["device"] = _device_text(cpp)
         stop_watch = threading.Event()
         threading.Thread(target=_watch_downloads, args=(job, stop_watch), daemon=True).start()
         try:
