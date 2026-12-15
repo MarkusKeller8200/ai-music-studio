@@ -122,6 +122,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 - Still coming: Karaoke Export, Video Composer and Cloud Rendering (Pro).
 - Full history: [CHANGELOG.md](CHANGELOG.md).
 
+## Can I use my songs commercially?
+
+It depends on the model that made them (ACE-Step: yes; MusicGen and Loops: non-commercial only). See the wiki page [Rights on Your Tracks](https://github.com/pierrecinema/ai-music-studio/wiki/Rights-on-Your-Tracks).
+
 ## What is in the app
 
 Everything below works today, on your own PC, without an account. The menu on the left of the app, from top to bottom:
