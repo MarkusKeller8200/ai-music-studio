@@ -62,7 +62,7 @@ export const useMasteringStore = create<MasteringState>()(
         set((s) => ({
           files: s.files.some((x) => x.path === file.path) ? s.files : [...s.files, file],
           current: file.path,
-          chain: s.chains[file.path] ?? s.chain,
+          chain: s.chains[file.path] ?? defaultChain(),   // a new song starts from the default chain, never from the settings of the song before
           recent: [file, ...s.recent.filter((x) => x.path !== file.path)].slice(0, 12),
         }))
       },
@@ -71,7 +71,7 @@ export const useMasteringStore = create<MasteringState>()(
         return { files, current: s.current === path ? (files.at(-1)?.path ?? null) : s.current }
       }),
       closeAll: () => set({ files: [], current: null }),
-      select: (path) => set((s) => ({ current: path, chain: s.chains[path] ?? s.chain })),
+      select: (path) => set((s) => ({ current: path, chain: s.chains[path] ?? defaultChain() })),
       setChain: (chain) => set((s) => ({ chain, chains: s.current ? { ...s.chains, [s.current]: chain } : s.chains })),
       savePreset: (name) => set((s) => ({ presets: { ...s.presets, [name]: get().chain } })),
       deletePreset: (name) => set((s) => { const p = { ...s.presets }; delete p[name]; return { presets: p } }),
