@@ -12,6 +12,7 @@ import { matchesQuery, tagCounts } from '../src/renderer/src/lib/librarySearch'
 import type { LibraryTrack } from '../src/renderer/src/lib/api'
 import { alignStarts, leadBeats, phaseAlign } from '../src/renderer/src/beatmatch/store'
 import { stemFile, pianoFocus, deleteBelongsToNotes } from '../src/renderer/src/components/timeline/studioOps'
+import { pickPythonAsset } from '../src/main/macPythonLogic'
 import { useMasteringStore } from '../src/renderer/src/stores/mastering.store'
 import { defaultChain } from '../src/renderer/src/audio/master/chain'
 import { DEFAULT_PARAMS, paramsFromSettings, settingsOf, toRequest } from '../src/renderer/src/components/create/params'
@@ -1047,6 +1048,19 @@ check('hardware display: brand colours, dull when idle, warning colour near the 
   check('mastering: an opened song brings its own chain back', useMasteringStore.getState().chain.louderDb === 11)
   useMasteringStore.getState().open({ path: '/a/three.wav', name: '' })
   check('mastering: selecting a song without a chain gives the default one', useMasteringStore.getState().chain.louderDb === defaultChain().louderDb)
+}
+{
+  const asset = (name: string) => ({ name, browser_download_url: `https://x/${name}`, size: 1 })
+  const rel = { tag_name: '20260101', assets: [
+    asset('cpython-3.11.9+20260101-aarch64-apple-darwin-install_only.tar.gz'),
+    asset('cpython-3.11.14+20260101-aarch64-apple-darwin-install_only.tar.gz'),
+    asset('cpython-3.11.14+20260101-aarch64-apple-darwin-install_only_stripped.tar.gz'),
+    asset('cpython-3.11.14+20260101-x86_64-apple-darwin-install_only.tar.gz'),
+    asset('cpython-3.12.8+20260101-aarch64-apple-darwin-install_only.tar.gz'),
+    asset('cpython-3.11.14+20260101-aarch64-apple-darwin-debug-full.tar.zst')] }
+  check('mac python: takes the newest 3.11 install_only archive for Apple Silicon', pickPythonAsset(rel)?.name === 'cpython-3.11.14+20260101-aarch64-apple-darwin-install_only.tar.gz')
+  check('mac python: another minor version can be asked for', pickPythonAsset(rel, '3.12')?.name.startsWith('cpython-3.12.8') === true)
+  check('mac python: nothing found gives null', pickPythonAsset({ assets: [] }) === null && pickPythonAsset(null) === null && pickPythonAsset({ assets: [asset('cpython-3.11.9+1-x86_64-apple-darwin-install_only.tar.gz')] }) === null)
 }
 console.log(`${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)
