@@ -6,6 +6,7 @@
 
 **Menus**
 - [[Create Music]]
+- [[ACE Music v1 Flash]]
 - [[Library]]
 - [[Studio]]
 - [[Beat Matching and Sync]]
