@@ -35,9 +35,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.125: Create keeps your form
+### New in 1.0.126: Minor keys in Create
 
-- **Create** keeps your settings, prompt and lyrics when you visit another page (for example the Library to copy lyrics) and come back.
+- **Create → Key:** minor keys (C minor to B minor) next to the major keys.
+- Since 1.0.125: **Create** keeps your settings, prompt and lyrics when you visit another page and come back.
 - Since 1.0.124: **Rights on your tracks:** a wiki page lists the licence of every model; Create shows "Non-commercial use only" where it applies.
 - Since 1.0.123: **Fast vocal separation** installs again (the missing package `audioread` is installed with it).
 - Since 1.0.122: **Create:** the genre buttons start with house, tech house, trance, ambient and downbeat in Simple, Studio and Loops.

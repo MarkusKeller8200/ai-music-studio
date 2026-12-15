@@ -1865,3 +1865,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 2. In die Bibliothek wechseln, dann zurück zu Erstellen: Beschreibung, Lyrics und Einstellungen sind noch da.
 3. Modus wechseln (z. B. Loops), zur Bibliothek und zurück: der Modus ist derselbe.
 4. App schließen und neu öffnen: das Formular ist wieder leer (gewollt).
+
+## 190. Version 1.0.126: Moll-Tonarten in Erstellen
+
+1. Erstellen → Studio → Key öffnen: nach den Dur-Tönen (C bis B) folgen die Moll-Tonarten („A minor“ usw.).
+2. „A minor“ wählen und einen Song erzeugen: im Protokoll steht `keyscale: A minor`, der Song klingt nach Moll.
+3. Eine Dur-Tonart wählen (z. B. „G“): wie bisher.
