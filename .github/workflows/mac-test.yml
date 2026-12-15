@@ -76,6 +76,26 @@ jobs:
             -c.artifactName='AIMusicStudio-${version}-mac-arm64.${ext}'
           ls -la ../../dist
 
+      # A real Mac (the GitHub runner): install the .pkg like a user would, start the app and look whether it stays
+      # up. The screenshot and the app log are attached to the run.
+      - name: Smoke test (install, start, screenshot)
+        run: |
+          set -x
+          sudo installer -pkg dist/AIMusicStudio-*-mac-arm64.pkg -target / -verbose 2>&1 | tail -15
+          test -d "/Applications/AI Music Studio.app"
+          codesign --verify --deep "/Applications/AI Music Studio.app" || echo "::warning::signature check failed"
+          open -a "/Applications/AI Music Studio.app"
+          sleep 50
+          mkdir -p smoke
+          screencapture -x smoke/screen.png || echo "::warning::no screenshot"
+          ps aux | grep -i "AI Music Studio" | grep -v grep | head -5 > smoke/processes.txt || true
+          cat smoke/processes.txt
+          (curl -s -m 5 http://127.0.0.1:38765/health || echo "backend not answering (needs the Python engines, not an error here)") > smoke/backend.txt
+          cat smoke/backend.txt
+          cp -R ~/Library/Logs/"AI Music Studio" smoke/logs 2>/dev/null || echo "no log folder" > smoke/logs.txt
+          if ! pgrep -f "AI Music Studio.app/Contents/MacOS" > /dev/null; then echo "::error::the app is not running after 50 s"; exit 1; fi
+          echo "::notice::the app is running after the install"
+
       - uses: actions/upload-artifact@v4
         with:
           name: AIMusicStudio-mac-arm64
@@ -83,4 +103,12 @@ jobs:
             AIMusicStudio-mac-arm64.zip
             dist/*.pkg
             dist/*.dmg
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac-smoke-test
+          path: smoke
+          if-no-files-found: ignore
           retention-days: 14
