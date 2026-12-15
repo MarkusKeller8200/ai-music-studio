@@ -43,17 +43,27 @@ def _json(url: str, body: dict | None = None, timeout: float = 15.0) -> dict:
         raise AceMusicError(f"ACE Music answered {e.code}" + (f": {msg}" if msg else "")) from e
 
 
+def _identify(base: str, timeout: float) -> str | None:
+    try:
+        ident = json.loads(_get(base + "/api/identity", timeout).decode("utf-8"))
+    except Exception:  # noqa: BLE001
+        return None
+    return base if isinstance(ident, dict) and ident.get("service") == "acemusic" else None
+
+
 def find_service(timeout: float = 0.6) -> str | None:
-    """The address of the running ACE Music service (http://127.0.0.1:PORT), or None."""
+    """The address of the running ACE Music service (http://127.0.0.1:PORT), or None.
+    All ports are asked at the same time: one after the other, a closed port can take up to a second on Windows,
+    which made the model list wait about 15 seconds when ACE Music was not running (the lowest port still wins)."""
     env = os.environ.get("ACEMUSIC_URL", "").strip().rstrip("/")
     ports = [env] if env else [f"http://127.0.0.1:{p}" for p in PORTS]
-    for base in ports:
-        try:
-            ident = json.loads(_get(base + "/api/identity", timeout).decode("utf-8"))
-        except Exception:  # noqa: BLE001
-            continue
-        if isinstance(ident, dict) and ident.get("service") == "acemusic":
-            return base
+    if len(ports) == 1:
+        return _identify(ports[0], timeout)
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=len(ports)) as ex:
+        for found in ex.map(lambda b: _identify(b, timeout), ports):
+            if found:
+                return found
     return None
 
 

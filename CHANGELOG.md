@@ -3,6 +3,14 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.132
+
+### New
+- **Mac:** the app sets up its own Python 3.11 for the AI features, like on Windows: a standalone Python for Apple Silicon (about 50 MB, once) is downloaded into the app's data folder, no administrator password and nothing else on the Mac is changed. Before, Python 3.10 to 3.12 had to be installed by hand.
+
+### Fixed
+- **Create:** the model list no longer waits 12 to 15 seconds on Windows. Since 1.0.118 it looked for the optional ACE Music app on 20 local ports one after the other (a closed port can take a second on Windows); the ports are now asked at the same time (reported by Skorpionus, issue 264).
+
 ## 1.0.131
 
 ### Fixed

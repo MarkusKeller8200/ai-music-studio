@@ -1,6 +1,6 @@
 # AI Music Studio Wiki
 
-**Free, open-source AI music studio and DAW for Windows.** Make songs, seamless loops and stems with AI on your own PC, split songs into stems, turn audio into MIDI, sing your melodies with AI voices, play AI instruments, mix and master, and arrange it all in a full studio with piano roll, mixer, automation and VST plugins. No account, no subscription.
+**Free, open-source AI music studio and DAW for Windows (and, as a test, Apple Silicon Macs).** Make songs, seamless loops and stems with AI on your own PC, split songs into stems, turn audio into MIDI, sing your melodies with AI voices, play AI instruments, mix and master, and arrange it all in a full studio with piano roll, mixer, automation and VST plugins. No account, no subscription.
 
 🎧 [Demo songs](https://pierrecinema.github.io/ai-music-studio/) · 🎬 [Tour on YouTube](https://youtu.be/FTNmsRxWuy4) · ⬇ [Download the latest version](https://github.com/pierrecinema/ai-music-studio/releases/latest) · 🐞 [Report a problem](https://github.com/pierrecinema/ai-music-studio/issues)
 
@@ -27,7 +27,7 @@ Coming later: Karaoke Export, Video Composer and Cloud Rendering (Pro): see [[Co
 
 ## Start here
 
-1. [[Installation and Setup]]: install the app, then the AI engines (once).
+1. [[Installation and Setup]]: install the app (Windows, or the Mac test version), then the AI engines (once).
 2. [[Create Music]]: make your first song or loop.
 3. [[Studio]]: arrange it, with [[Beat Matching and Sync]] keeping everything in time.
 
