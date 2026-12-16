@@ -13,6 +13,7 @@ export interface MusicParams {
   language: string
   voice: 'any' | 'male' | 'female'
   singerVoice?: string      // a voice of the Vocal Editor: the finished song is sung again with it ('' = the model's own)
+  singerVoices?: string[]   // vocal versions: one more take per voice with the same music
   duration: string          // '' = auto
   bpm: string
   key: string
@@ -86,6 +87,7 @@ export const DEFAULT_PARAMS: MusicParams = {
   language: 'English',
   voice: 'any',
   singerVoice: '',
+  singerVoices: [],
   duration: '',
   bpm: '',
   key: '',
@@ -212,6 +214,7 @@ export function toRequest(p: MusicParams): Record<string, unknown> {
     language: p.language,
     voice: p.voice,
     singer_voice: p.singerVoice ?? '',
+    singer_voices: (p.singerVoices ?? []).slice(0, 6),
     duration: int(p.duration, 5, 600),
     bpm: int(p.bpm, 30, 300),
     key: p.key || null,

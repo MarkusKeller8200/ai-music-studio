@@ -1918,3 +1918,10 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 1. Update auf 1.0.134 installieren, App starten, sofort Erstellen öffnen: die Modell-Auswahl ist nach wenigen Sekunden da (nicht erst nach 1–2 Minuten).
 2. App ganz beenden und neu starten: die Liste ist wieder sofort da; die Hardware-Anzeige (Einstellungen → Diagnose) stimmt weiter.
 3. Direkt nach dem Start Erstellen öffnen, solange das Backend noch hochfährt: die Auswahl erscheint von selbst, sobald es antwortet.
+
+## 199. Version 1.0.135: Vocal-Versionen (mehrere Stimmen pro Song)
+
+1. Erstellen → Studio-Modus, Modell ACE-Step 1.5 Turbo fast, Lyrics eingeben. Unter „Singer“ steht neu „Vocal versions“ (nur wenn die Stimmen-Umwandlung installiert ist). Aufklappen, 2 Stimmen anhaken (Anzeige „2 voices ticked“).
+2. Song erstellen: nach dem Hauptsong (Stimme des Modells) kommen 2 weitere Takes „Titel - Stimme“, gleiche Musik, andere Stimme; alle drei sind in der Bibliothek. Jede Version dauert einige Minuten länger.
+3. „Singer“ auf eine Stimme stellen und eine andere anhaken: der Hauptsong ist mit der Singer-Stimme, die Version mit der angehakten. Die Stimme des Singers ist in der Liste der Versionen nicht mehr wählbar.
+4. Instrumental an: keine Versionen. Stimme wegnehmen (alle abhaken): wieder ein Take pro Song.
