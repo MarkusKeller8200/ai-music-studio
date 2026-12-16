@@ -1508,10 +1508,10 @@ async def cancel_job(job_id: str):
 @router.get("/engines")
 async def engines():
     """Every music generator with a verdict for this computer."""
-    from services.capabilities import get_report, detect_machine
+    from services.capabilities import machine_now
     from services.music_engines import catalog
     import asyncio
-    m = await asyncio.to_thread(detect_machine, os.environ.get("AMS_ACESTEP_DIR"))
+    m = await asyncio.to_thread(machine_now, os.environ.get("AMS_ACESTEP_DIR"))     # never waits for PyTorch
     from services.music_engines import recommend, ace15_python
     from services.music_engines import dml_engines, dml_python
     rec = recommend(m)

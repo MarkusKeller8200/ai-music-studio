@@ -124,7 +124,7 @@ def _cpu_name() -> str:
     return platform.processor() or ""
 
 
-def detect_machine(models_dir: str | None = None) -> Machine:
+def detect_machine(models_dir: str | None = None, quick: bool = False) -> Machine:
     m = Machine(system=platform.system(), cpu_threads=os.cpu_count() or 2)
     try:
         import psutil
@@ -144,6 +144,10 @@ def detect_machine(models_dir: str | None = None) -> Machine:
         gpus += [g for g in reg if g.name.lower() not in have and not (g.vendor == "nvidia" and gpus)]
     m.gpus = gpus
 
+    if quick:
+        # no PyTorch import (it can take minutes when it is cold after an update): NVIDIA cards count as CUDA
+        m.cuda = any(g.vendor == "nvidia" for g in m.gpus)
+        return m
     try:
         import torch
         m.cuda = bool(torch.cuda.is_available()) and "rocm" not in torch.__version__.lower()
@@ -163,6 +167,57 @@ def detect_machine(models_dir: str | None = None) -> Machine:
     except Exception:
         pass
     return m
+
+
+# ── fast answer for the model list ─────────────────────────────────────────────
+
+import json as _json
+import threading as _threading
+from pathlib import Path as _Path
+
+_machine: Machine | None = None
+_machine_started = False
+_machine_lock = _threading.Lock()
+
+
+def _machine_file() -> _Path:
+    return _Path(os.environ.get("AMS_HOME", _Path.home() / ".ai-music-studio")) / "machine.json"
+
+
+def _load_machine_file() -> Machine | None:
+    try:
+        d = _json.loads(_machine_file().read_text(encoding="utf-8"))
+        d["gpus"] = [Gpu(**g) for g in d.get("gpus", [])]
+        return Machine(**d)
+    except Exception:  # noqa: BLE001 - missing or from another version: ignore
+        return None
+
+
+def _refresh_machine(models_dir: str | None) -> None:
+    global _machine
+    try:
+        m = detect_machine(models_dir)
+        _machine = m
+        f = _machine_file()
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(_json.dumps(asdict(m)), encoding="utf-8")
+    except Exception:  # noqa: BLE001 - the quick answer stays
+        pass
+
+
+def machine_now(models_dir: str | None = None) -> Machine:
+    """The machine for the model list WITHOUT waiting: the last full result (memory or file), else a quick check
+    without PyTorch. The full check (PyTorch import, can take minutes on a cold start) runs once in the background."""
+    global _machine, _machine_started
+    with _machine_lock:
+        if _machine is None:
+            _machine = _load_machine_file()
+        have = _machine
+        start = not _machine_started
+        _machine_started = True
+    if start:
+        _threading.Thread(target=_refresh_machine, args=(models_dir,), daemon=True).start()
+    return have if have is not None else detect_machine(models_dir, quick=True)
 
 
 # ── tiers ──────────────────────────────────────────────────────────────────────

@@ -1912,3 +1912,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 1. Erstellen → Lyrics mit `[Verse 1]`, `[Instrumental Underground Groove]`, `[Whispered vocals]`, `[Powerful Underground Drop]`, `[Outro – Intimate]` einfügen, Modell ACE-Step 1.5 Turbo fast, Song starten.
 2. Im Take (Details/Prompt): die Lyrics enthalten `[Instrumental]`, `[Drop]`, `[Outro]`, ohne die freien Wörter; der Stil-Prompt enthält zusätzlich „underground groove, whispered vocals, intimate …“.
 3. Beim Anhören: die Klammer-Wörter werden nicht gesungen. Normale Lyrics mit `[Verse]`/`[Chorus]` klingen wie bisher.
+
+## 198. Version 1.0.134: Modell-Liste sofort nach dem Update
+
+1. Update auf 1.0.134 installieren, App starten, sofort Erstellen öffnen: die Modell-Auswahl ist nach wenigen Sekunden da (nicht erst nach 1–2 Minuten).
+2. App ganz beenden und neu starten: die Liste ist wieder sofort da; die Hardware-Anzeige (Einstellungen → Diagnose) stimmt weiter.
+3. Direkt nach dem Start Erstellen öffnen, solange das Backend noch hochfährt: die Auswahl erscheint von selbst, sobald es antwortet.
