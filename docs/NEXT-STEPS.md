@@ -313,3 +313,9 @@ The big milestone video: the owner wants to remake the "best video" when 1.1 com
 - Other ideas to keep: the owner's Swiss songs with rights as training data for an ACE-Step LoRA (NVIDIA card, January); the speech models listed above as experiments; VoiceRSS as an online option (dialects unverified); "speech first, then Vocal Editor / voice conversion sings it" (untested).
 
 **Questions for the brainstorming.** Which ElevenLabs function is meant (music, text-to-speech voices, voice changer, sound effects)? Where in the app (Create, Vocal Editor, Library, jingles)? How does the key get stored safely? Rights note per plan in the app.
+
+## Parked until the RTX 3060 is installed (owner, 16.12.2026)
+
+No big engine changes and no tests on the 4 GB Radeon R9 until the owner has the 3060 ("tests with my card are pointless").
+- **XL Turbo fast on 4 GB:** the other program "ACE-Step Studio" renders XL Turbo Q4 for a 186 s song fully on the GPU in about 8 minutes (8 steps); our app ran out of Vulkan memory at 184 s. Ideas: newer acestep.cpp (our build is commit 973517b from 17.11.2026, upstream was dea01b4 on 14.12.2026, mostly robustness fixes plus newer ggml/Vulkan); finer memory settings for XL. A newer build must NOT simply become the default: the app takes the newest pre-release tag `acestep-cpp-*` (see `pickBuild` in `acecpp-files.ts`), so test it as a separate, hand-chosen build first. Ask the owner for a backend log of the XL failure if he wants it looked at.
+- Vocal versions (1.0.135) and the "change the voice of a finished song" button: the button on a finished take is not built yet; first see how the Seed-VC quality sounds.
