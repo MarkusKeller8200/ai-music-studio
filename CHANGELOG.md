@@ -3,6 +3,11 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.133
+
+### New
+- **Create → Lyrics:** lyrics written for Suno now work. Free descriptions in the brackets, like `[Instrumental Underground Groove]`, `[Powerful Underground Drop]`, `[Outro - Intimate]` or `[Whispered vocals]`, are no longer handed to the model as they are (it could sing them): the section word stays in the lyrics (`[Instrumental]`, `[Drop]`, `[Outro]`) and the description is added to the style prompt (for example "underground groove, intimate, whispered vocals"). Normal tags like `[Verse 1]` and `[Chorus]` stay untouched.
+
 ## 1.0.132
 
 ### New

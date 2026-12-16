@@ -1906,3 +1906,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 1. (Nur mit einem Mac, Apple Silicon, ohne installiertes Python.) Einstellungen → KI-Engines → Einrichtungsassistent: der Assistent lädt ein eigenes Python 3.11 (ca. 50 MB), ohne Passwort-Abfrage, und installiert danach die Engines. Im Protokoll steht „Python 3.11.x is ready.“
 2. Windows: Erstellen öffnen, Modell-Liste: die Liste ist sofort da (früher 12–15 s, wenn die ACE-Music-App nicht läuft).
 3. Windows: ACE Music v1 Flash steht weiter grau/„slow here“ ohne die ACE-Music-App, mit laufender App „runs well“.
+
+## 197. Version 1.0.133: Suno-Klammern in den Lyrics
+
+1. Erstellen → Lyrics mit `[Verse 1]`, `[Instrumental Underground Groove]`, `[Whispered vocals]`, `[Powerful Underground Drop]`, `[Outro – Intimate]` einfügen, Modell ACE-Step 1.5 Turbo fast, Song starten.
+2. Im Take (Details/Prompt): die Lyrics enthalten `[Instrumental]`, `[Drop]`, `[Outro]`, ohne die freien Wörter; der Stil-Prompt enthält zusätzlich „underground groove, whispered vocals, intimate …“.
+3. Beim Anhören: die Klammer-Wörter werden nicht gesungen. Normale Lyrics mit `[Verse]`/`[Chorus]` klingen wie bisher.
