@@ -499,7 +499,12 @@ def _vocal_versions(job: dict, req: GenerateMusicRequest, copies: dict[str, str]
         try:
             if job.get("cancel"):
                 break
+            before = len(warnings)
             _revoice(job, wav, r2, label, warnings)
+            if job.get("cancel"):
+                break                                   # cancelled while changing the voice: this version is not finished
+            if len(warnings) > before:
+                continue                                # the voice change failed (the warning says why): no take with the wrong voice
             final = _finalize(wav, r2, [])
             results.append({"seed": seed, "duration": round(secs, 1), "voice": name, **_keep(final, r2, seed, secs, engine)})
             job["results"] = list(results)
@@ -1282,7 +1287,7 @@ def _run_ace15_job(job_id: str, req: GenerateMusicRequest) -> None:
                 final = _finalize(wav, req, warnings if i == 0 else [])
                 results.append({"seed": seeds[i], "duration": round(secs, 1), **_keep(final, req, seeds[i], secs, req.engine if cpp else "ace-step-1.5")})
                 _vocal_versions(job, req, raw_copies, label(i), seeds[i], secs, req.engine if cpp else "ace-step-1.5", results, warnings)
-                job["progress"] = {"done": i + 1, "total": total}
+                job["progress"] = {"done": len(results), "total": total * (1 + len(extra))}      # vocal versions count as takes
                 job["results"] = list(results)
                 current["i"] = i + 1
 
