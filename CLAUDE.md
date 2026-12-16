@@ -24,7 +24,8 @@ Code signing (SignPath Foundation) switches on by itself in `release.yml` once t
 variable `SIGNPATH_ORGANIZATION_ID` exist. Every signing request then waits for the owner's approval in SignPath:
 tell the owner when a release is waiting for it.
 Status: the first SignPath Foundation application was declined on 2026-11-11 for too little public visibility
-(stars, forks, external references); the owner plans to reapply later. Until then releases stay unsigned.
+(stars, forks, external references). The second application was submitted by the owner on 2026-12-13 and is
+waiting for an answer (none by 2026-12-16). Until it is approved, releases stay unsigned.
 
 The in-app update only sees **releases**, not commits: without step 3 the app says there is no update.
 
