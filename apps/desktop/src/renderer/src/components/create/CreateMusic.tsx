@@ -448,7 +448,17 @@ export function CreateMusic(): React.ReactElement {
   useEffect(() => {
     refreshLoras().catch((e) => setError(String(e)))
     void loadStatus()
-    api.music.engines().then((r) => {
+    let stop = false
+    let timer = 0
+    // right after the start or an update the backend may not answer yet: ask again until it does (the model picker
+    // used to stay hidden for good when the first question came too early)
+    const loadEngines = (): void => {
+      api.music.engines().then((r) => {
+        if (stop) return
+        applyEngines(r)
+      }).catch(() => { if (!stop) timer = window.setTimeout(loadEngines, 3000) })
+    }
+    const applyEngines = (r: Awaited<ReturnType<typeof api.music.engines>>): void => {
       setEngines(r.engines)
       setGpuModels(r.gpu_path ? r.gpu_models : [])
       // first visit on a small PC: start with the model that gives a track in reasonable time
@@ -456,7 +466,9 @@ export function CreateMusic(): React.ReactElement {
       const fav = readFavEngine()
       if (fav && !r.engines.some((e) => e.id === fav && e.usable)) setP((cur) => (cur.engine === fav ? { ...cur, engine: r.recommended || 'ace-step' } : cur))
       else if (!fav && !localStorage.getItem('ams-engine-chosen') && r.recommended) setP((cur) => (cur.engine === 'ace-step' ? { ...cur, engine: r.recommended } : cur))
-    }).catch(() => { /* older backend: no picker */ })
+    }
+    loadEngines()
+    return () => { stop = true; window.clearTimeout(timer) }
   }, [refreshLoras, loadStatus])
 
   // the first engine check loads PyTorch and takes about half a minute: ask again until it is done

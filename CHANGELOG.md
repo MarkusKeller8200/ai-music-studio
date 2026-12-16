@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.134
+
+### Fixed
+- **Create:** the model list no longer waits for the big PyTorch library. After an update it could take 2 minutes before the list (and the model picker) showed up. The list now answers at once from the last known hardware check (or a quick check the first time); the full check runs quietly in the background.
+- **Create:** if the first question for the model list comes too early (backend still starting), the page asks again every 3 seconds instead of staying without the model picker for good.
+
 ## 1.0.133
 
 ### New
