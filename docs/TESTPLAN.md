@@ -1930,3 +1930,10 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 1. Erstellen mit 2–3 Stimmen unter „Vocal versions“ starten. Die Fortschrittsanzeige zählt alle Takes mit (z. B. „2 von 4“), nicht nur den Haupt-Take.
 2. Während einer Version abbrechen: in der Bibliothek liegen nur die fertigen Takes. Es gibt keinen Take „Titel - Stimme“, der nach der Modell-Stimme klingt.
+
+## 201. Version 1.0.137: Alle Stimmen anhören
+
+1. Erstellen: einen Song mit Gesang machen. Unter dem Take steht „🎤 Hear all voices“ (nur wenn die Stimmen-Umwandlung installiert ist). Drücken: Zeile „Separating the vocals …“, danach erscheinen nacheinander kurze Clips (ca. 20 s, Refrain), einer pro Stimme, jeder abspielbar.
+2. Bei einem Clip „Sing the whole song“: nach einigen Minuten erscheint darunter der ganze Song „Titel - Stimme“ und ist in der Bibliothek.
+3. „Stop“ während der Hörproben: die fertigen Clips bleiben. Eine zweite Hörprobe desselben Songs ist schneller (Trennung gemerkt).
+4. Instrumental-Songs zeigen den Knopf nicht.

@@ -178,6 +178,78 @@ def _json(line: str) -> dict:
 converter = Converter()
 
 
+# ── one song, many voices: separate once, try voices on an excerpt ──────────────────────────────────────────────
+
+CACHE = Path(os.environ.get("AMS_HOME", Path.home() / ".ai-music-studio")) / "revoice_cache"
+EXCERPT_SECONDS = 20.0
+
+
+def separate_cached(path: str) -> tuple[np.ndarray, np.ndarray, int]:
+    """separate(), but only once per song: the vocals and the music are kept (the last 3 songs) for the next voice."""
+    import hashlib
+    import shutil
+    import soundfile as sf
+    st = os.stat(path)
+    d = CACHE / hashlib.sha1(f"{os.path.abspath(path)}|{st.st_size}|{int(st.st_mtime)}".encode()).hexdigest()[:16]
+    try:
+        v, sr = sf.read(str(d / "vocals.wav"), dtype="float32", always_2d=True)
+        m, _ = sf.read(str(d / "music.wav"), dtype="float32", always_2d=True)
+        return v, m, sr
+    except Exception:  # noqa: BLE001 - not there yet
+        pass
+    vocals, music, sr = separate(path)
+    try:
+        d.mkdir(parents=True, exist_ok=True)
+        sf.write(str(d / "vocals.wav"), vocals, sr, subtype="FLOAT")
+        sf.write(str(d / "music.wav"), music, sr, subtype="FLOAT")
+        olds = sorted((x for x in CACHE.iterdir() if x.is_dir() and x != d), key=lambda x: x.stat().st_mtime, reverse=True)
+        for x in olds[2:]:
+            shutil.rmtree(x, ignore_errors=True)
+    except Exception:  # noqa: BLE001 - no cache, no problem
+        pass
+    return vocals, music, sr
+
+
+def pick_excerpt(vocals: np.ndarray, sr: int, seconds: float = EXCERPT_SECONDS) -> tuple[int, int]:
+    """The `seconds` with the most singing (usually the chorus): (start, end) in samples. A short song is taken whole."""
+    n = len(vocals)
+    win = int(seconds * sr)
+    if n <= win * 1.2:
+        return 0, n
+    hop = max(1, sr // 2)
+    mono = np.abs(vocals.mean(1) if vocals.ndim > 1 else vocals)
+    env = np.add.reduceat(mono, np.arange(0, n, hop))              # one value per half second
+    k = max(1, int(seconds * 2))
+    csum = np.concatenate([[0.0], np.cumsum(env)])
+    best, at = -1.0, 0
+    for i in range(0, len(env) - k + 1):
+        v = csum[i + k] - csum[i]
+        if v > best:
+            best, at = v, i
+    start = min(at * hop, n - win)
+    return int(start), int(start + win)
+
+
+def sing_with(voice: str, vocals: np.ndarray, music: np.ndarray, sr: int, steps: int = 25, excerpt: tuple[int, int] | None = None,
+              report=lambda p, t: None, cancelled=lambda: False) -> np.ndarray:
+    """The music with the vocals turned into `voice` (the whole song, or only the excerpt): (samples, 2) at rate `sr`."""
+    import soundfile as sf
+    problem = Converter.available()
+    if problem:
+        raise RuntimeError(problem)
+    target = soulx.VOICES / voice / "prompt.wav"
+    if not target.exists():
+        raise RuntimeError(f'There is no voice "{voice}" in the Vocal Editor.')
+    a, b = excerpt if excerpt else (0, len(vocals))
+    v, m = vocals[a:b], music[a:b]
+    with tempfile.TemporaryDirectory() as tmp:
+        src, out = os.path.join(tmp, "vocals.wav"), os.path.join(tmp, "new.wav")
+        sf.write(src, v, sr)
+        converter.convert(src, str(target), out, steps, False, lambda t: report(30, t), cancelled)
+        new, vsr = sf.read(out, dtype="float32", always_2d=True)
+    return mix(m, sr, new, vsr, v)
+
+
 def revoice(path: str, voice: str, steps: int = 25, report=lambda p, t: None, cancelled=lambda: False) -> None:
     """Turn the vocals of the song at `path` into the built-in voice `voice` (the file is replaced)."""
     import soundfile as sf
