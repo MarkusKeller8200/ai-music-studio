@@ -311,7 +311,7 @@ function ProgressPanel({ job }: { job: MusicJob }): React.ReactElement {
 // A voice of the Vocal Editor for the whole song (its own compact list, apart from Male / Female): the music model
 // makes the song, then the built-in singer sings it again with this voice (services/revoice.py)
 interface SingerVoice { id: string; name: string; singer?: string; gender: string; description: string }
-function SingerVoiceSelect({ value, onChange }: { value: string; onChange: (v: string) => void }): React.ReactElement | null {
+function SingerVoiceSelect({ value, onChange, more, onMore }: { value: string; onChange: (v: string) => void; more: string[]; onMore: (v: string[]) => void }): React.ReactElement | null {
   const [list, setList] = useState<{ voices: SingerVoice[]; convert?: string | null } | null>(null)
   useEffect(() => { api.singer.builtin().then((b) => setList(b as { voices: SingerVoice[]; convert?: string | null })).catch(() => setList(null)) }, [])
   if (!list || !list.voices.length) return null
@@ -319,6 +319,7 @@ function SingerVoiceSelect({ value, onChange }: { value: string; onChange: (v: s
   const label = (v: SingerVoice): string => `${v.singer ?? v.name}${v.id.endsWith('-2') ? ' 2' : ''} · ${v.description}`
   const groups: Array<['female' | 'male', string]> = [['female', tr('Women')], ['male', tr('Men')]]
   return (
+    <>
     <RackRow k={tr('Singer')}>
       <select value={value} onChange={(e) => onChange(e.target.value)} disabled={!!missing && !value} style={{ width: '100%' }}
         title={missing ? tr(missing) : tr('The music model makes the song with a singer of the same sex, then its vocals are turned into this voice (a few minutes more per song)')}>
@@ -330,6 +331,23 @@ function SingerVoiceSelect({ value, onChange }: { value: string; onChange: (v: s
         ))}
       </select>
     </RackRow>
+    {!missing && (
+      <RackRow k={tr('Vocal versions')} title={tr('One more take per ticked voice: the same music, sung by that voice (up to 6; each one takes a few minutes more). Best with voices of the same sex as the model singer.')}>
+        <details style={{ width: '100%' }}>
+          <summary style={{ cursor: 'pointer', fontSize: 12 }}>{more.length ? `${more.length} ${tr('voices ticked')}` : tr('None: only one take per song')}</summary>
+          <div style={{ maxHeight: 130, overflowY: 'auto', marginTop: 4, display: 'grid', gap: 2 }}>
+            {list.voices.filter((v) => v.id !== value).map((v) => (
+              <label key={v.id} style={{ fontSize: 11, display: 'flex', gap: 6, alignItems: 'center' }}>
+                <input type="checkbox" checked={more.includes(v.id)} disabled={!more.includes(v.id) && more.length >= 6}
+                  onChange={(e) => onMore(e.target.checked ? [...more, v.id] : more.filter((x) => x !== v.id))} />
+                {label(v)}
+              </label>
+            ))}
+          </div>
+        </details>
+      </RackRow>
+    )}
+    </>
   )
 }
 
@@ -879,7 +897,7 @@ export function CreateMusic(): React.ReactElement {
                       <MiniSeg value={p.voice} onChange={(v) => set('voice', v as MusicParams['voice'])}
                         options={[['any', tr('Any')], ['male', tr('Male')], ['female', tr('Female')]]} />
                     </RackRow>
-                    <SingerVoiceSelect value={p.singerVoice ?? ''} onChange={(v) => set('singerVoice', v)} />
+                    <SingerVoiceSelect value={p.singerVoice ?? ''} onChange={(v) => set('singerVoice', v)} more={p.singerVoices ?? []} onMore={(v) => set('singerVoices', v)} />
                   </>
                 )}
               </>

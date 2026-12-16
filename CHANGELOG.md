@@ -3,6 +3,11 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.135
+
+### New
+- **Create → Vocal versions:** below *Singer* there is a new list. Tick up to 6 voices of the Vocal Editor and every song also gets one take per voice: the same music, sung by that voice (the takes are named "Title - Voice" and land in the Library). So the vocals no longer all sound like the same AI singer. Each version takes a few minutes more (Voice exchange must be installed: Settings → AI Engines). Works with the ACE-Step 1.5 models (also the fast ones). Best with voices of the same sex as the model singer.
+
 ## 1.0.134
 
 ### Fixed

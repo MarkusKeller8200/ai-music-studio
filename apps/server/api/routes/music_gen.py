@@ -217,6 +217,7 @@ class GenerateMusicRequest(BaseModel):
     compute: str = "auto"                   # auto | gpu | cpu
     precision: str = "auto"                 # auto | bf16 | fp32 (ACE-Step; older graphics cards always fp32)
     singer_voice: str = ""                  # a voice of the Vocal Editor: the song is sung again with it (services/revoice.py)
+    singer_voices: list[str] = []           # vocal versions: besides the main take, one more take per voice (same music)
     engine: str = "ace-step"                # ace-step | musicgen-small | musicgen-medium | musicgen-large
     ui_settings: dict | None = None         # all settings of Create music: saved with the song, "Open in Create" restores them
     # song
@@ -459,6 +460,56 @@ def _wav_seconds(path: str) -> float | None:
 
 
 _start_info: dict[str, dict] = {}      # final file -> what the start alignment found (tempo, first beat)
+
+
+def _vocal_voices(req: GenerateMusicRequest) -> list[str]:
+    """The extra voices for vocal versions (not for instrumentals and previews, at most 6, no repeats, not the main voice)."""
+    if req.instrumental or req.preview or req.acapella:
+        return []
+    seen: list[str] = []
+    for v in req.singer_voices:
+        if v and v != req.singer_voice and v not in seen:
+            seen.append(v)
+    return seen[:6]
+
+
+def _copy_for_voices(wav: str, voices: list[str]) -> dict[str, str]:
+    import shutil
+    out: dict[str, str] = {}
+    for v in voices:
+        dst = f"{wav}.{len(out)}.voice.wav"
+        try:
+            shutil.copyfile(wav, dst)
+            out[v] = dst
+        except OSError:
+            pass
+    return out
+
+
+def _vocal_versions(job: dict, req: GenerateMusicRequest, copies: dict[str, str], label: str, seed: int, secs: float,
+                    engine: str, results: list[dict], warnings: list[str]) -> None:
+    """Vocal versions: the same music, sung with each chosen voice, as takes of their own ("Title - Voice")."""
+    if not copies:
+        return
+    from services import revoice
+    base = (req.title or "").strip() or (req.prompt or "").split(",")[0].strip()[:60] or "Untitled"
+    for v, wav in copies.items():
+        name = revoice.voice_name(v)
+        r2 = req.model_copy(update={"singer_voice": v, "title": f"{base} - {name}", "songs": 1, "variations": 1, "queue": 1})
+        try:
+            if job.get("cancel"):
+                break
+            _revoice(job, wav, r2, label, warnings)
+            final = _finalize(wav, r2, [])
+            results.append({"seed": seed, "duration": round(secs, 1), "voice": name, **_keep(final, r2, seed, secs, engine)})
+            job["results"] = list(results)
+        except Exception as e:  # noqa: BLE001 - the other versions are still made
+            warnings.append(f"The version with {name} could not be made: {e}")
+        finally:
+            try:
+                os.remove(wav)
+            except OSError:
+                pass
 
 
 def _revoice(job: dict, wav: str, req: GenerateMusicRequest, label: str, warnings: list[str]) -> str:
@@ -1224,10 +1275,13 @@ def _run_ace15_job(job_id: str, req: GenerateMusicRequest) -> None:
                 _stage(job, "finish", f"{label(i)}saving and converting")
                 if not req.fade_out:
                     _fade_end(wav, ACE15_FADE)
+                extra = _vocal_voices(req)
+                raw_copies = _copy_for_voices(wav, extra)           # the music model's own take, before its voice is changed
                 if req.singer_voice and not req.instrumental and not req.preview:
                     _revoice(job, wav, req, label(i), warnings)
                 final = _finalize(wav, req, warnings if i == 0 else [])
                 results.append({"seed": seeds[i], "duration": round(secs, 1), **_keep(final, req, seeds[i], secs, req.engine if cpp else "ace-step-1.5")})
+                _vocal_versions(job, req, raw_copies, label(i), seeds[i], secs, req.engine if cpp else "ace-step-1.5", results, warnings)
                 job["progress"] = {"done": i + 1, "total": total}
                 job["results"] = list(results)
                 current["i"] = i + 1
