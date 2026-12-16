@@ -7,6 +7,7 @@ import { apiKeyFor, useAIStore } from '../../stores/ai.store'
 import { useProjectStore } from '../../stores/project.store'
 import { useUIStore } from '../../stores/ui.store'
 import { TakeRow } from './TakeRow'
+import { VoiceAudition } from './VoiceAudition'
 import { RemixWizard } from './RemixWizard'
 import { HelpMark } from './HelpMark'
 import { hp } from './createHelp'
@@ -1108,7 +1109,8 @@ export function CreateMusic(): React.ReactElement {
           {busy && job && <ProgressPanel job={job} />}
           {/* the newest take on top */}
           {job?.results.map((r, i) => ({ r, i })).reverse().map(({ r, i }) => (
-            <TakeRow key={r.audio_file} path={r.audio_file}
+            <React.Fragment key={r.audio_file}>
+            <TakeRow path={r.audio_file}
               name={<ResultName result={r} fallback={takeName(i)} />}
               meta={`${tr('seed')} ${r.seed}${p.singerVoice ? '' : ''}`}
               actions={job.id === previewJobId ? (
@@ -1128,6 +1130,10 @@ export function CreateMusic(): React.ReactElement {
                     onClick={() => window.api.shell.openPath(r.audio_file)}>⋯</button>
                 </>
               )} />
+            {job.id !== previewJobId && !p.instrumental && (
+              <VoiceAudition path={r.audio_file} libraryId={r.library_id} title={r.title || p.title || ''} />
+            )}
+            </React.Fragment>
           ))}
           {!job && !error && !notice && (
             <div style={{ padding: '12px', fontSize: 12, color: 'var(--text-muted)' }}>{tr("Your songs appear here as takes. Describe the music above and press Create.")}</div>

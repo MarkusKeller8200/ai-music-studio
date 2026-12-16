@@ -47,9 +47,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.136: vocal versions, fixed
+### New in 1.0.137: hear all voices
 
-- **Create → Vocal versions:** a cancelled or failed version is no longer saved with the wrong voice, and the progress counts the versions.
+- **Create → Hear all voices:** under every take, listen to a 20-second excerpt of your song with every voice, one after the other, then press **Sing the whole song** on the one you like (saved in the Library).
+- Since 1.0.136: **Vocal versions** (1.0.135) save no take after a cancelled or failed voice change, and the progress counts the versions.
 - Since 1.0.135: **Create → Vocal versions:** tick up to 6 voices and every song also comes out sung by each of them (same music, different voices).
 - Since 1.0.134: **Create:** the model list and picker no longer wait up to 2 minutes after an update; if the backend is slow to start, the page asks again by itself.
 - Since 1.0.133: **Create → Lyrics:** brackets with free descriptions from Suno (`[Powerful Underground Drop]`, `[Whispered vocals]`, `[Outro - Intimate]`) are turned into plain section tags, and the description goes into the style prompt.

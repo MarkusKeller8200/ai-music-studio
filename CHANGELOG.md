@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.137
+
+### New
+- **Create → Hear all voices:** under every finished take there is a new button. It separates the vocals once and then sings an excerpt (about 20 seconds, the part with the most singing) with every voice of the Vocal Editor, one after the other. The clips appear as soon as they are ready, so you can click through the voices instead of waiting for whole songs. **Sing the whole song** on a clip makes the full song with that voice and saves it in the Library as "Title - Voice". Needs the Voice exchange (Settings → AI Engines).
+- The vocal separation of a song is kept for the next voices (the last 3 songs), so each further voice is much faster.
+
 ## 1.0.136
 
 ### Fixed

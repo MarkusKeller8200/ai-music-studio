@@ -1564,6 +1564,95 @@ async def cancel_job(job_id: str):
     return {"cancelled": True, "status": job["status"]}
 
 
+class RevoiceRequest(BaseModel):
+    audio_file: str
+    voices: list[str] = []          # [] = every built-in voice
+    mode: str = "preview"           # preview: an excerpt of about 20 s per voice (not saved) | full: the whole song (saved in the library)
+    title: str = ""
+    library_id: str | None = None
+    steps: int = Field(25, ge=4, le=60)
+
+
+def _run_revoice(job_id: str, req: RevoiceRequest, voices: list[str]) -> None:
+    from services import revoice
+    job = _jobs[job_id]
+    results: list[dict] = []
+    warnings: list[str] = []
+    out_dir = Path(tempfile.gettempdir()) / "ams_music"
+    out_dir.mkdir(exist_ok=True)
+    try:
+        with _gen_lock:
+            if job.get("cancel"):
+                raise Cancelled()
+            job.update(status="running", started=time.time(), stage="load", stage_text="Separating the vocals from the music (once per song)")
+            vocals, music, sr = revoice.separate_cached(req.audio_file)
+            if not revoice._has_vocals(vocals, music):
+                job.update(status="error", error="The song has no vocals to sing with another voice.")
+                return
+            excerpt = revoice.pick_excerpt(vocals, sr) if req.mode == "preview" else None
+            meta: dict = {}
+            if req.library_id:
+                try:
+                    from services import library
+                    meta = next((t for t in library.list_tracks() if t.get("id") == req.library_id), {})
+                except Exception:  # noqa: BLE001
+                    meta = {}
+            base = (req.title or meta.get("title") or Path(req.audio_file).stem).strip()
+            import soundfile as sf
+            for n, v in enumerate(voices):
+                if job.get("cancel"):
+                    break
+                name = revoice.voice_name(v)
+                job.update(stage="render", stage_text=f"{name} sings ({n + 1} of {len(voices)})", updated=time.time())
+                try:
+                    mixed = revoice.sing_with(v, vocals, music, sr, req.steps, excerpt, lambda p, t: None, lambda: bool(job.get("cancel")))
+                except Exception as e:  # noqa: BLE001 - the other voices are still tried
+                    if job.get("cancel"):
+                        break
+                    warnings.append(f"{name}: {e}")
+                    continue
+                wav = str(out_dir / f"revoice_{job_id}_{n + 1}.wav")
+                sf.write(wav, mixed, sr, subtype="PCM_16")
+                item = {"voice": v, "voice_name": name, "preview": req.mode == "preview", "duration": round(len(mixed) / sr, 1)}
+                if req.mode == "preview":
+                    item.update(audio_file=wav, title=f"{base} - {name} (excerpt)")
+                else:
+                    r2 = GenerateMusicRequest(prompt=meta.get("prompt", ""), lyrics=meta.get("lyrics", ""), title=f"{base} - {name}",
+                                              tags=meta.get("tags") or [])
+                    final = _finalize(wav, r2, [])
+                    item.update(_keep(final, r2, int(meta.get("seed") or 0), len(mixed) / sr, "revoice"))
+                results.append(item)
+                job.update(results=list(results), progress={"done": len(results), "total": len(voices)})
+        job.update(status="cancelled" if job.get("cancel") else "done", results=results, warnings=warnings, finished=time.time(),
+                   stage="done", stage_text="Cancelled" if job.get("cancel") else "Done")
+    except Cancelled:
+        job.update(status="cancelled", results=results, warnings=warnings, finished=time.time(), stage="done", stage_text="Cancelled")
+    except Exception as e:  # noqa: BLE001 - a job must never stay "running" forever
+        job.update(status="error", error=_short(e), results=results, warnings=warnings)
+
+
+@router.post("/revoice")
+async def revoice_take(req: RevoiceRequest):
+    """Sing a finished song with other voices: preview (an excerpt per voice, to listen through) or full (saved)."""
+    from services import revoice, soulx
+    problem = revoice.Converter.available()
+    if problem:
+        raise HTTPException(400, problem)
+    if not os.path.isfile(req.audio_file):
+        raise HTTPException(404, "The song file is not there any more.")
+    ids = [v["id"] for v in soulx.voices()]
+    voices = [v for v in req.voices if v in ids] if req.voices else list(ids)
+    if not voices:
+        raise HTTPException(400, "No such voice.")
+    if req.mode == "full":
+        voices = voices[:1]
+    job_id = uuid.uuid4().hex[:10]
+    _jobs[job_id] = {"id": job_id, "status": "queued", "created": time.time(), "warnings": [], "results": [], "engine": "revoice",
+                     "progress": {"done": 0, "total": len(voices)}}
+    threading.Thread(target=_run_revoice, args=(job_id, req, voices), daemon=True).start()
+    return {"jobId": job_id}
+
+
 @router.get("/engines")
 async def engines():
     """Every music generator with a verdict for this computer."""
