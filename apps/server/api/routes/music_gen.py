@@ -352,7 +352,8 @@ def _ace_lyrics(req: GenerateMusicRequest) -> str:
     """Lyrics as ACE-Step reads them best: with at least one structure tag ([verse], [chorus])."""
     if req.instrumental:
         return "[instrumental]"
-    text = req.lyrics.strip()
+    from services.lyric_tags import convert
+    text = convert(req.lyrics.strip())[0]
     if text and not _SECTION_TAG.search(text):
         text = auto_structure(text)
     return text
@@ -427,6 +428,11 @@ def _compose_prompt(req: GenerateMusicRequest) -> str:
         parts.insert(0, head)
     if req.loop:
         parts.append(LOOP_TAGS)
+    if req.lyrics.strip() and not req.instrumental:
+        # Suno-style brackets ("[Powerful Underground Drop]"): the description goes into the style prompt
+        from services.lyric_tags import convert
+        have = ", ".join(parts).lower()
+        parts += [h for h in convert(req.lyrics)[1] if h not in have]
     if req.bpm:
         parts.append(f"{req.bpm} bpm")
     if req.key:

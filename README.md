@@ -47,10 +47,11 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.132: Python on the Mac by itself, faster model list
+### New in 1.0.133: Suno lyrics work
 
-- **Mac:** the app sets up its own Python 3.11 for the AI features (no installer, no password).
-- **Create:** the model list is quick again on Windows (it waited 12 to 15 seconds for the optional ACE Music app).
+- **Create → Lyrics:** brackets with free descriptions from Suno (`[Powerful Underground Drop]`, `[Whispered vocals]`, `[Outro - Intimate]`) are turned into plain section tags, and the description goes into the style prompt.
+- Since 1.0.132: **Mac:** the app sets up its own Python 3.11 for the AI features (no installer, no password).
+- Since 1.0.132: **Create:** the model list is quick again on Windows (it waited 12 to 15 seconds for the optional ACE Music app).
 - Since 1.0.131: the fast ACE-Step models name the graphics card they use instead of "Using the CPU only".
 - Since 1.0.130: **Mastering** starts every new song from the default settings instead of the ones of the previous song (this could make a track too loud). The assistant names the real loudness target.
 - Since 1.0.129: **AI assistants fill the Create page:** the new tool `app_fill_create` fills Create with prompt, lyrics and settings, uses your favourite model (the star) and can start the song; `generate_music` can choose the model too.
