@@ -1925,3 +1925,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 2. Song erstellen: nach dem Hauptsong (Stimme des Modells) kommen 2 weitere Takes „Titel - Stimme“, gleiche Musik, andere Stimme; alle drei sind in der Bibliothek. Jede Version dauert einige Minuten länger.
 3. „Singer“ auf eine Stimme stellen und eine andere anhaken: der Hauptsong ist mit der Singer-Stimme, die Version mit der angehakten. Die Stimme des Singers ist in der Liste der Versionen nicht mehr wählbar.
 4. Instrumental an: keine Versionen. Stimme wegnehmen (alle abhaken): wieder ein Take pro Song.
+
+## 200. Version 1.0.136: Vocal-Versionen, Abbruch und Fortschritt
+
+1. Erstellen mit 2–3 Stimmen unter „Vocal versions“ starten. Die Fortschrittsanzeige zählt alle Takes mit (z. B. „2 von 4“), nicht nur den Haupt-Take.
+2. Während einer Version abbrechen: in der Bibliothek liegen nur die fertigen Takes. Es gibt keinen Take „Titel - Stimme“, der nach der Modell-Stimme klingt.

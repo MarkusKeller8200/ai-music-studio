@@ -3,6 +3,11 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.136
+
+### Fixed
+- **Create → Vocal versions:** a version that was cancelled halfway, or whose voice change failed, was still saved as a take with the voice's name (it sounded like the model's own voice). Now no take is saved then (the warning says why). The progress counter also counts the vocal versions now instead of staying at "1 of 1".
+
 ## 1.0.135
 
 ### New
