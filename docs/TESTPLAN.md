@@ -1949,3 +1949,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 2. Knopf drücken: nur die angehakten Stimmen werden nacheinander gesungen (Fortschritt „1 von 3“).
 3. **Women** / **Men** / **All** setzen die Auswahl auf alle Frauen, alle Männer, alle Stimmen.
 4. Die App schließen und neu öffnen, einen neuen Song machen: die Auswahl ist noch dieselbe.
+
+## 204. Version 1.0.140: Hörproben schneller
+
+1. Unter einem Take „Hear the voices“ mit 2–3 Stimmen: die Clips sind etwa 12 Sekunden lang und kommen auf dem alten PC nach ca. 3 Minuten pro Stimme (vorher über 10 Minuten). Die Qualität ist etwas rauer als beim ganzen Song.
+2. „Sing the whole song“ bei einem Clip: der ganze Song ist wie bisher in voller Qualität.

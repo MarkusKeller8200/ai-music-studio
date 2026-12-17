@@ -3,6 +3,11 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.140
+
+### Changed
+- **Create → Hear the voices is about 3 times faster.** On a PC without a fitting graphics card one clip took more than 10 minutes. The clips now use fewer calculation steps (10 instead of 25) and a shorter excerpt (about 12 seconds), so a clip takes about 3 minutes on such a PC and is a little rougher than the whole song. **Sing the whole song** still uses the full quality.
+
 ## 1.0.139
 
 ### New

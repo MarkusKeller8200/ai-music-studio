@@ -181,7 +181,8 @@ converter = Converter()
 # ── one song, many voices: separate once, try voices on an excerpt ──────────────────────────────────────────────
 
 CACHE = Path(os.environ.get("AMS_HOME", Path.home() / ".ai-music-studio")) / "revoice_cache"
-EXCERPT_SECONDS = 20.0
+EXCERPT_SECONDS = 12.0
+PREVIEW_STEPS = 10      # fewer diffusion steps for the listening clips (25 take about 10 minutes per clip on a CPU)
 
 
 def separate_cached(path: str) -> tuple[np.ndarray, np.ndarray, int]:

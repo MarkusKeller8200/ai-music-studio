@@ -1,4 +1,4 @@
-// Under a finished take: "Hear all voices" sings an excerpt (about 20 s, the part with the most singing) of the song with
+// Under a finished take: "Hear all voices" sings an excerpt (about 12 s, the part with the most singing) of the song with
 // every voice of the Vocal Editor, one after the other; the clips appear as they are ready and can be played right away.
 // "Sing the whole song" on a clip makes the full song with that voice (saved in the Library).
 import React, { useEffect, useRef, useState } from 'react'
@@ -89,7 +89,7 @@ export function VoiceAudition({ path, libraryId, title }: { path: string; librar
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
         {!running && (
           <button className="btn btn-ghost" style={{ fontSize: 11 }} onClick={() => void start()} disabled={voices.length > 0 && picked.length === 0}
-            title={tr('Sings a short excerpt (about 20 seconds, the part with the most singing) with every voice, one after the other. Play the clips as they appear; the whole song comes with one more click.')}>
+            title={tr('Sings a short excerpt (about 12 seconds, the part with the most singing) with every voice, one after the other. Play the clips as they appear; the whole song comes with one more click.')}>
             🎤 {tr(jobId ? 'Hear the voices again' : 'Hear the voices')}{voices.length > 0 ? ` (${picked.length === ids.length ? tr('all') + ' ' : ''}${picked.length})` : ''}
           </button>
         )}
