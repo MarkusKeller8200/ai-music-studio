@@ -1954,3 +1954,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 1. Unter einem Take „Hear the voices“ mit 2–3 Stimmen: die Clips sind etwa 12 Sekunden lang und kommen auf dem alten PC nach ca. 3 Minuten pro Stimme (vorher über 10 Minuten). Die Qualität ist etwas rauer als beim ganzen Song.
 2. „Sing the whole song“ bei einem Clip: der ganze Song ist wie bisher in voller Qualität.
+
+## 205. Version 1.0.141: Zeitanzeige bei „Hear the voices“
+
+1. Während der Hörproben steht neben „… sings (1 von 3)“ eine laufende Uhr („3:23 · the first clip takes longer“). Ab dem zweiten fertigen Clip steht „about 5:10 left“ und zählt herunter.
+2. Nach dem Ende oder bei Stop verschwindet die Anzeige.
