@@ -3,6 +3,11 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.141
+
+### New
+- **Create → Hear the voices shows the time:** next to "Anna sings (2 of 5)" there is now a running clock for the current clip and, from the second clip on, "about 7:30 left". The first clip takes longer (it holds the one-time vocal separation), the display says so.
+
 ## 1.0.140
 
 ### Changed

@@ -27,6 +27,10 @@ export function VoiceAudition({ path, libraryId, title }: { path: string; librar
   const [voices, setVoices] = useState<SingerVoice[]>([])
   const [chosen, setChosen] = useState<string[] | null>(savedChoice)    // null = all voices
   const alive = useRef(true)
+  // time display: when the job started, and when each clip was finished (the first clip also holds the one-time vocal separation)
+  const [now, setNow] = useState(Date.now())
+  const startedAt = useRef(0)
+  const marks = useRef<number[]>([])
   useEffect(() => { api.singer.builtin().then((b) => setVoices((b.voices ?? []) as SingerVoice[])).catch(() => setVoices([])) }, [])
   const ids = voices.map((v) => v.id)
   const picked = chosen === null ? ids : chosen.filter((x) => ids.includes(x))
@@ -56,6 +60,7 @@ export function VoiceAudition({ path, libraryId, title }: { path: string; librar
 
   const start = async (): Promise<void> => {
     setError(''); setJob(null)
+    startedAt.current = Date.now(); marks.current = []
     try {
       const r = await api.music.revoice({ audio_file: path, mode: 'preview', voices: picked.length === ids.length ? [] : picked, title, library_id: libraryId ?? null })
       setJobId(r.jobId)
@@ -82,6 +87,27 @@ export function VoiceAudition({ path, libraryId, title }: { path: string; librar
     } catch (e) { setFull((f) => ({ ...f, [v]: { state: 'error', msg: e instanceof Error ? e.message : String(e) } })) }
   }
 
+  const done = job?.progress?.done ?? 0
+  useEffect(() => { while (marks.current.length < done) marks.current.push(Date.now()) }, [done])
+  useEffect(() => {
+    if (!jobId || !(job ? job.status === 'queued' || job.status === 'running' : true)) return
+    const t = setInterval(() => setNow(Date.now()), 1000)
+    return () => clearInterval(t)
+  }, [jobId, job])
+  const clock = (ms: number): string => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` }
+  // the time left is only known from the second clip on: the first one holds the separation
+  const timeInfo = (): string => {
+    if (!startedAt.current) return ''
+    const m = marks.current
+    const sinceLast = now - (m.length ? m[m.length - 1] : startedAt.current)
+    let text = `${clock(sinceLast)}`
+    const total = job?.progress?.total ?? 0
+    if (m.length >= 2 && total > m.length) {
+      const per = (m[m.length - 1] - m[0]) / (m.length - 1)
+      text += ` · ${tr('about')} ${clock(per * (total - m.length) - sinceLast)} ${tr('left')}`
+    } else if (m.length < 2) text += ` · ${tr('the first clip takes longer (vocal separation)')}`
+    return ` · ${text}`
+  }
   const running = job ? job.status === 'queued' || job.status === 'running' : !!jobId
   const clips = (job?.results ?? []) as Clip[]
   return (
@@ -95,7 +121,7 @@ export function VoiceAudition({ path, libraryId, title }: { path: string; librar
         )}
         {running && (
           <>
-            <span style={{ color: 'var(--text-muted)' }}>{job?.stage_text || tr('Starting')}{job?.progress ? ` (${job.progress.done}/${job.progress.total})` : ''}</span>
+            <span style={{ color: 'var(--text-muted)' }}>{job?.stage_text || tr('Starting')}{job?.progress ? ` (${job.progress.done}/${job.progress.total})` : ''}{timeInfo()}</span>
             <button className="btn btn-ghost" style={{ fontSize: 11 }} onClick={() => void stop()}>■ {tr('Stop')}</button>
           </>
         )}
