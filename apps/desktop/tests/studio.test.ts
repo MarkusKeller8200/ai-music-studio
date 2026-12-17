@@ -52,7 +52,7 @@ import { dropFolders } from '../src/main/archive'
 import { glideSources } from '../src/renderer/src/audio/glide'
 import { isDrumSound, playMachineDrum, TIMBRES } from '../src/renderer/src/audio/synth'
 import { mmss, stopAction } from '../src/renderer/src/audio/transport'
-import { execSuffix, isAiInstrumentsPython, pythonCandidates, pythonGuidance, pythonMinorFromVenv, pythonVersionFromOutput, sitePackagesPath, venvPythonPath } from '../src/main/platform'
+import { pathWithToolDirs, execSuffix, isAiInstrumentsPython, pythonCandidates, pythonGuidance, pythonMinorFromVenv, pythonVersionFromOutput, sitePackagesPath, venvPythonPath } from '../src/main/platform'
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'fs'
 import { pluginFolders } from '../src/main/plugin-folders'
 import { parseWindowState, pickWindowState } from '../src/main/window-state'
@@ -809,6 +809,9 @@ check('plugins: null and nameless entries are left out', cleanPlugins([null, { i
   check('platform: without pyvenv.cfg the folder in lib/ decides', sitePackagesPath(v, 'linux') === join(v, 'lib', 'python3.11', 'site-packages'))
   check('platform: an environment that does not exist yet still answers with a path', sitePackagesPath(join(v, 'nope'), 'linux').endsWith(join('lib', 'python3', 'site-packages')))
   check('platform: no .exe suffix off Windows', execSuffix('linux') === '' && execSuffix('win32') === '.exe')
+  check('platform: Mac PATH gets the Homebrew folders', pathWithToolDirs('/usr/bin:/bin', 'darwin') === '/usr/bin:/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin')
+  check('platform: Mac PATH keeps folders it already has', pathWithToolDirs('/opt/homebrew/bin:/usr/bin', 'darwin') === '/opt/homebrew/bin:/usr/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin')
+  check('platform: PATH is not touched on Windows and Linux', pathWithToolDirs('/usr/bin', 'linux') === '/usr/bin' && pathWithToolDirs(undefined, 'win32') === '')
   const lin = pythonCandidates('linux'), win = pythonCandidates('win32')
   check('platform: Linux looks for python3.x and never for py', lin.every(([cmd]) => cmd.startsWith('python3')))
   check('platform: Windows asks py -3.11 first', win[0][0] === 'py' && win[0][1][0] === '-3.11')

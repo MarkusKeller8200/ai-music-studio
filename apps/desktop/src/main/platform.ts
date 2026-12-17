@@ -82,3 +82,15 @@ export function pythonGuidance(platform: string, osRelease: string): string {
   if (family.includes('suse')) return 'Install it with your package manager: zypper install python311.'
   return 'Install Python 3.10 to 3.12 with your package manager (including the venv module), or set the interpreter under Settings → AI Engines.'
 }
+
+/** Folders where Homebrew and friends keep command line tools (ffmpeg, python). A Mac app started from the
+ *  Dock or Finder only gets /usr/bin:/bin:/usr/sbin:/sbin, so without these the Stems split cannot find ffmpeg. */
+export const MAC_TOOL_DIRS = ['/opt/homebrew/bin', '/opt/homebrew/sbin', '/usr/local/bin', '/usr/local/sbin']
+
+/** `current` PATH with the Mac tool folders added at the end (nothing changes on other systems or when they are there) */
+export function pathWithToolDirs(current: string | undefined, platform: string = process.platform): string {
+  const have = (current ?? '').split(':').filter(Boolean)
+  if (platform !== 'darwin') return current ?? ''
+  const extra = MAC_TOOL_DIRS.filter((d) => !have.includes(d))
+  return [...have, ...extra].join(':')
+}

@@ -47,9 +47,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.137: hear all voices
+### New in 1.0.138: Mac Stems fix
 
-- **Create → Hear all voices:** under every take, listen to a 20-second excerpt of your song with every voice, one after the other, then press **Sing the whole song** on the one you like (saved in the Library).
+- **Mac: Split into stems** finds ffmpeg again when it is installed with Homebrew (it failed with "No such file or directory: 'ffmpeg'" when the app was started from the Dock).
+- Since 1.0.137: **Create → Hear all voices:** under every take, listen to a 20-second excerpt of your song with every voice, one after the other, then press **Sing the whole song** on the one you like (saved in the Library).
 - Since 1.0.136: **Vocal versions** (1.0.135) save no take after a cancelled or failed voice change, and the progress counts the versions.
 - Since 1.0.135: **Create → Vocal versions:** tick up to 6 voices and every song also comes out sung by each of them (same music, different voices).
 - Since 1.0.134: **Create:** the model list and picker no longer wait up to 2 minutes after an update; if the backend is slow to start, the page asks again by itself.

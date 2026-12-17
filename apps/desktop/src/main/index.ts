@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'fs'
 import { parseWindowState, pickWindowState } from './window-state'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import { ServerManager } from './server-manager'
+import { pathWithToolDirs } from './platform'
 import { registerIpcHandlers } from './ipc-handlers'
 import { setupUpdater } from './updater'
 import { endSession, noteRendererGone, registerFileHandlers, setupCrashLog, startSessionWatch } from './files-ipc'
@@ -144,6 +145,9 @@ if (!app.requestSingleInstanceLock()) {
     mainWindow.focus()
   })
 }
+
+// macOS: the Dock gives the app a short PATH; add the Homebrew folders so the backend finds ffmpeg and friends
+process.env.PATH = pathWithToolDirs(process.env.PATH)
 
 app.whenReady().then(async () => {
   registerFileHandlers()
