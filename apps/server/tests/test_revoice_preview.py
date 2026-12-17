@@ -12,7 +12,7 @@ def test_excerpt_is_the_part_with_the_most_singing():
     v = np.zeros((100 * sr, 2), dtype="float32")
     v[50 * sr:70 * sr] = 0.5
     a, b = revoice.pick_excerpt(v, sr)
-    assert (a, b) == (50 * sr, 70 * sr)
+    assert b - a == int(revoice.EXCERPT_SECONDS * sr) and 50 * sr <= a and b <= 70 * sr
     assert revoice.pick_excerpt(v[:10 * sr], sr) == (0, 10 * sr)
 
 

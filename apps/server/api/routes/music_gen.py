@@ -1605,7 +1605,7 @@ def _run_revoice(job_id: str, req: RevoiceRequest, voices: list[str]) -> None:
                 name = revoice.voice_name(v)
                 job.update(stage="render", stage_text=f"{name} sings ({n + 1} of {len(voices)})", updated=time.time())
                 try:
-                    mixed = revoice.sing_with(v, vocals, music, sr, req.steps, excerpt, lambda p, t: None, lambda: bool(job.get("cancel")))
+                    mixed = revoice.sing_with(v, vocals, music, sr, min(req.steps, revoice.PREVIEW_STEPS) if req.mode == "preview" else req.steps, excerpt, lambda p, t: None, lambda: bool(job.get("cancel")))
                 except Exception as e:  # noqa: BLE001 - the other voices are still tried
                     if job.get("cancel"):
                         break
