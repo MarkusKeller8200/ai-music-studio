@@ -1942,3 +1942,10 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 1. (Nur Mac) ffmpeg mit Homebrew installiert, App aus dem Dock gestartet: **Stems** → eine Datei trennen: kein Fehler „No such file or directory: 'ffmpeg'“ mehr.
 2. Windows und Linux: Stems und alle anderen Funktionen wie bisher (der Suchpfad wird dort nicht verändert).
+
+## 203. Version 1.0.139: Stimmen für „Hear the voices“ auswählen
+
+1. Unter einem Take mit Gesang steht „Choose the voices: 39 von 39“ (aufklappbar). Mit **None** alles abwählen: der Knopf „Hear the voices“ ist grau. 2–3 Stimmen anhaken: der Knopf zeigt „(3)“.
+2. Knopf drücken: nur die angehakten Stimmen werden nacheinander gesungen (Fortschritt „1 von 3“).
+3. **Women** / **Men** / **All** setzen die Auswahl auf alle Frauen, alle Männer, alle Stimmen.
+4. Die App schließen und neu öffnen, einen neuen Song machen: die Auswahl ist noch dieselbe.

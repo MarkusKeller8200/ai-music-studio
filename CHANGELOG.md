@@ -3,6 +3,11 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.139
+
+### New
+- **Create → Hear the voices: choose which voices.** Under the button there is now a list **Choose the voices (39 of 39)** with **All**, **None**, **Women** and **Men** and a tick box for every voice. Only the ticked voices are sung, so once you know the voices you like you no longer wait for all of them. Your choice is remembered for the next song. (Idea from the owner's test: 39 voices take a long time.)
+
 ## 1.0.138
 
 ### Fixed
