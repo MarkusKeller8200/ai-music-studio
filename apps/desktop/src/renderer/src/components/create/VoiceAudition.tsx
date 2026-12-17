@@ -9,6 +9,14 @@ import { TakeRow } from './TakeRow'
 type Clip = MusicResult & { voice?: string; voice_name?: string; preview?: boolean }
 type Full = { state: 'working' | 'done' | 'error'; clip?: Clip; msg?: string }
 
+type SingerVoice = { id: string; name: string; singer?: string; description: string; gender: string }
+const KEY = 'ams-audition-voices'
+/** the voices ticked last time (null = never chosen: all of them) */
+function savedChoice(): string[] | null {
+  try { const v = JSON.parse(localStorage.getItem(KEY) ?? 'null'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : null } catch { return null }
+}
+const voiceLabel = (v: SingerVoice): string => `${v.singer ?? v.name}${v.id.endsWith('-2') ? ' 2' : ''} · ${v.description}`
+
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms))
 
 export function VoiceAudition({ path, libraryId, title }: { path: string; libraryId?: string | null; title: string }): React.ReactElement {
@@ -16,7 +24,16 @@ export function VoiceAudition({ path, libraryId, title }: { path: string; librar
   const [job, setJob] = useState<MusicJob | null>(null)
   const [error, setError] = useState('')
   const [full, setFull] = useState<Record<string, Full>>({})
+  const [voices, setVoices] = useState<SingerVoice[]>([])
+  const [chosen, setChosen] = useState<string[] | null>(savedChoice)    // null = all voices
   const alive = useRef(true)
+  useEffect(() => { api.singer.builtin().then((b) => setVoices((b.voices ?? []) as SingerVoice[])).catch(() => setVoices([])) }, [])
+  const ids = voices.map((v) => v.id)
+  const picked = chosen === null ? ids : chosen.filter((x) => ids.includes(x))
+  const choose = (next: string[]): void => {
+    setChosen(next)
+    try { localStorage.setItem(KEY, JSON.stringify(next)) } catch { /* the choice is just not remembered */ }
+  }
   useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
 
   // follow the audition job
@@ -40,7 +57,7 @@ export function VoiceAudition({ path, libraryId, title }: { path: string; librar
   const start = async (): Promise<void> => {
     setError(''); setJob(null)
     try {
-      const r = await api.music.revoice({ audio_file: path, mode: 'preview', title, library_id: libraryId ?? null })
+      const r = await api.music.revoice({ audio_file: path, mode: 'preview', voices: picked.length === ids.length ? [] : picked, title, library_id: libraryId ?? null })
       setJobId(r.jobId)
     } catch (e) { setError(e instanceof Error ? e.message : String(e)) }
   }
@@ -71,9 +88,9 @@ export function VoiceAudition({ path, libraryId, title }: { path: string; librar
     <div style={{ margin: '2px 0 6px 8px', fontSize: 11 }}>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
         {!running && (
-          <button className="btn btn-ghost" style={{ fontSize: 11 }} onClick={() => void start()}
+          <button className="btn btn-ghost" style={{ fontSize: 11 }} onClick={() => void start()} disabled={voices.length > 0 && picked.length === 0}
             title={tr('Sings a short excerpt (about 20 seconds, the part with the most singing) with every voice, one after the other. Play the clips as they appear; the whole song comes with one more click.')}>
-            🎤 {tr(jobId ? 'Hear all voices again' : 'Hear all voices')}
+            🎤 {tr(jobId ? 'Hear the voices again' : 'Hear the voices')}{voices.length > 0 ? ` (${picked.length === ids.length ? tr('all') + ' ' : ''}${picked.length})` : ''}
           </button>
         )}
         {running && (
@@ -85,6 +102,26 @@ export function VoiceAudition({ path, libraryId, title }: { path: string; librar
         {job?.status === 'error' && <span style={{ color: 'var(--red)' }}>{job.error}</span>}
         {error && <span style={{ color: 'var(--red)' }}>{error}</span>}
       </div>
+      {!running && voices.length > 0 && (
+        <details style={{ margin: '4px 0' }}>
+          <summary style={{ cursor: 'pointer' }}>{tr('Choose the voices')}: {picked.length} {tr('of')} {voices.length}</summary>
+          <div style={{ display: 'flex', gap: 6, margin: '4px 0', flexWrap: 'wrap' }}>
+            <button className="btn btn-ghost" style={{ fontSize: 11 }} onClick={() => choose(ids)}>{tr('All')}</button>
+            <button className="btn btn-ghost" style={{ fontSize: 11 }} onClick={() => choose([])}>{tr('None')}</button>
+            <button className="btn btn-ghost" style={{ fontSize: 11 }} onClick={() => choose(voices.filter((v) => v.gender === 'female').map((v) => v.id))}>{tr('Women')}</button>
+            <button className="btn btn-ghost" style={{ fontSize: 11 }} onClick={() => choose(voices.filter((v) => v.gender === 'male').map((v) => v.id))}>{tr('Men')}</button>
+          </div>
+          <div style={{ maxHeight: 220, overflowY: 'auto', display: 'grid', gap: 2 }}>
+            {voices.map((v) => (
+              <label key={v.id} style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                <input type="checkbox" checked={picked.includes(v.id)}
+                  onChange={(e) => choose(e.target.checked ? [...picked, v.id] : picked.filter((x) => x !== v.id))} />
+                {voiceLabel(v)}
+              </label>
+            ))}
+          </div>
+        </details>
+      )}
       {clips.map((c) => {
         const f = full[c.voice ?? '']
         return (
