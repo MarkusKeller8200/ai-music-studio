@@ -1937,3 +1937,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 2. Bei einem Clip „Sing the whole song“: nach einigen Minuten erscheint darunter der ganze Song „Titel - Stimme“ und ist in der Bibliothek.
 3. „Stop“ während der Hörproben: die fertigen Clips bleiben. Eine zweite Hörprobe desselben Songs ist schneller (Trennung gemerkt).
 4. Instrumental-Songs zeigen den Knopf nicht.
+
+## 202. Version 1.0.138: Mac, Stems findet ffmpeg
+
+1. (Nur Mac) ffmpeg mit Homebrew installiert, App aus dem Dock gestartet: **Stems** → eine Datei trennen: kein Fehler „No such file or directory: 'ffmpeg'“ mehr.
+2. Windows und Linux: Stems und alle anderen Funktionen wie bisher (der Suchpfad wird dort nicht verändert).

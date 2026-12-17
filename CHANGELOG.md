@@ -3,6 +3,11 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.138
+
+### Fixed
+- **Mac: Stems / Split into stems no longer fails with "No such file or directory: 'ffmpeg'".** A Mac app started from the Dock only knew a short list of folders, so a Homebrew ffmpeg was not found. The app now also looks in the Homebrew folders (`/opt/homebrew/bin`, `/usr/local/bin`). Thanks to topcheese for the report.
+
 ## 1.0.137
 
 ### New
