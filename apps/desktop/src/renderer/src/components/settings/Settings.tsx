@@ -2,7 +2,7 @@ import { AudioTab } from './AudioTab'
 import { PluginsTab } from './PluginsTab'
 import logo from '../../assets/logo.png'
 import { exportSampleRate, setExportSampleRate } from '../../lib/sampleRate'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import i18n from '../../i18n'
 import { useUIStore, type Theme } from '../../stores/ui.store'
@@ -15,6 +15,7 @@ import { McpTab } from './McpTab'
 import { ModelsTab } from './ModelsTab'
 import { HardwareTab } from './HardwareTab'
 import { tr, trf } from '../../i18n/tr'
+import { UI_SCALES, applyScale, storedScale } from '../../lib/uiScale'
 
 const LANGUAGES = [
   { code: 'en', label: 'English' },
@@ -226,6 +227,8 @@ export function Settings(): React.ReactElement {
     return wanted ?? 'general'
   })
   const [showKey, setShowKey] = useState(false)
+  const [uiScale, setUiScale] = useState(storedScale)
+  useEffect(() => { const h = (e: Event): void => setUiScale((e as CustomEvent<number>).detail); window.addEventListener('ams-ui-scale', h); return () => window.removeEventListener('ams-ui-scale', h) }, [])
   const closeSettings = useUIStore((s) => s.closeSettings)
 
   const handleLanguageChange = (code: string) => {
@@ -287,6 +290,13 @@ export function Settings(): React.ReactElement {
               >
                 {LANGUAGES.map(l => <option key={l.code} value={l.code}>{l.label}</option>)}
               </select>
+            </div>
+            <div>
+              <label style={labelStyle}>{tr('Interface size')}</label>
+              <select value={uiScale} onChange={e => setUiScale(applyScale(Number(e.target.value)))} style={inputStyle}>
+                {UI_SCALES.map(sc => <option key={sc} value={sc}>{Math.round(sc * 100)} %</option>)}
+              </select>
+              <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>{tr('Makes the whole app bigger or smaller. Shortcut: Ctrl / Cmd + plus, minus and 0 (back to 100 %).')}</div>
             </div>
             <div>
               <label style={labelStyle}>{t('settings.vstPaths')}</label>

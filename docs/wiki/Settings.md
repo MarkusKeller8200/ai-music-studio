@@ -14,9 +14,9 @@ Open with the gear at the bottom of the left menu (Ableton layout: Ctrl+,). Clos
 <sub>Click a line to open the full description.</sub>
 
 <details>
-<summary><b>General</b> &nbsp;<sub>language of the whole app</sub></summary>
+<summary><b>General</b> &nbsp;<sub>language and interface size</sub></summary>
 
-Choose the language in the list; the whole app switches at once and remembers it. Available: English, Deutsch, Français, Español, Italiano, Português, Русский and 中文. Texts that are not translated yet appear in English.
+Choose the language in the list; the whole app switches at once and remembers it. Available: English, Deutsch, Français, Español, Italiano, Português, Русский and 中文. Texts that are not translated yet appear in English. **Interface size** (80 % to 200 %) makes the whole app bigger or smaller, for small or high-resolution screens; **Ctrl / Cmd + plus, minus and 0** (back to 100 %) work everywhere. The choice is remembered.
 
 </details>
 

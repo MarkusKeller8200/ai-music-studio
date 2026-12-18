@@ -47,9 +47,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.141: time display for the voice clips
+### New in 1.0.142: interface size
 
-- **Create → Hear the voices** shows a running clock for the current clip and, from the second clip on, the time left.
+- **Settings → General → Interface size** makes the whole app bigger or smaller (80 % to 200 %); **Ctrl / Cmd + plus / minus / 0** work everywhere. Good for small laptop screens.
+- Since 1.0.141: **Create → Hear the voices** shows a running clock for the current clip and, from the second clip on, the time left.
 - Since 1.0.140: **Create → Hear the voices** is about 3 times faster (shorter excerpt, fewer steps; the whole song keeps the full quality).
 - Since 1.0.139: **Create → Hear the voices:** a list **Choose the voices** with All / None / Women / Men and a tick box per voice: only the ticked voices are sung, and the choice is remembered.
 - Since 1.0.138: **Mac: Split into stems** finds ffmpeg again when it is installed with Homebrew (it failed with "No such file or directory: 'ffmpeg'" when the app was started from the Dock).
