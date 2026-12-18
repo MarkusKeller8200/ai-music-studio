@@ -3,6 +3,10 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.142
+
+- **New: Interface size** (Settings → General). Makes the whole app bigger or smaller, from 80 % to 200 %, for small laptop screens or people who find the text too small. Ctrl / Cmd + plus, minus and 0 (back to 100 %) work everywhere in the app. The choice is remembered. (Asked for in issue #423.)
+
 ## 1.0.141
 
 ### New

@@ -8,6 +8,7 @@ import { ErrorBoundary } from './components/common/ErrorBoundary'
 import './audio/engine'
 import { startAutosave } from './project/io'
 import { initDiagLog } from './lib/diagLog'
+import { initUiScale } from './lib/uiScale'
 
 // every uncaught error ends up in the error log that "Feedback" can show
 window.addEventListener('error', (e) => { void window.api?.feedback?.logError(`window error: ${e.message} at ${e.filename}:${e.lineno}`) })
@@ -19,6 +20,7 @@ window.addEventListener('unhandledrejection', (e) => { void window.api?.feedback
   window.confirm = (m?: string): boolean => { const r = confirm0(m); void window.api?.app?.refocus?.(); return r }
 }
 startAutosave()
+initUiScale()
 void initDiagLog()
 
 // test hook: a test page sets __AMS_TEST__ before the app starts to reach the engine and the stores

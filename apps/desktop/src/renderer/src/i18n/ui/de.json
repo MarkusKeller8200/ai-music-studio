@@ -2565,5 +2565,7 @@
   "model licence": "Lizenz des Modells",
   "Rights on your tracks": "Rechte an deinen Tracks",
   "Whether you may use your songs and loops commercially depends on the model that made them (some are non-commercial only). You are responsible for holding the rights you need; AI Music Studio is not liable for tracks made or published without them.": "Ob du deine Songs und Loops kommerziell nutzen darfst, hängt vom Modell ab, das sie erzeugt hat (manche sind nur nicht-kommerziell). Du bist dafür verantwortlich, die nötigen Rechte zu haben; AI Music Studio haftet nicht für Tracks, die ohne diese Rechte erstellt oder veröffentlicht werden.",
-  "e.g. drum loop, tight kick and hi-hats, 120 bpm, no vocals": "z. B. Drum-Loop, straffe Kick und Hi-Hats, 120 bpm, kein Gesang"
+  "e.g. drum loop, tight kick and hi-hats, 120 bpm, no vocals": "z. B. Drum-Loop, straffe Kick und Hi-Hats, 120 bpm, kein Gesang",
+  "Interface size": "Oberflächengröße",
+  "Makes the whole app bigger or smaller. Shortcut: Ctrl / Cmd + plus, minus and 0 (back to 100 %).": "Macht die ganze App größer oder kleiner. Tastenkürzel: Strg / Cmd + Plus, Minus und 0 (zurück auf 100 %)."
 }

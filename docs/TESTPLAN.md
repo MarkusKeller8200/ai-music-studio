@@ -1959,3 +1959,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 1. Während der Hörproben steht neben „… sings (1 von 3)“ eine laufende Uhr („3:23 · the first clip takes longer“). Ab dem zweiten fertigen Clip steht „about 5:10 left“ und zählt herunter.
 2. Nach dem Ende oder bei Stop verschwindet die Anzeige.
+
+## 206. Version 1.0.142: Oberflächengröße
+
+1. Settings → General → „Interface size“: auf 150 % stellen: die ganze App wird sofort größer (Menüs, Studio, Create). Auf 80 %: kleiner.
+2. Strg + Plus / Strg + Minus (Mac: Cmd) ändern die Größe schrittweise, Strg + 0 setzt auf 100 % zurück. Die Auswahl in Settings folgt.
+3. App schließen und neu öffnen: die Größe ist noch dieselbe. Piano Roll / Studio mit der Maus bedienen: Klicks treffen die richtigen Stellen.

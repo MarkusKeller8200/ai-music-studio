@@ -2468,5 +2468,7 @@
   "Keyboard octave down": "键盘降低八度",
   "Keyboard octave up": "键盘升高八度",
   "of memory. A remix works here too, but it takes longer. A song longer than about 90 to 120 seconds is remixed in one piece on the processor, which takes much longer.": "显存。此处也可以混音，但耗时更长。超过约 90 到 120 秒的歌曲会在处理器上一次性整首混音，耗时长得多。",
-  "Remix is new and could not be tested on every graphics card. It needs an ACE-Step model; on a card with less than 8 GB of memory it takes longer (long songs run in one piece on the processor). Please tell us how it worked: github.com/pierrecinema/ai-music-studio/issues (text is best).": "混音是新功能，未能在所有显卡上测试。需要 ACE-Step 模型；显存小于 8 GB 的显卡耗时更长，且只接受较短的歌曲。请告诉我们使用情况：github.com/pierrecinema/ai-music-studio/issues（文字最好）。"
+  "Remix is new and could not be tested on every graphics card. It needs an ACE-Step model; on a card with less than 8 GB of memory it takes longer (long songs run in one piece on the processor). Please tell us how it worked: github.com/pierrecinema/ai-music-studio/issues (text is best).": "混音是新功能，未能在所有显卡上测试。需要 ACE-Step 模型；显存小于 8 GB 的显卡耗时更长，且只接受较短的歌曲。请告诉我们使用情况：github.com/pierrecinema/ai-music-studio/issues（文字最好）。",
+  "Interface size": "界面大小",
+  "Makes the whole app bigger or smaller. Shortcut: Ctrl / Cmd + plus, minus and 0 (back to 100 %).": "放大或缩小整个应用。快捷键：Ctrl / Cmd + 加号、减号和 0（恢复 100 %）。"
 }
