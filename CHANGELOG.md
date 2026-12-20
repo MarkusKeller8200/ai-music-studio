@@ -3,6 +3,10 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.144
+
+- Fixed: the Mac installer of 1.0.143 could not be built (the project file type had a Windows-only icon), so 1.0.143 has no Mac download. 1.0.144 has everything of 1.0.143 and the Mac installer again.
+
 ## 1.0.143
 
 ### New
