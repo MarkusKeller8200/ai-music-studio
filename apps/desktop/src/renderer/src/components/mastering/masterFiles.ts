@@ -5,6 +5,7 @@ import { BigSong } from '../../audio/bigSong'
 import { wavFloatHeader } from '../../audio/wavStream'
 import { api } from '../../lib/api'
 import { type Chain } from '../../audio/master/chain'
+import { chainIsDirect } from '../../audio/master/direct'
 import { RENDER_WORKERS, renderChainFast } from '../../audio/master/fastRender'
 
 // edits of each open song (this session): the original file is never changed
@@ -143,7 +144,8 @@ export async function renderBigSong(song: PieceSource, chain: Chain, onProgress:
   try {
     // Several pieces are rendered at the same time (each offline render runs on its own thread): a long mix takes a
     // fraction of the time on a computer with several cores. The pieces are written in order.
-    const AHEAD = RENDER_WORKERS()
+    // a chain with a VST plugin goes through the audio graph, and the plugin host serves one render at a time: one piece, not several
+    const AHEAD = chainIsDirect(chain) ? RENDER_WORKERS() : 1
     const starts: number[] = []
     for (let s = 0, w = 0; w < song.frames; s += PART) { starts.push(s); w += Math.round(PART * sr) }
     const renderPiece = async (s: number): Promise<Float32Array> => {

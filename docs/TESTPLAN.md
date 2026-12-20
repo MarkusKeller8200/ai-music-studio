@@ -1998,3 +1998,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 2. Klang prüfen: der Export klingt wie die Wiedergabe im Programm (Equalizer, Kompressor, Stereo, Limiter); keine Knackser an den Nähten alle 5 Minuten; Spitzenwert nicht über dem eingestellten Ceiling.
 3. „After“-Werte nach „Alle übernehmen“ erscheinen schnell; Album-Ansicht: „Reach target“ und Export laufen.
 4. Eine Kette mit einem VST-Plugin exportieren: geht wie bisher (langsamer), ohne Fehler.
+
+## 212. Version 1.0.149: langer Mix mit VST-Plugin
+
+1. Den langen Mix laden, in die Mastering-Kette ein VST-Plugin (z. B. ZL Equalizer) einfügen und exportieren: der Export läuft ohne Fehler durch (langsamer als ohne Plugin), Klang wie die Wiedergabe.
+2. Dieselbe Kette ohne Plugin: schnell wie in 1.0.148.
