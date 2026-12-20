@@ -47,9 +47,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.147: much faster export of long mixes
+### New in 1.0.148: a much faster mastering engine
 
-- **Mastering → Export** of a long mix renders up to 4 pieces at the same time (several processor cores), so a 2 hour mix is done in a fraction of the time.
+- **Mastering:** export, the *after* measurement and the album functions now render the chain directly in several worker threads instead of through the browser's audio graph: a 2 hour mix takes minutes instead of 40 minutes (chains with a VST plugin still use the old way).
+- Since 1.0.147: **Mastering → Export** of a long mix renders up to 4 pieces at the same time (several processor cores), so a 2 hour mix is done in a fraction of the time.
 - Since 1.0.146: **Mastering → Export** of a long mix (over 10 minutes) renders 5 minutes at a time with percent and time left, instead of one long step without any sign of life.
 - Since 1.0.145: **Mastering:** after a change, the *after* values of a long mix (over 10 minutes) appear about 2.5 times sooner.
 - Since 1.0.144: **Mastering → Level out** evens out slow loudness differences (a DJ set that starts quiet and gets louder) over the whole song or the marked region. Also: opening MP3 / FLAC / M4A shows percent and time left; "measuring…" shows a moving bar and the seconds; a double-click on a project (.ams) opens it in AI Music Studio.

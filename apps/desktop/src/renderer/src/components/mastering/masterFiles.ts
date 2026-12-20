@@ -4,7 +4,8 @@ import { convertPcm, etaText, parseWavHeader, wavSupported } from '../../audio/w
 import { BigSong } from '../../audio/bigSong'
 import { wavFloatHeader } from '../../audio/wavStream'
 import { api } from '../../lib/api'
-import { renderChain, type Chain } from '../../audio/master/chain'
+import { type Chain } from '../../audio/master/chain'
+import { RENDER_WORKERS, renderChainFast } from '../../audio/master/fastRender'
 
 // edits of each open song (this session): the original file is never changed
 export const editsByPath = new Map<string, { ops: EditOp[]; redo: EditOp[] }>()
@@ -142,13 +143,12 @@ export async function renderBigSong(song: PieceSource, chain: Chain, onProgress:
   try {
     // Several pieces are rendered at the same time (each offline render runs on its own thread): a long mix takes a
     // fraction of the time on a computer with several cores. The pieces are written in order.
-    const cores = typeof navigator !== 'undefined' ? navigator.hardwareConcurrency || 2 : 2
-    const AHEAD = Math.max(1, Math.min(4, Math.floor(cores / 2)))
+    const AHEAD = RENDER_WORKERS()
     const starts: number[] = []
     for (let s = 0, w = 0; w < song.frames; s += PART) { starts.push(s); w += Math.round(PART * sr) }
     const renderPiece = async (s: number): Promise<Float32Array> => {
       const from = Math.max(0, s - PRE), to = Math.min(song.duration, s + PART + POST)
-      const out = await renderChain(await song.read(from, to - from), chain)
+      const out = await renderChainFast(await song.read(from, to - from), chain)
       const a = Math.round((s - from) * sr), n = Math.min(Math.round(PART * sr), song.frames - Math.round(s * sr))
       const L = out.getChannelData(0), R = out.getChannelData(1)
       const f = new Float32Array(n * 2)

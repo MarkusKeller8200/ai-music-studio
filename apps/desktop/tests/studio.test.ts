@@ -14,7 +14,6 @@ import { alignStarts, leadBeats, phaseAlign } from '../src/renderer/src/beatmatc
 import { stemFile, pianoFocus, deleteBelongsToNotes } from '../src/renderer/src/components/timeline/studioOps'
 import { pickPythonAsset } from '../src/main/macPythonLogic'
 import { useMasteringStore } from '../src/renderer/src/stores/mastering.store'
-import { defaultChain } from '../src/renderer/src/audio/master/chain'
 import { DEFAULT_PARAMS, paramsFromSettings, settingsOf, toRequest } from '../src/renderer/src/components/create/params'
 import { settingLines } from '../src/renderer/src/lib/songSettings'
 import { autoStructure } from '../src/renderer/src/lib/lyrics'
@@ -53,6 +52,8 @@ import { dropFolders } from '../src/main/archive'
 import { glideSources } from '../src/renderer/src/audio/glide'
 import { isDrumSound, playMachineDrum, TIMBRES } from '../src/renderer/src/audio/synth'
 import { mmss, stopAction } from '../src/renderer/src/audio/transport'
+import { renderDirect, chainIsDirect, biquadCoef } from '../src/renderer/src/audio/master/direct'
+import { defaultChain } from '../src/renderer/src/audio/master/chain'
 import { projectFromArgv, pathWithToolDirs, execSuffix, isAiInstrumentsPython, pythonCandidates, pythonGuidance, pythonMinorFromVenv, pythonVersionFromOutput, sitePackagesPath, venvPythonPath } from '../src/main/platform'
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'fs'
 import { pluginFolders } from '../src/main/plugin-folders'
@@ -1078,6 +1079,20 @@ check('hardware display: brand colours, dull when idle, warning colour near the 
     const before = rms(x, 0.6, 0.9) / rms(x, 0.1, 0.4), after = rms(out[0], 0.6, 0.9) / rms(out[0], 0.1, 0.4)
     check('level out: a quiet half and a loud half come closer together', before > 7.9 && after < 3 && out[0].length === x.length)
     check('level out: silence stays silent', (await applyOp([new Float32Array(sr * 30)], sr, { type: 'level', start: 0, end: 30, amount: 1 }))[0].every((v) => v === 0))
+  }
+  {
+    // direct render of the chain: same length, the limiter holds the ceiling, nothing in = nothing out, VST chains are left to the audio graph
+    const sr = 48000, n = sr * 3
+    const x = new Float32Array(n); for (let i = 0; i < n; i++) x[i] = Math.sin(i * 0.03) * 0.9
+    const ch = defaultChain(); ch.louderDb = 8; ch.limiter = { on: true, ceilingDb: -1, releaseMs: 120 }
+    const out = renderDirect([x, x], sr, ch)!
+    let pk = 0; for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(out[0][i]))
+    check('direct render: same length and the limiter holds the ceiling', out[0].length === n && pk <= Math.pow(10, -1 / 20) + 1e-6 && pk > 0.5)
+    check('direct render: silence stays silent', renderDirect([new Float32Array(sr), new Float32Array(sr)], sr, defaultChain())![0].every((v) => v === 0))
+    const withVst = defaultChain(); withVst.slots.push({ id: 'v1', type: 'vst', on: true, p: { vst: { path: 'x', name: 'x' } as never } })
+    check('direct render: a chain with a VST plugin is not rendered here', renderDirect([x, x], sr, withVst) === null && !chainIsDirect(withVst))
+    const lowpass = biquadCoef('peaking', 1000, 1, 0, sr)
+    check('direct render: a peaking filter with 0 dB is the identity', Math.abs(lowpass[0] - 1) < 1e-12 && Math.abs(lowpass[1] - lowpass[3]) < 1e-12 && Math.abs(lowpass[2] - lowpass[4]) < 1e-12)
   }
 }
 console.log(`${passed} passed, ${failed} failed`)

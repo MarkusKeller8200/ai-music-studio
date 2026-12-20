@@ -5,7 +5,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { offloadAnalyze } from '../../audio/dsp/offload'
 import { api } from '../../lib/api'
-import { defaultChain, renderChain, TARGETS, type Chain } from '../../audio/master/chain'
+import { defaultChain, TARGETS, type Chain } from '../../audio/master/chain'
+import { renderChainFast } from '../../audio/master/fastRender'
 import { analyze } from '../../audio/master/dsp'
 import { applyEdits } from '../../audio/master/edit'
 import { adjustChain, albumFileName, albumFolderName, planLoudness, planTone, toneOf } from '../../audio/master/album'
@@ -160,7 +161,7 @@ export function AlbumView({ target, onTarget, onOpenSong }: { target: string; on
       setBusy(trf('Measuring {n} of {total}: {name}', { n: i + 1, total: songs.length, name: s.name })); await later()
       const buf = await songBuffer(s.path)
       const before = await offloadAnalyze(chansOf(buf), buf.sampleRate)
-      const out = await renderChain(buf, withChains?.[s.path] ?? chainOf(s.path))
+      const out = await renderChainFast(buf, withChains?.[s.path] ?? chainOf(s.path))
       const after = await offloadAnalyze(chansOf(out), out.sampleRate)
       tones.push(toneOf(chansOf(out), out.sampleRate))
       m[s.path] = { before: before.integrated, after: after.integrated, peak: after.truePeak, seconds: buf.duration }
@@ -173,7 +174,7 @@ export function AlbumView({ target, onTarget, onOpenSong }: { target: string; on
   const measureOne = async (path: string, chain: Chain): Promise<Measure> => {
     const buf = await songBuffer(path)
     const before = await offloadAnalyze(chansOf(buf), buf.sampleRate)
-    const out = await renderChain(buf, chain)
+    const out = await renderChainFast(buf, chain)
     const after = await offloadAnalyze(chansOf(out), out.sampleRate)
     const m: Measure = { before: before.integrated, after: after.integrated, peak: after.truePeak, seconds: buf.duration }
     setMeasures((x) => ({ ...x, [path]: m }))
@@ -236,7 +237,7 @@ export function AlbumView({ target, onTarget, onOpenSong }: { target: string; on
     const a = Math.max(0, Math.round(from * sr) - pre), b = Math.min(buf.length, Math.round((from + seconds) * sr))
     const part = new AudioBuffer({ numberOfChannels: 2, length: Math.max(1, b - a), sampleRate: sr })
     for (let c = 0; c < 2; c++) part.copyToChannel(buf.getChannelData(c).subarray(a, b), c)
-    const out = await renderChain(part, chainOf(path))
+    const out = await renderChainFast(part, chainOf(path))
     const keep = new AudioBuffer({ numberOfChannels: 2, length: Math.max(1, out.length - pre), sampleRate: sr })
     for (let c = 0; c < 2; c++) keep.copyToChannel(out.getChannelData(c).subarray(pre), c)
     return keep
@@ -359,7 +360,7 @@ export function AlbumView({ target, onTarget, onOpenSong }: { target: string; on
       if (stopRef.current) throw new Error(tr('Stopped.'))
       const s = songs[i]
       setBusy(trf('Rendering {n} of {total}: {name}', { n: i + 1, total: songs.length, name: s.name })); await later()
-      const rendered = await renderChain(await songBuffer(s.path), evened?.[s.path] ?? chainOf(s.path))
+      const rendered = await renderChainFast(await songBuffer(s.path), evened?.[s.path] ?? chainOf(s.path))
       const tmp = await window.api.files.saveTemp(encodeWavFloat(rendered), `album-${Date.now()}-${i}.wav`)
       temps.push(tmp)
       const meta = { ...out.meta, title: s.name, album: album.title || out.meta.album, artist: album.artist || out.meta.artist, track: String(i + 1) }

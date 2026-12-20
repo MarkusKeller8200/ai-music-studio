@@ -3,6 +3,10 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.148
+
+- **Mastering: the master is now rendered by a much faster engine.** Exporting, the *after* measurement and the album functions no longer go through the browser's audio graph (slow, one processor thread) but run the very same processing code (EQ, compressor, multiband, stereo, dynamic EQ, saturation, limiter) directly in worker threads, several pieces at once. In our tests the processing stages come out bit-identical to the live chain; only the always-on filters at 1 Hz and just below half the sample rate (which an unused EQ slot used to run) are left out. A 2 hour mix that took about 40 minutes should take a few minutes now. Chains that contain a VST plugin are still rendered the old way.
+
 ## 1.0.147
 
 - **Mastering: exporting a long mix is several times faster on computers with several cores.** The 5-minute pieces (1.0.146) are now rendered at the same time, up to 4 at once (each one runs on its own processor thread), and written in order. A 2 hour mix that needed about 40 minutes should now need roughly a third of it or less, depending on the processor; the progress bar shows the real time left. Writing MP3 and other compressed files afterwards still takes its time.
