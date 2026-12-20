@@ -3,6 +3,10 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.147
+
+- **Mastering: exporting a long mix is several times faster on computers with several cores.** The 5-minute pieces (1.0.146) are now rendered at the same time, up to 4 at once (each one runs on its own processor thread), and written in order. A 2 hour mix that needed about 40 minutes should now need roughly a third of it or less, depending on the processor; the progress bar shows the real time left. Writing MP3 and other compressed files afterwards still takes its time.
+
 ## 1.0.146
 
 - **Mastering: exporting a long mix shows progress and is much kinder to the computer.** Songs over 10 minutes (for example a 2 hour MP3) are now mastered 5 minutes at a time, with percent and time left, instead of one single step that could run for 20 minutes or more without any sign of life. The window stays usable while it renders. Writing the files (MP3 and other compressed formats) still takes its time for a long song; the message says so.
