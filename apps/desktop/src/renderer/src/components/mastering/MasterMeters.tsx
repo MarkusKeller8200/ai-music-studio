@@ -39,7 +39,20 @@ function Bar({ value, min, max, color, text }: { value: number; min: number; max
   )
 }
 
+/** seconds since `busy` turned on (0 when idle): the measurement of a long song takes a while and shows that it is working */
+function useBusySeconds(busy: boolean): number {
+  const [sec, setSec] = useState(0)
+  useEffect(() => {
+    if (!busy) { setSec(0); return }
+    const t0 = Date.now()
+    const id = setInterval(() => setSec(Math.floor((Date.now() - t0) / 1000)), 500)
+    return () => clearInterval(id)
+  }, [busy])
+  return sec
+}
+
 export function MasterMeters({ before, after, target, busy, active }: { before: Analysis | null; after: Analysis | null; target: number; busy: boolean; active: 'before' | 'after' }): React.ReactElement {
+  const busySec = useBusySeconds(busy)
   side = active
   const [, tick] = useState(0)
   useEffect(() => masterPlayer.on(() => tick((n) => n + 1)), [])
@@ -60,8 +73,13 @@ export function MasterMeters({ before, after, target, busy, active }: { before: 
       </div>
       <div style={box}>
         <div style={{ ...label, display: 'flex', justifyContent: 'space-between' }}>
-          <span>{tr('Whole song:')} <span style={{ color: active === 'before' ? 'var(--text-primary)' : undefined }}>{tr('before')}</span> → <span style={{ color: active === 'after' ? 'var(--accent-light)' : undefined }}>{tr('after')}</span> {tr('· now:')} <b style={{ color: 'var(--text-primary)' }}>{active === 'before' ? tr('Before (original)') : tr('After (master)')}</b></span>{busy && <span style={{ color: 'var(--accent-light)' }}>{tr('measuring…')}</span>}
+          <span>{tr('Whole song:')} <span style={{ color: active === 'before' ? 'var(--text-primary)' : undefined }}>{tr('before')}</span> → <span style={{ color: active === 'after' ? 'var(--accent-light)' : undefined }}>{tr('after')}</span> {tr('· now:')} <b style={{ color: 'var(--text-primary)' }}>{active === 'before' ? tr('Before (original)') : tr('After (master)')}</b></span>{busy && <span style={{ color: 'var(--accent-light)' }}>{tr('measuring…')}{busySec >= 2 ? ` ${busySec} s` : ''}</span>}
         </div>
+        {busy && (
+          <div style={{ height: 3, borderRadius: 2, background: 'var(--bg-elevated)', overflow: 'hidden', position: 'relative', margin: '2px 0 4px' }}>
+            <div style={{ animation: 'ams-indeterminate 1.2s linear infinite', position: 'absolute', width: '35%', height: '100%', background: 'var(--accent)' }} />
+          </div>
+        )}
         <Row name={tr('Loudness (integrated)')} before={before?.integrated} after={after?.integrated} unit="LUFS"
           title={tr('Integrated loudness after ITU-R BS.1770 / EBU R128: what streaming services measure')} />
         <Row name={tr('True peak')} before={before?.truePeak} after={after?.truePeak} unit="dBTP" warn={(after?.truePeak ?? -99) > -0.95} warnBefore={(before?.truePeak ?? -99) > -0.95}

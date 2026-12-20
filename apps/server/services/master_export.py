@@ -288,3 +288,85 @@ def join_album(sources: list[str], gap_s: float, dest: str) -> str:
             if i < len(sources) - 1 and gap_s > 0:
                 out.write(np.zeros((int(round(gap_s * sr)), 2), np.float32))
     return dest
+
+
+# ── opening a compressed file for Mastering: ffmpeg writes a temporary WAV, with real progress ─────────────────────────
+
+_open_jobs: dict[str, dict] = {}
+
+
+def start_open_job(source: str) -> str:
+    """Converts any audio file ffmpeg reads (MP3, FLAC, M4A, ...) to a 48 kHz stereo 24-bit WAV in the background.
+    The page polls open_job_state(); the temporary file is deleted by the page after it has read it."""
+    import threading
+    import time
+    import uuid
+    jid = uuid.uuid4().hex[:10]
+    out = os.path.join(tempfile.gettempdir(), f"ams-open-{jid}.wav")
+    job = {"state": "starting", "fraction": 0.0, "path": out, "error": None, "started": time.time(), "duration": 0.0}
+    _open_jobs[jid] = job
+
+    def run() -> None:
+        try:
+            exe = ffmpeg_exe()
+            if not exe:
+                raise RuntimeError("ffmpeg is not available and could not be installed")
+            job["state"] = "converting"
+            cmd = [exe, "-hide_banner", "-nostdin", "-y", "-i", source, "-vn", "-ac", "2", "-ar", "48000",
+                   "-c:a", "pcm_s24le", "-progress", "pipe:1", "-nostats", out]
+            p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace",
+                                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            err_lines: list[str] = []
+
+            def read_err() -> None:
+                for line in p.stderr:                       # type: ignore[union-attr]
+                    err_lines.append(line)
+                    m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", line)
+                    if m and not job["duration"]:
+                        job["duration"] = int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3])
+                    del err_lines[:-30]
+
+            t = threading.Thread(target=read_err, daemon=True)
+            t.start()
+            for line in p.stdout:                           # type: ignore[union-attr]
+                if line.startswith("out_time_us=") or line.startswith("out_time_ms="):
+                    try:
+                        sec = int(line.split("=")[1]) / 1e6
+                    except ValueError:
+                        continue
+                    if job["duration"] > 0:
+                        job["fraction"] = max(0.0, min(0.999, sec / job["duration"]))
+            p.wait()
+            t.join(timeout=2)
+            if p.returncode != 0:
+                raise RuntimeError("ffmpeg could not read this file: " + " ".join(err_lines[-3:]).strip()[:300])
+            job["fraction"], job["state"] = 1.0, "done"
+        except Exception as e:  # noqa: BLE001
+            job["state"], job["error"] = "error", str(e)
+            try:
+                os.unlink(out)
+            except OSError:
+                pass
+
+    threading.Thread(target=run, daemon=True).start()
+    return jid
+
+
+def open_job_state(jid: str) -> dict | None:
+    import time
+    job = _open_jobs.get(jid)
+    if not job:
+        return None
+    el = time.time() - job["started"]
+    f = job["fraction"]
+    return {"state": job["state"], "fraction": f, "path": job["path"] if job["state"] == "done" else None,
+            "error": job["error"], "elapsed": el, "eta": (el * (1 - f) / f) if 0.02 < f < 1 else None}
+
+
+def close_open_job(jid: str) -> None:
+    job = _open_jobs.pop(jid, None)
+    if job:
+        try:
+            os.unlink(job["path"])
+        except OSError:
+            pass

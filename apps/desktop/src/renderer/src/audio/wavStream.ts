@@ -72,3 +72,11 @@ export function wavFloatHeader(frames: number, rate: number): Uint8Array {
   str(o + 24, 'data'); v.setUint32(o + 28, rf64 ? 0xffffffff : dataBytes, true)
   return b
 }
+
+/** "about 3 min left" for the opening bar */
+export function etaText(sec: number | null): string {
+  if (sec == null || !isFinite(sec)) return ''
+  if (sec < 10) return 'a few seconds left'
+  if (sec < 90) return `about ${Math.round(sec / 10) * 10} s left`
+  return `about ${Math.round(sec / 60)} min left`
+}

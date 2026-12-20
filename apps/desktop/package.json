@@ -1,6 +1,6 @@
 {
   "name": "desktop",
-  "version": "1.0.142",
+  "version": "1.0.143",
   "description": "AI Music Studio - free, open-source music studio with local AI song and loop generation",
   "homepage": "https://github.com/pierrecinema/ai-music-studio",
   "author": "pierrecinema",
@@ -75,6 +75,15 @@
           "!**/.venv/**",
           "!**/tests/**"
         ]
+      }
+    ],
+    "fileAssociations": [
+      {
+        "ext": "ams",
+        "name": "AI Music Studio project",
+        "description": "AI Music Studio project",
+        "icon": "resources/icon.ico",
+        "role": "Editor"
       }
     ],
     "win": {

@@ -52,6 +52,7 @@ export function Mastering(): React.ReactElement {
   const [aBefore, setABefore] = useState<Analysis | null>(null)
   const [aAfter, setAAfter] = useState<Analysis | null>(null)
   const [loading, setLoading] = useState(false)
+  const [loadNote, setLoadNote] = useState('')
   const [loadFrac, setLoadFrac] = useState(-1)       // 0..1 while a big WAV is read, -1 when unknown
   const [measuring, setMeasuring] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -80,7 +81,7 @@ export function Mastering(): React.ReactElement {
     // in the album view the single song is not opened (that cost time and memory); it opens when you switch back
     if (!current || mode === 'album') return
     setEdits(editsByPath.get(current) ?? { ops: [], redo: [] })
-    setLoading(true); setLoadFrac(-1)
+    setLoading(true); setLoadFrac(-1); setLoadNote('')
     ;(async () => {
       try {
         const bigSong = await openBigSong(current)
@@ -95,7 +96,7 @@ export function Mastering(): React.ReactElement {
           setLoading(false)
           return
         }
-        const buf = await decodeFile(current, (f) => { if (!gone) setLoadFrac(f) })
+        const buf = await decodeFile(current, (f, note) => { if (!gone) { setLoadFrac(f); setLoadNote(note ?? '') } }, () => gone)
         if (gone) return
         await masterPlayer.setChain(useMasteringStore.getState().chain)
         setOriginal(buf)
@@ -328,7 +329,7 @@ export function Mastering(): React.ReactElement {
       {mode === 'song' && error && <div style={{ color: 'var(--red)', fontSize: 12 }}>{error}</div>}
       {loading && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxWidth: 420 }}>
-          <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{tr('Opening')} {name}…{loadFrac >= 0 ? ` ${Math.round(loadFrac * 100)}%` : ''}</div>
+          <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{tr('Opening')} {name}…{loadFrac >= 0 ? ` ${Math.round(loadFrac * 100)}%` : ''}{loadNote ? ` · ${tr(loadNote)}` : ''}</div>
           <div style={{ height: 6, borderRadius: 3, background: 'var(--bg-elevated)', overflow: 'hidden', position: 'relative' }}>
             <div style={{ animation: loadFrac < 0 ? 'ams-indeterminate 1.2s linear infinite' : undefined, position: loadFrac < 0 ? 'absolute' : 'static', width: loadFrac < 0 ? '35%' : `${loadFrac * 100}%`, height: '100%', background: 'var(--accent)', transition: 'width 0.2s' }} />
           </div>

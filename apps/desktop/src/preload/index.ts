@@ -126,6 +126,13 @@ const api = {
       return () => ipcRenderer.removeListener('app:close-request', h)
     },
     closeConfirmed: () => ipcRenderer.invoke('app:close-confirmed'),
+    // a project file was double-clicked: the one waiting at start, and the ones that come while the app runs
+    pendingProject: (): Promise<string | null> => ipcRenderer.invoke('app:pending-project'),
+    onOpenProject: (cb: (path: string) => void): (() => void) => {
+      const h = (_: unknown, p: string): void => cb(p)
+      ipcRenderer.on('app:open-project', h)
+      return () => ipcRenderer.removeListener('app:open-project', h)
+    },
     refocus: () => ipcRenderer.invoke('app:refocus')
   },
   files: {

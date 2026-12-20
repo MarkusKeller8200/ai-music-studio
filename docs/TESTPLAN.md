@@ -1965,3 +1965,12 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 1. Settings → General → „Interface size“: auf 150 % stellen: die ganze App wird sofort größer (Menüs, Studio, Create). Auf 80 %: kleiner.
 2. Strg + Plus / Strg + Minus (Mac: Cmd) ändern die Größe schrittweise, Strg + 0 setzt auf 100 % zurück. Die Auswahl in Settings folgt.
 3. App schließen und neu öffnen: die Größe ist noch dieselbe. Piano Roll / Studio mit der Maus bedienen: Klicks treffen die richtigen Stellen.
+
+## 207. Version 1.0.143: Angleichen, Fortschritt beim MP3-Öffnen, Doppelklick auf Projekte
+
+1. Mastering: eine lange MP3 (über 8 MB, z. B. 2 Stunden) hineinziehen: oben steht „Opening … 37 % · about 3 min left“, die Leiste füllt sich. Danach öffnet der Song normal; im Ordner `%TEMP%` bleibt keine `ams-open-*.wav` zurück.
+2. Eine kleine MP3 (unter 8 MB) öffnen: geht wie bisher.
+3. Nach dem Öffnen steht bei der Messung „measuring… 12 s“ mit laufender Leiste.
+4. Einen Song mit leisem Anfang und lauterem Ende laden, in der Bearbeiten-Leiste „Level out“ (Angleichen) drücken: die Wellenform ist gleichmäßiger, Schritt erscheint in der Liste, Rückgängig stellt es wieder her. Mit markiertem Bereich wirkt es nur dort.
+5. Windows: Projekt speichern (.ams), App schließen, im Explorer doppelklicken: die App startet und das Projekt ist offen. Bei laufender App noch ein Projekt doppelklicken: es öffnet sich in der laufenden App (bei ungespeicherten Änderungen kommt die übliche Frage).
+6. Die Dateiendung .ams zeigt das App-Symbol und „AI Music Studio project“.

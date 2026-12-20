@@ -118,3 +118,33 @@ async def album_join(req: AlbumJoinRequest):
 async def formats():
     from services.master_export import FORMATS, ffmpeg_exe
     return {"formats": {k: v[1] for k, v in FORMATS.items()}, "ffmpeg": ffmpeg_exe(install=False) is not None}
+
+
+class OpenRequest(BaseModel):
+    source: str
+
+
+@router.post("/open")
+async def open_file(req: OpenRequest):
+    """start converting a compressed file (MP3, FLAC, M4A, ...) to a temporary WAV; poll GET /mastering/open/{id}"""
+    if not os.path.exists(req.source):
+        raise HTTPException(400, f"File not found: {req.source}")
+    from services.master_export import start_open_job
+    return {"id": start_open_job(req.source)}
+
+
+@router.get("/open/{jid}")
+async def open_state(jid: str):
+    from services.master_export import open_job_state
+    st = open_job_state(jid)
+    if st is None:
+        raise HTTPException(404, "Unknown job")
+    return st
+
+
+@router.delete("/open/{jid}")
+async def open_close(jid: str):
+    """the page has read the temporary WAV: delete it"""
+    from services.master_export import close_open_job
+    close_open_job(jid)
+    return {"ok": True}

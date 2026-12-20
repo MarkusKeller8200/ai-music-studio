@@ -24,6 +24,7 @@ function opLabel(op: EditOp): string {
     case 'fade': return trf(op.dir === 'in' ? 'Fade in {a}–{b}' : 'Fade out {a}–{b}', { a: t(op.start), b: t(op.end) })
     case 'gain': return trf('Gain {db} dB {a}–{b}', { db: `${op.db > 0 ? '+' : ''}${op.db}`, a: t(op.start), b: t(op.end) })
     case 'normalize': return trf('Normalise to {n}', { n: `${op.target} ${op.mode === 'peak' ? 'dBFS' : 'LUFS'}` })
+    case 'level': return trf('Level out {p} % {a}–{b}', { p: Math.round(op.amount * 100), a: t(op.start), b: t(op.end) })
     case 'dc': return tr('Remove DC offset')
     case 'trim': return tr('Trim silence at start and end')
   }
@@ -116,6 +117,8 @@ export function MasterEdit({ buffer, stats, ops, canRedo, onEdit, onUndo, onRedo
         </select>
         <button className="btn btn-ghost" style={btn} title={sel ? tr('Normalise the region') : tr('Normalise the whole song')}
           onClick={() => onEdit({ type: 'normalize', start: whole.start, end: whole.end, mode: norm, target: norm === 'peak' ? -1 : -14 })}>{tr('Normalise')}</button>
+        <button className="btn btn-ghost" style={btn} title={tr('Evens out slow loudness differences (a quiet start that gets louder, a loud and a quiet half): the song is pulled toward its typical loudness, slowly, so the dynamics inside a section stay. Works on the marked region or the whole song.')}
+          onClick={() => onEdit({ type: 'level', start: whole.start, end: whole.end, amount: 0.85 })}>{tr('Level out')}</button>
         <button className="btn btn-ghost" style={btn} title={tr('Remove silence at the start and the end')} onClick={() => { onEdit({ type: 'trim', thresholdDb: -60 }); masterPlayer.seek(0) }}>{tr('Trim silence')}</button>
         <button className="btn btn-ghost" style={btn} title={tr('Remove a DC offset (the waveform shifted up or down)')} onClick={() => onEdit({ type: 'dc' })}>{tr('DC')}</button>
         <span style={{ flex: 1 }} />

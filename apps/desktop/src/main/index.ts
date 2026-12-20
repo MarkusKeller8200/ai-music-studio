@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'fs'
 import { parseWindowState, pickWindowState } from './window-state'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import { ServerManager } from './server-manager'
-import { pathWithToolDirs } from './platform'
+import { pathWithToolDirs, projectFromArgv } from './platform'
 import { registerIpcHandlers } from './ipc-handlers'
 import { setupUpdater } from './updater'
 import { endSession, noteRendererGone, registerFileHandlers, setupCrashLog, startSessionWatch } from './files-ipc'
@@ -125,13 +125,25 @@ function createWindow(): void {
 
 setupCrashLog()
 
+// A double-click on a project file (.ams): Windows/Linux pass its path on the command line (to the second start, too),
+// macOS sends 'open-file'. The path waits here until the page is ready to take it.
+let pendingProject: string | null = projectFromArgv(process.argv)
+function openProjectInWindow(path: string): void {
+  pendingProject = path
+  if (mainWindow && !mainWindow.isDestroyed() && !mainWindow.webContents.isLoading()) mainWindow.webContents.send('app:open-project', path)
+}
+app.on('open-file', (e, path) => { e.preventDefault(); openProjectInWindow(path) })
+ipcMain.handle('app:pending-project', () => { const p = pendingProject; pendingProject = null; return p })
+
 // One app at a time: a second start (double-click again, start menu) only brings the open window to the front.
 // Before, every start ran its own AI backend on the next port, so splits and songs waited on each other.
 if (!app.requestSingleInstanceLock()) {
   app.quit()
 } else {
   startSessionWatch()
-  app.on('second-instance', () => {
+  app.on('second-instance', (_e, argv) => {
+    const proj = projectFromArgv(argv)
+    if (proj) openProjectInWindow(proj)
     // the app was still running without a window (it had not quit completely): open the window again
     if (!mainWindow || mainWindow.isDestroyed()) {
       // also while it is closing: stop the planned exit and open the window again

@@ -304,6 +304,9 @@ export const api = {
     albumJoin: (body: { sources: string[]; gapSec: number; folder: string; name: string; dither: boolean; meta: Record<string, string>
       outputs: Array<{ format: string; bits?: number; sampleRate?: number | null; kbps?: number; vbr?: boolean }> }) =>
       post<{ results: Array<{ format: string; path?: string; error?: string; warning?: string }> }>('/mastering/album-join', body),
+    openStart: (source: string) => post<{ id: string }>('/mastering/open', { source }),
+    openState: (id: string) => get<{ state: string; fraction: number; path: string | null; error: string | null; elapsed: number; eta: number | null }>(`/mastering/open/${id}`),
+    openClose: async (id: string) => { await fetch(`${await baseUrl()}/mastering/open/${id}`, { method: 'DELETE' }).catch(() => undefined) },
     master: (body: { targetPath: string; referencePath: string; bitDepth: 16 | 24 }) =>
       post<{ audioFile: string }>('/mastering/master', body),
     export: (body: {

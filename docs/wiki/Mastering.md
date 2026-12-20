@@ -20,7 +20,7 @@ plugin needed); what you hear while playing is exactly what is written to the fi
   **Studio:** **File → Send song to Mastering** (renders the mix and opens it here).
 - Open songs are tabs at the top (× closes one, **Close all** closes all of them at once); **Recent…** lists the last 12.
 
-**Big files:** a WAV from 64 MB up is read in pieces with a progress bar. A WAV that is too big for the memory (from about 2 hours 10 minutes at 48 kHz, for example a 3 hour DJ set) stays on the disk, like in Audacity or WaveLab: opening reads it once (waveform and loudness of the whole song), playing streams it through the chain, zooming in loads a finer waveform, and **Export…** masters it 5 minutes at a time and writes the formats from the file (files above 4 GB too; the formats are written by ffmpeg, so a very long song needs it, it is installed on first use). For such a song the *after* values and the assistant look at 8 pieces of one minute spread over the song, and cutting / editing is not available. Other formats (MP3, FLAC…) are decoded in one step and show a moving bar; they must fit into the memory.
+**Big files:** a WAV from 64 MB up is read in pieces with a progress bar. A WAV that is too big for the memory (from about 2 hours 10 minutes at 48 kHz, for example a 3 hour DJ set) stays on the disk, like in Audacity or WaveLab: opening reads it once (waveform and loudness of the whole song), playing streams it through the chain, zooming in loads a finer waveform, and **Export…** masters it 5 minutes at a time and writes the formats from the file (files above 4 GB too; the formats are written by ffmpeg, so a very long song needs it, it is installed on first use). For such a song the *after* values and the assistant look at 8 pieces of one minute spread over the song, and cutting / editing is not available. Other formats (MP3, FLAC…) from 8 MB up are converted by ffmpeg to a temporary WAV first, with percent and time left (the temporary file needs about 1.4 GB per hour and is deleted afterwards), then opened like a WAV; they must fit into the memory.
 
 </details>
 
@@ -45,7 +45,7 @@ plugin needed); what you hear while playing is exactly what is written to the fi
 Drag in the waveform to mark a region, then in the **Edit** bar:
 - **✂ Cut** (Ctrl+X), **Copy** (Ctrl+C), **Paste** at the play position (Ctrl+V), **Delete** (Del), **Crop** (keep only the region), **Silence**.
 - **Fade in / Fade out** over the region with an **S-curve**, **linear** or **logarithmic** shape.
-- **Gain dB** and **Normalise** (peak −1 dBFS or −14 LUFS) for the region, or the whole song when nothing is marked; **Trim silence** at start and end; **DC** removes a DC offset.
+- **Gain dB** and **Normalise** (peak −1 dBFS or −14 LUFS) for the region, or the whole song when nothing is marked; **Level out** evens out slow loudness differences (a DJ set that starts quiet and gets louder, a loud and a quiet half): every second is measured and the song is slowly pulled toward its typical loudness (up to +12 / −9 dB), the dynamics inside a section stay; **Trim silence** at start and end; **DC** removes a DC offset.
 - **↶ / ↷** (Ctrl+Z / Ctrl+Y) undo and redo; **n steps ▸** lists them. **+ Marker** at the play position (names can be edited, click the time to jump there).
 - The original file is never changed: the steps are applied when you export. They are kept while the app runs.
 
