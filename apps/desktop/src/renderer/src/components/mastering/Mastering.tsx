@@ -17,7 +17,8 @@ import { MasterEdit } from './MasterEdit'
 import { MasterFader } from './MasterFader'
 import { applyEdits, type EditOp } from '../../audio/master/edit'
 import { tr } from '../../i18n/tr'
-import { chansOf, decodeFile, editsByPath, measureSample, openBigSong, renderBigSong } from './masterFiles'
+import { etaText } from '../../audio/wavStream'
+import { chansOf, decodeFile, editsByPath, measureSample, LONG_EXPORT, memorySource, openBigSong, renderBigSong } from './masterFiles'
 import type { BigSong } from '../../audio/bigSong'
 import { AlbumView } from './AlbumView'
 
@@ -247,6 +248,25 @@ export function Mastering(): React.ReactElement {
         return
       }
       if (!buffer) return
+      if (buffer.duration > LONG_EXPORT) {
+        // a long mix: rendered 5 minutes at a time (the window stays alive, with percent and time left), then the files are written
+        const t0 = Date.now()
+        const show = (f: number): void => {
+          const el = (Date.now() - t0) / 1000
+          setExporting(`Rendering the master… ${Math.round(f * 100)}%${f > 0.03 ? ` · ${etaText(el * (1 - f) / f)}` : ''}`)
+        }
+        show(0)
+        tmp = await renderBigSong(memorySource(buffer), chain, show)
+        setExporting('Writing the files… (MP3 and other compressed formats take a while for a long song)')
+        try {
+          const r = await api.mastering.export({
+            source: tmp, folder: s.folder, name: s.name.trim(), dither: s.dither, cover: s.cover, meta: s.meta,
+            outputs: s.formats.map((f) => ({ ...f, sampleRate: s.sampleRate })),
+          })
+          setResults(r.results)
+        } finally { await window.api.files.removeTemp(tmp) }
+        return
+      }
       setExporting('Rendering the master…')
       const out = afterFor.current && afterFor.current.chain === chain ? afterFor.current.buf : await renderChain(buffer, chain)
       setExporting('Writing the files…')

@@ -1979,3 +1979,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 1. Einen Mix über 10 Minuten (z. B. 1 Stunde) laden, „Master analysieren“ und „Alle übernehmen“: „measuring…“ läuft mit Sekundenanzeige, die After-Werte und Kurven erscheinen deutlich früher als in 1.0.144.
 2. Das Abspielen (After) klingt über den ganzen Song nach der Kette; nur die Messwerte kommen aus 8 Stücken à 1 Minute.
+
+## 209. Version 1.0.146: Export langer Mixe mit Fortschritt
+
+1. Eine lange MP3 (über 10 Minuten, z. B. 2 Stunden) laden, mastern, „Exportieren…“ → MP3 wählen: es steht „Rendering the master… 12 % · about 20 min left“ und zählt hoch; das Fenster bleibt bedienbar.
+2. Danach „Writing the files…“ (die MP3-Kodierung braucht bei 2 Stunden eine Weile), am Ende die Ergebnisliste; die Datei klingt wie vorher, ohne Knackser an den 5-Minuten-Nähten.
+3. Ein kurzer Song (unter 10 Minuten) exportiert wie bisher.
