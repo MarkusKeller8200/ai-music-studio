@@ -3,6 +3,10 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.150
+
+- **Faster export and Mastering with VST plugins.** When a project or a mastering chain with a VST plugin is rendered (export), the plugin now gets big blocks (4096 samples instead of 512), because every block costs a round trip through the plugin host. That is 8 times fewer round trips: a render with plugins should be several times faster. Live playback is unchanged (it keeps the small blocks for low delay). If a plugin misbehaves in an export, please tell us its name.
+
 ## 1.0.149
 
 - **Mastering: long mixes with a VST plugin in the chain.** Since 1.0.147 the 5-minute pieces of a long mix were rendered several at a time, which the plugin host cannot do (the pieces disturbed each other). A chain with a VST plugin now renders one piece at a time again, as before. Chains without a VST plugin keep the fast parallel engine.

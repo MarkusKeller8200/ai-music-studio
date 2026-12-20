@@ -9,6 +9,9 @@ import { AUDIO_MAGIC } from './link'
 export const VST_BLOCK = 512           // samples per block sent to the host
 export const VST_BLOCKS_AHEAD = 3      // blocks of headroom for the round trip (about 32 ms at 48 kHz)
 export const VST_DELAY = VST_BLOCK * VST_BLOCKS_AHEAD
+// Offline rendering (export, Mastering) has no time limit, so it uses big blocks: every block costs a round trip through the
+// audio worker and the host, and with 512 samples that is 94 round trips per second of audio.
+export const VST_OFFLINE_BLOCK = 4096
 
 export interface PluginInfo {
   id: string; name: string; vendor: string; format: string; category: string; isInstrument: boolean
@@ -278,15 +281,15 @@ export function vstLoaded(fxId: string): boolean { return live.has(fxId) }
 /** a plugin of the project is loaded (or loading): the host must keep running */
 export function vstInUse(client?: HostClient): boolean { return [...live.values()].some((l) => !client || l.client === client) || loading.size > 0 }
 
-async function loadInstance(ref: VstRef, sampleRate: number): Promise<{ instance: number; latency: number; client: HostClient }> {
+async function loadInstance(ref: VstRef, sampleRate: number, block = VST_BLOCK): Promise<{ instance: number; latency: number; client: HostClient; block?: number }> {
   const c = clientFor(ref)
   await c.ensure()
-  const r = await c.call<{ instance: number; latency: number }>('load', { xml: ref.xml, sampleRate, blockSize: VST_BLOCK }, 120000)
+  const r = await c.call<{ instance: number; latency: number }>('load', { xml: ref.xml, sampleRate, blockSize: block }, 120000)
   if (ref.state) {
     try { const s = await c.call<{ latency: number }>('setState', { instance: r.instance, state: ref.state }); r.latency = s.latency ?? r.latency }
     catch { /* the plugin keeps its defaults */ }
   }
-  return { ...r, client: c }
+  return { ...r, client: c, block }
 }
 
 /** the 64-bit host also plays the sound (Settings → Audio → ASIO): it must keep running without plugins */
@@ -507,7 +510,7 @@ export async function vstApplyState(fx: InsertFx, sampleRate: number, state: str
 }
 
 // ── offline rendering (export): separate instances with the saved settings ──────
-const offline = new WeakMap<BaseAudioContext, Map<string, { instance: number; latency: number; client: HostClient }>>()
+const offline = new WeakMap<BaseAudioContext, Map<string, { instance: number; latency: number; client: HostClient; block?: number }>>()
 const offlineClients = new Set<HostClient>()
 
 export async function prepareVstOffline(ctx: BaseAudioContext, project: Project): Promise<boolean> {
@@ -520,11 +523,11 @@ export async function prepareVstOffline(ctx: BaseAudioContext, project: Project)
 /** separate instances for offline rendering, with the settings the plugins have right now (also unsaved ones) */
 export async function prepareVstOfflineList(ctx: BaseAudioContext, list: Array<{ id: string; vst: VstRef }>): Promise<boolean> {
   if (!list.length) return false
-  const m = new Map<string, { instance: number; latency: number; client: HostClient }>()
+  const m = new Map<string, { instance: number; latency: number; client: HostClient; block?: number }>()
   for (const fx of list) {
     try {
       const state = (await vstStateOf(fx.id)) ?? fx.vst.state
-      const r = await loadInstance({ ...fx.vst, state }, ctx.sampleRate); m.set(fx.id, r); offlineClients.add(r.client)
+      const r = await loadInstance({ ...fx.vst, state }, ctx.sampleRate, VST_OFFLINE_BLOCK); m.set(fx.id, r); offlineClients.add(r.client)
     }
     catch (e) { failures.set(fx.id, (e as Error).message) }
   }
@@ -543,7 +546,7 @@ export async function releaseVstOffline(ctx: BaseAudioContext): Promise<void> {
 
 /** for an OfflineAudioContext with plugins: pauses every block until the host has answered */
 export function pumpOffline(ctx: OfflineAudioContext, seconds: number): void {
-  const step = VST_BLOCK / ctx.sampleRate
+  const step = VST_OFFLINE_BLOCK / ctx.sampleRate
   for (let t = step; t < seconds; t += step) {
     ctx.suspend(t).then(async () => { await Promise.all([...offlineClients].map((c) => c.flush())); await ctx.resume() }).catch(() => {})
   }
@@ -555,10 +558,10 @@ let nodeCount = 0
 /** the delay (seconds) a plugin insert adds; the track is fed this much earlier so it stays in time */
 export function vstDelaySeconds(ctx: BaseAudioContext, fx: InsertFx): number {
   const inst = instanceFor(ctx, fx)
-  return (VST_DELAY + (inst?.latency ?? 0)) / ctx.sampleRate
+  return ((inst?.block ?? VST_BLOCK) * VST_BLOCKS_AHEAD + (inst?.latency ?? 0)) / ctx.sampleRate
 }
 
-function instanceFor(ctx: BaseAudioContext, fx: InsertFx): { instance: number; latency: number; client: HostClient } | undefined {
+function instanceFor(ctx: BaseAudioContext, fx: InsertFx): { instance: number; latency: number; client: HostClient; block?: number } | undefined {
   const off = offline.get(ctx)
   if (off) return off.get(fx.id)
   return live.get(fx.id)
@@ -569,7 +572,7 @@ export function makeVstInsert(ctx: BaseAudioContext, fx: InsertFx): { input: Aud
   const node = new AudioWorkletNode(ctx, 'ams-vst', {
     numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit',
     // a plugin that could not be loaded plays the sound unchanged (with the same delay)
-    processorOptions: { block: VST_BLOCK, delay: VST_DELAY + (inst?.latency ?? 0), on: fx.on && !!inst },
+    processorOptions: { block: inst?.block ?? VST_BLOCK, delay: (inst?.block ?? VST_BLOCK) * VST_BLOCKS_AHEAD + (inst?.latency ?? 0), on: fx.on && !!inst },
   })
   const key = `${offline.has(ctx) ? 'off:' : 'live:'}${fx.id}#${nodeCount++}`
   if (inst) inst.client.attach(node, key, inst.instance)
@@ -594,7 +597,7 @@ export function makeVstInstrument(ctx: BaseAudioContext, fx: InsertFx): { output
   if (!inst || !fx.on) return null
   const node = new AudioWorkletNode(ctx, 'ams-vst', {
     numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit',
-    processorOptions: { block: VST_BLOCK, delay: VST_DELAY + inst.latency, on: true },
+    processorOptions: { block: inst.block ?? VST_BLOCK, delay: (inst.block ?? VST_BLOCK) * VST_BLOCKS_AHEAD + inst.latency, on: true },
   })
   const key = `${offline.has(ctx) ? 'off:' : 'live:'}${fx.id}#${nodeCount++}`
   inst.client.attach(node, key, inst.instance)

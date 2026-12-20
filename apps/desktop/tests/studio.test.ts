@@ -1094,6 +1094,18 @@ check('hardware display: brand colours, dull when idle, warning colour near the 
     const lowpass = biquadCoef('peaking', 1000, 1, 0, sr)
     check('direct render: a peaking filter with 0 dB is the identity', Math.abs(lowpass[0] - 1) < 1e-12 && Math.abs(lowpass[1] - lowpass[3]) < 1e-12 && Math.abs(lowpass[2] - lowpass[4]) < 1e-12)
   }
+  {
+    // offline rendering uses big blocks (4096): the link still hands the sound back delayed by exactly `delay` samples
+    const B = 4096, D = B * 3 + 100, N = B * 6
+    const inl = new VstLink({ block: B, delay: D, send: (seq, b) => { link2.receive(seq, b) } })
+    const link2 = inl
+    const input = new Float32Array(N); for (let i = 0; i < N; i++) input[i] = Math.sin(i * 0.01)
+    const outp = new Float32Array(N)
+    for (let p = 0; p < N; p += 128) inl.process([input.subarray(p, p + 128), input.subarray(p, p + 128)], [outp.subarray(p, p + 128), new Float32Array(128)], 128)
+    let ok = inl.underruns === 0
+    for (let i = D; i < N; i++) if (outp[i] !== input[i - D]) { ok = false; break }
+    check('vst offline: 4096-sample blocks come back delayed by exactly the link delay', ok, String(inl.underruns))
+  }
 }
 console.log(`${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)

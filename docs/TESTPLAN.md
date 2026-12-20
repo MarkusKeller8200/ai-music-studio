@@ -2003,3 +2003,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 1. Den langen Mix laden, in die Mastering-Kette ein VST-Plugin (z. B. ZL Equalizer) einfügen und exportieren: der Export läuft ohne Fehler durch (langsamer als ohne Plugin), Klang wie die Wiedergabe.
 2. Dieselbe Kette ohne Plugin: schnell wie in 1.0.148.
+
+## 213. Version 1.0.150: schnellerer Export mit VST-Plugins
+
+1. Ein Projekt mit einem VST-Plugin (Effekt) auf einer Spur exportieren: der Export ist deutlich schneller als in 1.0.149 und klingt wie die Wiedergabe (Plugin hörbar, nichts verschoben).
+2. Ein VST-Instrument (Noten aus dem Piano Roll) exportieren: Töne an der richtigen Stelle, nichts fehlt.
+3. Mastering: ZL Equalizer (oder ein anderes Plugin) in die Kette, exportieren: läuft ohne Fehler, Klang wie die Wiedergabe. Wenn es einen Fehler gibt: Plugin-Name und Fehlertext aufschreiben.
