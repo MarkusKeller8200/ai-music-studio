@@ -1974,3 +1974,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 4. Einen Song mit leisem Anfang und lauterem Ende laden, in der Bearbeiten-Leiste „Level out“ (Angleichen) drücken: die Wellenform ist gleichmäßiger, Schritt erscheint in der Liste, Rückgängig stellt es wieder her. Mit markiertem Bereich wirkt es nur dort.
 5. Windows: Projekt speichern (.ams), App schließen, im Explorer doppelklicken: die App startet und das Projekt ist offen. Bei laufender App noch ein Projekt doppelklicken: es öffnet sich in der laufenden App (bei ungespeicherten Änderungen kommt die übliche Frage).
 6. Die Dateiendung .ams zeigt das App-Symbol und „AI Music Studio project“.
+
+## 208. Version 1.0.145: schnelleres „After“ bei langen Mixen
+
+1. Einen Mix über 10 Minuten (z. B. 1 Stunde) laden, „Master analysieren“ und „Alle übernehmen“: „measuring…“ läuft mit Sekundenanzeige, die After-Werte und Kurven erscheinen deutlich früher als in 1.0.144.
+2. Das Abspielen (After) klingt über den ganzen Song nach der Kette; nur die Messwerte kommen aus 8 Stücken à 1 Minute.

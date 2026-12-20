@@ -3,6 +3,10 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.145
+
+- **Mastering: long mixes show the result of a change much sooner.** After "Apply" (or any change of the chain) the *after* values and curves of a long mix took very long to appear, because up to 20 minutes of audio were processed for the measurement. Songs over 10 minutes are now measured on 8 pieces of 1 minute spread over the song (8 minutes in all), about 2.5 times faster for a 1 hour mix, and the playback itself always uses the whole song.
+
 ## 1.0.144
 
 - Fixed: the Mac installer of 1.0.143 could not be built (the project file type had a Windows-only icon), so 1.0.143 has no Mac download. 1.0.144 has everything of 1.0.143 and the Mac installer again.

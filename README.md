@@ -47,11 +47,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.144: level out, progress when opening MP3, double-click on projects
+### New in 1.0.145: faster result for long mixes
 
-- **Mastering → Level out** evens out slow loudness differences (a DJ set that starts quiet and gets louder) over the whole song or the marked region.
-- **Mastering: opening MP3 / FLAC / M4A** shows percent and time left; "measuring…" shows a moving bar and the seconds.
-- **Double-click on a project (.ams)** opens it in AI Music Studio.
+- **Mastering:** after a change, the *after* values of a long mix (over 10 minutes) appear about 2.5 times sooner.
+- Since 1.0.144: **Mastering → Level out** evens out slow loudness differences (a DJ set that starts quiet and gets louder) over the whole song or the marked region. Also: opening MP3 / FLAC / M4A shows percent and time left; "measuring…" shows a moving bar and the seconds; a double-click on a project (.ams) opens it in AI Music Studio.
 - Since 1.0.142: **Settings → General → Interface size** (80 % to 200 %; Ctrl / Cmd + plus / minus / 0).
 - Since 1.0.141: **Create → Hear the voices** shows a running clock for the current clip and, from the second clip on, the time left.
 - Since 1.0.140: **Create → Hear the voices** is about 3 times faster (shorter excerpt, fewer steps; the whole song keeps the full quality).

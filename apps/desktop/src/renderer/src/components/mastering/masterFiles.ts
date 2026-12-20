@@ -96,14 +96,15 @@ async function decodeBigWav(path: string, w: ReturnType<typeof parseWavHeader> &
 
 export const chansOf = (b: AudioBuffer): Float32Array[] => [b.getChannelData(0), b.getChannelData(1)]
 
-const LONG = 20 * 60                 // seconds: above this the measurements look at 8 pieces spread over the song
+const LONG = 10 * 60                 // seconds: above this the measurements look at 8 pieces spread over the song
 const PART = 150
+const SAMPLE_PART = 60               // seconds per piece of the measurement sample: 8 minutes in all, rendered through the chain after every change
 
-/** For very long songs (a DJ set): 8 pieces of 2.5 minutes spread over the song, so the loudness and tone measurements finish in seconds
+/** For very long songs (a DJ set): 8 pieces of 1 minute spread over the song, so the loudness and tone measurements finish in seconds
  *  and fit into memory (copying 3 GB into the audio worker is what made the page stay empty). Short songs are returned as they are. */
 export function measureSample(buf: AudioBuffer): { buf: AudioBuffer; sampled: boolean } {
   if (buf.duration <= LONG) return { buf, sampled: false }
-  const sr = buf.sampleRate, part = Math.floor(PART * sr), n = 8
+  const sr = buf.sampleRate, part = Math.floor(SAMPLE_PART * sr), n = 8
   const out = new AudioBuffer({ numberOfChannels: 2, length: part * n, sampleRate: sr })
   for (let c = 0; c < 2; c++) {
     const src = buf.getChannelData(Math.min(c, buf.numberOfChannels - 1)), dst = out.getChannelData(c)
