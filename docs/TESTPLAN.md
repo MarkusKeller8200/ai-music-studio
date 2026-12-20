@@ -1991,3 +1991,10 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 1. Den langen Mix (2 Stunden) laden, mastern, Exportieren: im Task-Manager sind mehrere Kerne ausgelastet (nicht nur einer); „Rendering the master… x %“ läuft deutlich schneller als in 1.0.146 (zum Vergleich: dort etwa 8 % nach 3 Minuten).
 2. Die exportierte Datei: keine Knackser an den Nähten alle 5 Minuten, Lautstärke gleichmäßig (Nähte der parallel gerechneten Stücke).
 3. Während des Exports bleibt das Fenster bedienbar; bei zu wenig Arbeitsspeicher (unter 8 GB frei) eventuell schließen anderer Programme.
+
+## 211. Version 1.0.148: schnelle Mastering-Engine
+
+1. Den langen Mix (2 Stunden, 150 MB MP3) laden, mastern, als MP3 exportieren: „Rendering the master… x %“ läuft viel schneller (Ziel: wenige Minuten statt 20 bis 40); im Task-Manager laufen mehrere Kerne.
+2. Klang prüfen: der Export klingt wie die Wiedergabe im Programm (Equalizer, Kompressor, Stereo, Limiter); keine Knackser an den Nähten alle 5 Minuten; Spitzenwert nicht über dem eingestellten Ceiling.
+3. „After“-Werte nach „Alle übernehmen“ erscheinen schnell; Album-Ansicht: „Reach target“ und Export laufen.
+4. Eine Kette mit einem VST-Plugin exportieren: geht wie bisher (langsamer), ohne Fehler.

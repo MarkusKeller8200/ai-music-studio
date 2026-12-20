@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { offloadAnalyze } from '../../audio/dsp/offload'
 import { api } from '../../lib/api'
-import { renderChain, TARGETS, type Chain } from '../../audio/master/chain'
+import { TARGETS, type Chain } from '../../audio/master/chain'
 import { analyze, type Analysis } from '../../audio/master/dsp'
 import { masterPlayer } from '../../audio/master/player'
 import { encodeWavFloat } from '../../audio/wav'
@@ -17,6 +17,7 @@ import { MasterEdit } from './MasterEdit'
 import { MasterFader } from './MasterFader'
 import { applyEdits, type EditOp } from '../../audio/master/edit'
 import { tr } from '../../i18n/tr'
+import { renderChainFast } from '../../audio/master/fastRender'
 import { etaText } from '../../audio/wavStream'
 import { chansOf, decodeFile, editsByPath, measureSample, LONG_EXPORT, memorySource, openBigSong, renderBigSong } from './masterFiles'
 import type { BigSong } from '../../audio/bigSong'
@@ -158,7 +159,7 @@ export function Mastering(): React.ReactElement {
     setMeasuring(true)
     try {
       const m = measureSample(buf)                       // a very long song is measured on 8 pieces, not as a whole
-      const out = await renderChain(m.buf, c)
+      const out = await renderChainFast(m.buf, c)
       if (v !== version.current) return null
       await later()
       const a = await offloadAnalyze(chansOf(out), out.sampleRate)
@@ -268,7 +269,7 @@ export function Mastering(): React.ReactElement {
         return
       }
       setExporting('Rendering the master…')
-      const out = afterFor.current && afterFor.current.chain === chain ? afterFor.current.buf : await renderChain(buffer, chain)
+      const out = afterFor.current && afterFor.current.chain === chain ? afterFor.current.buf : await renderChainFast(buffer, chain)
       setExporting('Writing the files…')
       tmp = await window.api.files.saveTemp(encodeWavFloat(out), `master-${Date.now()}.wav`)
       const r = await api.mastering.export({
