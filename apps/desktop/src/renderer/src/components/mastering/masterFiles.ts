@@ -118,7 +118,24 @@ export function measureSample(buf: AudioBuffer): { buf: AudioBuffer; sampled: bo
 
 /** The master of a song on the disk: rendered 5 minutes at a time (10 s of run-up each, so compressor and limiter are settled at
  *  the seam) into one temp float WAV, which the backend converts to the chosen formats from the file. Returns the temp path. */
-export async function renderBigSong(song: BigSong, chain: Chain, onProgress: (f: number) => void, PART = 300): Promise<string> {
+export interface PieceSource { sampleRate: number; frames: number; duration: number; read(from: number, len: number): Promise<AudioBuffer> }
+
+/** A song held in memory, read piece by piece like a song on the disk (a long mix is mastered in pieces with a progress bar). */
+export function memorySource(buf: AudioBuffer): PieceSource {
+  return {
+    sampleRate: buf.sampleRate, frames: buf.length, duration: buf.duration,
+    async read(from, len) {
+      const a = Math.max(0, Math.round(from * buf.sampleRate)), b = Math.min(buf.length, a + Math.round(len * buf.sampleRate))
+      const out = new AudioBuffer({ numberOfChannels: 2, length: Math.max(1, b - a), sampleRate: buf.sampleRate })
+      for (let c = 0; c < 2; c++) out.copyToChannel(buf.getChannelData(Math.min(c, buf.numberOfChannels - 1)).subarray(a, b), c)
+      return out
+    },
+  }
+}
+
+export const LONG_EXPORT = 10 * 60          // seconds: a song longer than this is rendered in pieces with a progress bar
+
+export async function renderBigSong(song: PieceSource, chain: Chain, onProgress: (f: number) => void, PART = 300): Promise<string> {
   const sr = song.sampleRate, PRE = 10, POST = 1
   const path = await window.api.files.beginTemp(wavFloatHeader(song.frames, sr), `master-${Date.now()}.wav`)
   try {
