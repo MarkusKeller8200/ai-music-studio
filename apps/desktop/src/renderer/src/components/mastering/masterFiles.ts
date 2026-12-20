@@ -138,21 +138,35 @@ export const LONG_EXPORT = 10 * 60          // seconds: a song longer than this 
 export async function renderBigSong(song: PieceSource, chain: Chain, onProgress: (f: number) => void, PART = 300): Promise<string> {
   const sr = song.sampleRate, PRE = 10, POST = 1
   const path = await window.api.files.beginTemp(wavFloatHeader(song.frames, sr), `master-${Date.now()}.wav`)
+  const running = new Map<number, Promise<Float32Array>>()
   try {
-    let written = 0
-    for (let s = 0; written < song.frames; s += PART) {
+    // Several pieces are rendered at the same time (each offline render runs on its own thread): a long mix takes a
+    // fraction of the time on a computer with several cores. The pieces are written in order.
+    const cores = typeof navigator !== 'undefined' ? navigator.hardwareConcurrency || 2 : 2
+    const AHEAD = Math.max(1, Math.min(4, Math.floor(cores / 2)))
+    const starts: number[] = []
+    for (let s = 0, w = 0; w < song.frames; s += PART) { starts.push(s); w += Math.round(PART * sr) }
+    const renderPiece = async (s: number): Promise<Float32Array> => {
       const from = Math.max(0, s - PRE), to = Math.min(song.duration, s + PART + POST)
       const out = await renderChain(await song.read(from, to - from), chain)
-      const a = Math.round((s - from) * sr), n = Math.min(Math.round(PART * sr), song.frames - written)
+      const a = Math.round((s - from) * sr), n = Math.min(Math.round(PART * sr), song.frames - Math.round(s * sr))
       const L = out.getChannelData(0), R = out.getChannelData(1)
       const f = new Float32Array(n * 2)
       for (let i = 0; i < n; i++) { f[i * 2] = L[a + i]; f[i * 2 + 1] = R[a + i] }
+      return f
+    }
+    let next = 0, written = 0
+    for (let k = 0; k < starts.length; k++) {
+      while (next < starts.length && running.size < AHEAD) { const i = next++; running.set(i, renderPiece(starts[i])) }
+      const f = await running.get(k)!
+      running.delete(k)
       await window.api.files.appendTemp(path, new Uint8Array(f.buffer))
-      written += n
-      onProgress(written / song.frames)
+      written += f.length / 2
+      onProgress(Math.min(1, written / song.frames))
     }
     return path
   } catch (e) {
+    for (const p of running.values()) p.catch(() => undefined)        // the pieces still running are left to finish unnoticed
     await window.api.files.removeTemp(path)
     throw e
   }

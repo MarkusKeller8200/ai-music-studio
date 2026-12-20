@@ -1985,3 +1985,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 1. Eine lange MP3 (über 10 Minuten, z. B. 2 Stunden) laden, mastern, „Exportieren…“ → MP3 wählen: es steht „Rendering the master… 12 % · about 20 min left“ und zählt hoch; das Fenster bleibt bedienbar.
 2. Danach „Writing the files…“ (die MP3-Kodierung braucht bei 2 Stunden eine Weile), am Ende die Ergebnisliste; die Datei klingt wie vorher, ohne Knackser an den 5-Minuten-Nähten.
 3. Ein kurzer Song (unter 10 Minuten) exportiert wie bisher.
+
+## 210. Version 1.0.147: Export langer Mixe mit mehreren Kernen
+
+1. Den langen Mix (2 Stunden) laden, mastern, Exportieren: im Task-Manager sind mehrere Kerne ausgelastet (nicht nur einer); „Rendering the master… x %“ läuft deutlich schneller als in 1.0.146 (zum Vergleich: dort etwa 8 % nach 3 Minuten).
+2. Die exportierte Datei: keine Knackser an den Nähten alle 5 Minuten, Lautstärke gleichmäßig (Nähte der parallel gerechneten Stücke).
+3. Während des Exports bleibt das Fenster bedienbar; bei zu wenig Arbeitsspeicher (unter 8 GB frei) eventuell schließen anderer Programme.
