@@ -146,6 +146,8 @@ declare global {
       app?: {
         onCloseRequest: (cb: () => void) => () => void
         closeConfirmed: () => Promise<void>
+        pendingProject?: () => Promise<string | null>
+        onOpenProject?: (cb: (path: string) => void) => () => void
         refocus?: () => Promise<void>
       }
       files: {

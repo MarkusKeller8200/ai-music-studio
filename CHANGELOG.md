@@ -3,6 +3,16 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.143
+
+### New
+- **Mastering → Level out:** a new editing step that evens out slow loudness differences, for example a DJ set that starts quiet and gets louder, or a song with a loud and a quiet half. It measures every second, smooths over about 20 seconds and slowly pulls the song toward its typical loudness (up to +12 / −9 dB), so the dynamics inside a section stay. Works on the marked region or the whole song and can be undone like every step.
+- **Double-click on a project (.ams) opens it** in AI Music Studio (Windows installer registers the file type; also works when the app is already running). (Issue #428.)
+
+### Improved
+- **Mastering: opening MP3, FLAC, M4A… shows real progress.** Bigger compressed files are converted with the built-in converter (ffmpeg) and the bar shows the percent and the time left; before it only moved without a number (a 2 hour MP3 looked frozen). The temporary file is deleted afterwards.
+- **Mastering: "measuring…" shows a moving bar and the seconds** it has been working.
+
 ## 1.0.142
 
 - **New: Interface size** (Settings → General). Makes the whole app bigger or smaller, from 80 % to 200 %, for small laptop screens or people who find the text too small. Ctrl / Cmd + plus, minus and 0 (back to 100 %) work everywhere in the app. The choice is remembered. (Asked for in issue #423.)

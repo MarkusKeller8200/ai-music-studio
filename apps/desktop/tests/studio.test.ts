@@ -53,14 +53,14 @@ import { dropFolders } from '../src/main/archive'
 import { glideSources } from '../src/renderer/src/audio/glide'
 import { isDrumSound, playMachineDrum, TIMBRES } from '../src/renderer/src/audio/synth'
 import { mmss, stopAction } from '../src/renderer/src/audio/transport'
-import { pathWithToolDirs, execSuffix, isAiInstrumentsPython, pythonCandidates, pythonGuidance, pythonMinorFromVenv, pythonVersionFromOutput, sitePackagesPath, venvPythonPath } from '../src/main/platform'
+import { projectFromArgv, pathWithToolDirs, execSuffix, isAiInstrumentsPython, pythonCandidates, pythonGuidance, pythonMinorFromVenv, pythonVersionFromOutput, sitePackagesPath, venvPythonPath } from '../src/main/platform'
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'fs'
 import { pluginFolders } from '../src/main/plugin-folders'
 import { parseWindowState, pickWindowState } from '../src/main/window-state'
 import { findBuild, pickBuild, planModels, installsOnlyAceCpp } from '../src/main/acecpp-files'
 import { scanSegment } from '../src/renderer/src/audio/dsp/scanSegment'
 import { createAnalyzer, analyze as analyzeWhole } from '../src/renderer/src/audio/master/dsp'
-import { convertPcm, parseWavHeader, wavSupported, wavFloatHeader } from '../src/renderer/src/audio/wavStream'
+import { convertPcm, etaText, parseWavHeader, wavSupported, wavFloatHeader } from '../src/renderer/src/audio/wavStream'
 import { brandBar, brandColor, shortCpuName, shortGpuName, loadColor, usedPercent } from '../src/renderer/src/lib/loadColor'
 import { mkdirSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
@@ -1067,6 +1067,18 @@ check('hardware display: brand colours, dull when idle, warning colour near the 
   check('mac python: nothing found gives null', pickPythonAsset({ assets: [] }) === null && pickPythonAsset(null) === null && pickPythonAsset({ assets: [asset('cpython-3.11.9+1-x86_64-apple-darwin-install_only.tar.gz')] }) === null)
   check('ui scale: broken values give 100 %, others snap to a step', clampScale('x') === 1 && clampScale(0) === 1 && clampScale(null) === 1 && clampScale(1.3) === 1.25 && clampScale(5) === 2 && clampScale(0.1) === 0.8)
   check('ui scale: plus and minus step through the list and stop at the ends', stepScale(1, 1) === 1.1 && stepScale(1, -1) === 0.9 && stepScale(2, 1) === 2 && stepScale(0.8, -1) === 0.8)
+  check('open project: the command line gives the .ams path (also after flags), nothing otherwise', projectFromArgv(['app.exe', 'C:\\Songs\\My song.ams']) === 'C:\\Songs\\My song.ams' && projectFromArgv(['app', '--flag', '/x/a.AMS']) === '/x/a.AMS' && projectFromArgv(['app', '--no-sandbox']) === null && projectFromArgv(['app.exe']) === null)
+  check('open file: the time left reads naturally', etaText(null) === '' && etaText(4) === 'a few seconds left' && etaText(42) === 'about 40 s left' && etaText(300) === 'about 5 min left')
+  {
+    // quiet first half, loud second half: after "level out" both halves are close in loudness
+    const sr = 8000, sec = 120, x = new Float32Array(sr * sec)
+    for (let i = 0; i < x.length; i++) x[i] = Math.sin(i * 0.3) * (i < x.length / 2 ? 0.05 : 0.4)
+    const out = await applyOp([x], sr, { type: 'level', start: 0, end: sec, amount: 1 })
+    const rms = (a: Float32Array, f: number, e: number): number => { let s = 0; for (let i = Math.floor(a.length * f); i < Math.floor(a.length * e); i++) s += a[i] * a[i]; return Math.sqrt(s / (a.length * (e - f))) }
+    const before = rms(x, 0.6, 0.9) / rms(x, 0.1, 0.4), after = rms(out[0], 0.6, 0.9) / rms(out[0], 0.1, 0.4)
+    check('level out: a quiet half and a loud half come closer together', before > 7.9 && after < 3 && out[0].length === x.length)
+    check('level out: silence stays silent', (await applyOp([new Float32Array(sr * 30)], sr, { type: 'level', start: 0, end: 30, amount: 1 }))[0].every((v) => v === 0))
+  }
 }
 console.log(`${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useProjectStore } from '../../stores/project.store'
-import { saveProject } from '../../project/io'
+import { openProject, saveProject } from '../../project/io'
+import { reportOpen } from '../layout/FileMenu'
 import { tr, trf } from '../../i18n/tr'
 
 // Closing the app with unsaved changes: ask whether to save the project first (Save / Don't save / Cancel).
@@ -17,6 +18,16 @@ export function CloseGuard(): React.ReactElement | null {
       if (!useProjectStore.getState().dirty) void app.closeConfirmed()
       else setAsking(true)
     })
+    return typeof off === 'function' ? off : undefined
+  }, [])
+
+  // a project file was double-clicked in the file manager (also while the app is running)
+  useEffect(() => {
+    const app = window.api?.app
+    if (!app) return undefined
+    const open = (path: string): void => { void openProject(path).then(reportOpen) }
+    void app.pendingProject?.().then((p) => { if (p) open(p) })
+    const off = app.onOpenProject?.(open)
     return typeof off === 'function' ? off : undefined
   }, [])
 

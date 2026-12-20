@@ -1,8 +1,9 @@
 // The songs of the Mastering page: decoding a file at the processing rate and the edits made to each song.
 import type { EditOp } from '../../audio/master/edit'
-import { convertPcm, parseWavHeader, wavSupported } from '../../audio/wavStream'
+import { convertPcm, etaText, parseWavHeader, wavSupported } from '../../audio/wavStream'
 import { BigSong } from '../../audio/bigSong'
 import { wavFloatHeader } from '../../audio/wavStream'
+import { api } from '../../lib/api'
 import { renderChain, type Chain } from '../../audio/master/chain'
 
 // edits of each open song (this session): the original file is never changed
@@ -28,8 +29,32 @@ export async function openBigSong(path: string): Promise<BigSong | null> {
   return test || frames * 8 > IN_MEMORY_MAX ? new BigSong(path, w) : null
 }
 
-/** Opens a song; onProgress gets 0..1 while a big WAV is read (other formats cannot report progress). */
-export async function decodeFile(path: string, onProgress?: (fraction: number) => void): Promise<AudioBuffer> {
+const CONVERT_FROM = 8 * 1024 * 1024      // other formats from this size are converted by ffmpeg to a temporary WAV (real progress)
+
+/** Opens a song; onProgress gets 0..1 (and a time hint) while a file is read or converted; -1: unknown. */
+export async function decodeFile(path: string, onProgress?: (fraction: number, note?: string) => void, cancelled?: () => boolean): Promise<AudioBuffer> {
+  if (!/\.wav$/i.test(path) && (await window.api.fs.size(path)) >= CONVERT_FROM) {
+    // MP3, FLAC, M4A...: ffmpeg writes a temporary WAV and reports how far it is; the WAV is then read like any other
+    let id: string | null = null
+    try {
+      id = (await api.mastering.openStart(path)).id
+      for (;;) {
+        await new Promise((r) => setTimeout(r, 400))
+        if (cancelled?.()) { void api.mastering.openClose(id); throw new Error('cancelled') }
+        const st = await api.mastering.openState(id)
+        if (st.state === 'error') throw new Error(st.error ?? 'conversion failed')
+        if (st.state === 'done' && st.path) {
+          try { return await decodeFile(st.path, (f) => onProgress?.(f, 'reading the converted file')) }
+          finally { void api.mastering.openClose(id) }
+        }
+        onProgress?.(st.fraction > 0 ? st.fraction : -1, st.fraction > 0 ? etaText(st.eta) : 'starting the converter')
+      }
+    } catch (e) {
+      if ((e as Error).message === 'cancelled') throw e
+      if (id) void api.mastering.openClose(id)
+      // the converter is not available: the browser decodes the file in one go (no percent)
+    }
+  }
   if (/\.wav$/i.test(path)) {
     const size = await window.api.fs.size(path)
     if (size >= BIG) {

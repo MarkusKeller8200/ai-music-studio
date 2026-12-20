@@ -94,3 +94,12 @@ export function pathWithToolDirs(current: string | undefined, platform: string =
   const extra = MAC_TOOL_DIRS.filter((d) => !have.includes(d))
   return [...have, ...extra].join(':')
 }
+
+/** the project (.ams) a command line asks to open: a double-click on a project file passes its path as an argument */
+export function projectFromArgv(argv: string[]): string | null {
+  for (const a of argv.slice(1)) {
+    if (!a || a.startsWith('-')) continue
+    if (/\.ams$/i.test(a)) return a
+  }
+  return null
+}
