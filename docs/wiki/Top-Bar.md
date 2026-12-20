@@ -14,7 +14,7 @@ The top bar holds the file menu, the transport (stop, play, record), the positio
 | Entry | What it does |
 |---|---|
 | **New project** | Asks for a name and starts an empty project (asks first if the open one has unsaved changes). |
-| **Open…** | Opens a project file (`.ams`). If audio files of the project are missing (moved or deleted), the app tells you how many and that they stay silent; the rest of the project opens normally. |
+| **Open…** | Opens a project file (`.ams`; a double-click on a project in the file manager opens it here too). If audio files of the project are missing (moved or deleted), the app tells you how many and that they stay silent; the rest of the project opens normally. |
 | **Recent** | The last projects you had open. |
 | **Save** / **Save as…** | Saves the project as an `.ams` file. Closing the app with unsaved changes asks: **Save**, **Don't save** or **Cancel**. |
 | **Export audio (WAV / MP3)…** | Mixes the whole song as you hear it (mute, solo, volume and pan are applied) into one file. Choose **WAV** with **16 bit (CD)** or **24 bit (studio)**, or **MP3** with **128, 192 or 320 kbit/s**. Tick **Normalize to −1 dBFS** to raise or lower the whole mix to that peak. When it is done, the file name, length and peak level are shown. |
