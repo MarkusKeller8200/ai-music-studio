@@ -47,7 +47,7 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.143: level out, progress when opening MP3, double-click on projects
+### New in 1.0.144: level out, progress when opening MP3, double-click on projects
 
 - **Mastering → Level out** evens out slow loudness differences (a DJ set that starts quiet and gets louder) over the whole song or the marked region.
 - **Mastering: opening MP3 / FLAC / M4A** shows percent and time left; "measuring…" shows a moving bar and the seconds.
